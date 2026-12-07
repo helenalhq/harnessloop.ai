@@ -15,7 +15,7 @@
     Object.assign(data,{id,locale:form.dataset.lang});
     controls.forEach(c=>c.readOnly=true);
     try {
-      const r=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});
+      const r=await fetch('/api/leads/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});
       const body=await r.json();
       if(r.ok && body.id===id){
         submitted=true;form.reset();status.textContent=form.dataset.success+body.id;

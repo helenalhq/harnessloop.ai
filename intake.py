@@ -19,7 +19,7 @@ def intake_form(lang):
     preview_notice = f'<p class="hl-intake-warning">{preview}</p>' if not ENABLED else ''
     return f"""<section class="hl-intake" aria-labelledby="hl-intake-title">
       <h2 id="hl-intake-title">{title}</h2><p>{intro}</p>{preview_notice}
-      <form action="/api/leads" method="post" data-intake data-lang="{lang}" data-enabled="{int(ENABLED)}" data-sending="{sending}" data-success="{success}" data-unavailable="{unavailable}" data-limited="{limited}" data-invalid="{invalid}" data-conflict="{conflict}">
+      <form action="/api/leads/" method="post" data-intake data-lang="{lang}" data-enabled="{int(ENABLED)}" data-sending="{sending}" data-success="{success}" data-unavailable="{unavailable}" data-limited="{limited}" data-invalid="{invalid}" data-conflict="{conflict}">
         <label>{email}<input name="email" required type="email" autocomplete="email" maxlength="254"></label>
         <label>{task}<textarea name="task" required minlength="4" maxlength="400" rows="2" placeholder="{tp}"></textarea></label>
         <label>{outcome}<textarea name="outcome" required minlength="4" maxlength="1200" rows="3" placeholder="{op}"></textarea></label>
