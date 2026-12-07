@@ -4,14 +4,14 @@ import vm from 'node:vm';
 const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo'];
 for(const lang of ['zh','en'])for(const route of routes){const prefix=lang==='en'?'en/':(route?'':'zh/');const html=readFileSync(`dist/${prefix}${route?route+'/':''}index.html`,'utf8');assert.match(html,new RegExp(`lang="${lang==='zh'?'zh-CN':'en'}"`));assert.match(html,/name="viewport"/);assert.match(html,/name="robots" content="(?:noindex,nofollow|index,follow)"/);assert.match(html,/data-language=/);for(const m of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)){const p=m[1];assert.ok(existsSync(`dist${p}${p.endsWith('/')?'index.html':''}`),`Broken link: ${p}`);} if(lang==='en'){const body=html.replace(/<a class="language".*?<\/a>/,'');assert.ok(!/[\u4e00-\u9fff]/.test(body),`Chinese in English ${route}`);}}
 for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, medical] of [
-  ['/zh/', '/solutions/', '/en/solutions/', '/contact/', '我们构建的示例', '货代智能客服助手', '医学文献及情报管理助手'],
-  ['/en/', '/en/solutions/', '/solutions/', '/en/contact/', 'Examples of what we build', 'Freight Forwarding Customer Service Assistant', 'Medical Literature &amp; Intelligence Assistant'],
+  ['/zh/', '/solutions/', '/en/solutions/', '/contact/', '我们如何把业务流程做成智能助手', '货代智能助手', '医学文献及情报管理助手'],
+  ['/en/', '/en/solutions/', '/solutions/', '/en/contact/', 'How we turn your workflows into AI assistants', 'Freight Forwarding Assistant', 'Medical Literature &amp; Intelligence Assistant'],
 ]) {
   const local = path => readFileSync(`dist${path}index.html`, 'utf8');
   const home = local(homePath);
   assert.ok(home.includes(`href="${solutionPath}"`), `Missing Solutions navigation from ${homePath}`);
   const html = local(solutionPath);
-  assert.ok(html.includes(homePath === '/en/' ? 'Tell us how you work. We build an assistant that runs on your own computer or workstation.' : '你描述业务场景，我们为你构建在本地运行的私有助手。'));
+  assert.ok(html.includes(homePath === '/en/' ? 'Show us the work. We connect approved systems and deliver an assistant that runs and improves with feedback.' : '你描述业务，我们接通获准的系统，交付能运行、能持续改进的助手。'));
   assert.ok(html.includes(`<h1 id="hl-solutions-title">${heading}</h1>`));
   assert.ok(html.includes(`<h3>${freight}</h3>`));
   assert.ok(html.includes(`<h3>${medical}</h3>`));
@@ -31,8 +31,8 @@ for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, me
     assert.doesNotMatch(example.replace(/https?:\/\/[^"\s]+/g, ''), /\b\d{2}:\d{2}\b|\b[A-Z]{2,}-\d{2,}\b|\b20\d{2}-\d{2}-\d{2}\b|\bworkdays?\b|\bbusiness days?\b|工作日|截点/i,
       'Public examples must not include precise times, dates, record identifiers or operational cutoffs');
   }
-  const expected = homePath === '/en/' ? ['No confirmed date', 'Response draft', 'does not establish a change in recommendations']
-    : ['日期尚未确认', '回复草稿', '不能据此判断建议是否改变'];
+  const expected = homePath === '/en/' ? ['Conflicting last free day', 'Morning brief follow-up', 'does not establish a change in recommendations']
+    : ['免堆截止日期冲突', '晨报待办', '不能据此判断建议是否改变'];
   for (const item of expected) assert.ok(html.includes(item), `Missing public sample safeguard: ${item}`);
   const delivery = homePath === '/en/' ? ['How it runs', 'Install and run locally', 'where supported', 'configured local workflow', 'review records']
     : ['在本地怎么运行', '在本地安装与运行', '设备和环境支持', '配置好的本地流程', '复核记录'];
@@ -41,8 +41,8 @@ for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, me
 
 }
 for (const [base, homePath, homePromise, contactPromise] of [
-  ['/', '/zh/', '一个属于你自己的 AI 助手，按你的业务定制。', '从一件具体的业务任务开始。'],
-  ['/en/', '/en/', 'An AI assistant of your own, built around your work.', 'Start with one real task.'],
+  ['/', '/zh/', '把你的系统和流程，做成一个会持续改进的 AI 助手。', '从一件具体的业务任务开始。'],
+  ['/en/', '/en/', 'Connect your systems. Build an AI assistant that gets better with use.', 'Start with one real task.'],
 ]) {
   const home=readFileSync('dist'+homePath+'index.html','utf8');
   assert.ok(home.replace('<span class="hl-no-break">AI 助手</span>', 'AI 助手').includes(homePromise), 'Home should lead with a customer outcome');
@@ -52,14 +52,14 @@ for (const [base, homePath, homePromise, contactPromise] of [
   // Each example is scannable: one pain, a three-node visual, one delivery line and a labelled output.
   const sections=home.split('<article class="hl-home-card ').slice(1);
   assert.equal(sections.length,2,'Two examples on the home page');
-  const labels=base==='/en/'?['APPROVED SOURCES','YOUR ASSISTANT','YOU APPROVE']:['授权资料','你的助手','你来审批'];
+  const labels=base==='/en/'?['APPROVED SOURCES','YOUR ASSISTANT','WHAT COMES OUT']:['授权资料','你的助手','可交付结果'];
   for (const [name, id] of [['freight','freight'],['medical','medical']]) {
     const card=sections.shift().split('</article>')[0];
     assert.deepEqual([...card.matchAll(/<small>([^<]+)<\/small>/g)].map((m) => m[1]).slice(0,3),labels,name+' example: sources, assistant, approval');
     assert.equal((card.match(/<li class="hl-example-node /g)||[]).length,3,name+' has a visual three-step flow');
     assert.ok(/合成示例|SYNTHETIC/.test(card),'The home output must say it is synthetic');
     assert.ok(card.includes('class="hl-example-sample"'),'Show a concise output state: '+name);
-    assert.ok(/你的电脑|研究员工作站|On your computer|On the workstation/.test(card),'Say where the deliverable runs: '+name);
+    assert.ok(/专机运行|研究员工作站|designated computer|On the workstation/.test(card),'Say where the deliverable runs: '+name);
     assert.ok(card.includes('href="'+base+'solutions/#hl-sample-'+id+'"'));
     assert.ok(!card.includes('hl-home-facts'),'Do not bring back the dense four-row explanation');
   }
@@ -79,6 +79,8 @@ for (const [base, homePath, homePromise, contactPromise] of [
   assert.ok(/合成数据|synthetic data/.test(home),'The video uses synthetic data and must say so');
   // The player sits in the hero with our play button and a fallback when GitHub does not answer.
   const hero=home.split('class="hl-biz-hero"')[1].split('</section>')[0];
+  assert.ok(hero.includes('class="hl-biz-button" href="'+base+'contact/"'));
+  assert.ok(hero.includes('class="hl-biz-secondary" href="'+base+'solutions/#hl-showcases"'));
   assert.match(hero,/class="hl-hero-media">\s*<div class="hl-video-frame"><video [^>]*data-play="/,'The video opens the page, inside the hero');
   assert.match(hero,/<p class="hl-video-failed hidden">[^<]+<a href="https:\/\/github.com\/helenalhq\/media\/releases\/tag\/v1.0"/);
   assert.doesNotMatch(home,/class="hl-home-video"/);
@@ -94,7 +96,7 @@ for (const [base, homePath, homePromise, contactPromise] of [
 }
 const app=readFileSync('dist/assets/app.js','utf8');assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(app));assert.match(app,/textContent=/);
 // Progressively added behaviour: both scripts stay silent until needed and store nothing.
-for(const file of ['video.js','motion.js']){
+for(const file of ['video.js','motion.js','freight-workflow.js']){
   const code=readFileSync('dist/assets/'+file,'utf8');
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionIndex|indexedDB|document\.cookie/.test(code),file+' must not track or fetch');
 }
@@ -172,3 +174,33 @@ for(const lang of ['zh-CN','en']){
   assert.match(notice.value,lang==='en'?/Reset/:/已重置/);
 }
 console.log('PASS: three-act demo page, synthetic labelling, client-side audit trail, language parity.');
+
+// The freight walkthrough exposes its full narrative without scripting, and all five controls work.
+for(const path of ['dist/solutions/index.html','dist/en/solutions/index.html']){
+  const html=readFileSync(path,'utf8');
+  const walk=html.split('id="hl-freight-workflow"')[1].split('</section>')[0];
+  assert.match(walk,/data-freight-controls hidden/);
+  assert.doesNotMatch(walk,/id="hl-freight-step-\d+"[^>]* hidden/);
+  assert.deepEqual([...walk.matchAll(/aria-controls="(hl-freight-step-\d+)"/g)].map(m=>m[1]),
+    [...walk.matchAll(/id="(hl-freight-step-\d+)"/g)].map(m=>m[1]));
+  assert.equal((walk.match(/data-freight-node/g)||[]).length,7);
+  assert.doesNotMatch(walk,/GoFreight|SQLite|\.png|\.gif|mailto:/);
+  const attrs=[...walk.matchAll(/data-freight-active="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(attrs.length,5);
+  const panels=attrs.map(freightActive=>({dataset:{freightActive}}));
+  const buttons=panels.map(()=>({addEventListener(_,cb){this.click=cb},setAttribute(_,v){this.pressed=v}}));
+  const nodes=Array.from({length:7},(_,i)=>({dataset:{freightNode:String(i)},classList:{toggle(_,v){this.active=v}}}));
+  const group={hidden:true,querySelectorAll:()=>buttons};
+  const widget={querySelector:()=>group,querySelectorAll:s=>s==='[data-freight-active]'?panels:nodes};
+  vm.runInNewContext(readFileSync('dist/assets/freight-workflow.js','utf8'),{document:{querySelectorAll:()=>[widget]}});
+  assert.equal(group.hidden,false);
+  assert.equal(buttons[0].pressed,'true');
+  for(let n of [1,2,3,4,0]){
+    buttons[n].click();
+    assert.deepEqual(panels.map(p=>p.hidden),panels.map((_,i)=>i!==n));
+    assert.deepEqual(buttons.map(b=>b.pressed),buttons.map((_,i)=>String(i===n)));
+    assert.deepEqual(nodes.map(x=>x.classList.active),nodes.map((_,i)=>attrs[n].split(',').includes(String(i))));
+  }
+}
+assert.match(readFileSync('dist/assets/solutions.css','utf8'),/prefers-reduced-motion:reduce[^\n]*animation:none/);
+console.log('PASS: bilingual freight walkthrough, five interactive states, static fallback and reduced motion.');

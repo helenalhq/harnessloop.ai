@@ -1,17 +1,18 @@
 """Bilingual Solutions page, built with the existing site components."""
 from html import escape
+from freight_workflow import walkthrough
 
 
 COPY = {
     'zh': {
-        'title': '我们构建的示例',
+        'title': '我们如何把业务流程做成智能助手',
         'eyebrow': '从业务任务出发',
-        'promise': '你描述业务场景，我们为你构建在本地运行的私有助手。',
+        'promise': '你描述业务，我们接通获准的系统，交付能运行、能持续改进的助手。',
         'jump': '看两个示例',
-        'showcases': '先看输出，再看它怎么工作。',
+        'showcases': '两个业务方案，从可交付结果看起。',
         'details': '查看助手如何处理',
         'evidence': '查看货代示例背后的官方规则',
-        'anchors': ('货代客户跟进', '医学文献简报'),
+        'anchors': ('货代智能助手', '医学文献简报'),
         'industries': ('货运代理', '医学研究与情报'),
         'alts': ('集装箱与起重机组成的港口作业场景', '桌面上的研究资料与阅读笔记'),
         'diagram': ('本地工作流', '方案示意', (
@@ -22,25 +23,25 @@ COPY = {
         'run_kicker': '从设计到交付',
         'delivery': '你会拿到什么',
         'final': '从你每天要做的一件事开始。',
-        'intro': '从每天要跟进的货运异常，到需要核对来源的医学文献。让团队先看到变化、知道证据在哪里，再决定下一步。',
+        'intro': '货代先解决进口晨报和异常交接，医学文献先解决证据跟踪和简报更新。两者都能保留出处、交给人复核，再用纠错推动下一版。',
         'run_title': '在本地怎么运行',
         'run_steps': (
             ('先明确任务', '带来一份不含敏感信息的流程样例。一起确定输入、可用资料、访问权限和哪些结果必须由人复核。'),
             ('在本地安装与运行', '在支持的电脑或工作站安装运行组件，配置流程与工具。只用授权来源，可手动运行；设备和环境支持时，也可按约定定时运行。'),
             ('交付结果，保留依据', '在约定的本地界面或获准渠道查看简报或草稿，以及运行记录和来源依据。不确定或失败的项目交由人工处理，对外发送按约定执行。'),
         ),
-        'scope': '你会拿到配置好的本地流程、输出模板，以及运行和复核记录；我们会用约定的样例和你一起验收。',
+        'scope': '交付包括配置好的本地流程、约定的系统连接、输出模板，以及运行和复核记录。用约定样例验收；后续纠错进入独立验证，通过且经你批准后再更新。',
         'cta': '讨论你的方案',
         'cards': (
-            ('货代智能客服助手', '少翻系统，少漏重要跟进。把变化、需要关注的事项和原因放在一处，先看重点，再决定怎么处理。',
-             ('汇总获准查看的货运动态，突出新变化和还需要跟进的事项。',
-              '关键信息缺失时，标明哪里需要核实、为什么不能直接答复。',
-              '根据已确认的信息整理下一步或拟好回复，由工作人员核对、修改并决定是否发出。',
-              '每次查找、核对与草拟都记录时间与出处，方便复核和后续查询。'),
-             '示例跟进卡（合成）',
-             (('日期尚未确认', '一条货运更新没有确认日期，暂不能对外承诺时间。'),
-              ('回复草稿', '我们正在核实日期，确认后会更新。'),
-              ('处理状态', '仅为草稿，待人工复核，未发送。'))),
+            ('货代智能助手', '把分散在货运系统、邮件里的进口动态变成一份晨报：哪票有变化、哪一柜临近免堆截止、哪项还要核对。客服在 Outlook 或 Teams 收到重点，负责人再到工作台追溯和接手。',
+             ('按票、按柜归集获准读取的记录与改期邮件。需要核对码头口径时，由负责人补充依据。',
+              '来源冲突、材料缺失或投递结果不明时，标记待核，不把未知当作已确认。',
+              '定时生成有版本的晨报，按约定渠道投递。未经授权不改原系统、不放货、不代申报。',
+              '负责人能查看待办、证据和投递记录；更正保留原记录和新版本。'),
+             '晨报中的一条异常（合成）',
+             (('免堆截止日期冲突', '货运台账和改期邮件显示的最后免堆日不同。'),
+              ('晨报待办', '保留两条来源，列入待核，不承诺未确认日期。'),
+              ('处理状态', '由负责人核对码头口径，确认后再更新。'))),
             ('医学文献及情报管理助手', '不只知道有新文献，还能看清新增证据可能改变什么、每条结论能追到哪里。研究人员保留最终判断。',
              ('按主题跟踪获准查阅的文献、指南和研究登记来源。',
               '对照已有简报，标出哪些结论可能需要更新、哪些暂不变、哪些仍不确定；保留来源链接、发布日期和原文位置。',
@@ -59,14 +60,14 @@ COPY = {
         },
     },
     'en': {
-        'title': 'Examples of what we build',
+        'title': 'How we turn your workflows into AI assistants',
         'eyebrow': 'START WITH THE WORK',
-        'promise': 'Tell us how you work. We build an assistant that runs on your own computer or workstation.',
+        'promise': 'Show us the work. We connect approved systems and deliver an assistant that runs and improves with feedback.',
         'jump': 'Explore the examples',
-        'showcases': 'See the output first. Then see how it works.',
+        'showcases': 'Two solutions, starting with what your team receives.',
         'details': 'How the assistant handles it',
         'evidence': 'Official rules behind the freight example',
-        'anchors': ('Freight follow-up', 'Medical literature brief'),
+        'anchors': ('Freight Forwarding Assistant', 'Medical literature brief'),
         'industries': ('FREIGHT FORWARDING', 'MEDICAL RESEARCH & INTELLIGENCE'),
         'alts': ('Container terminal with cranes and cargo containers', 'Research papers and reading notes laid out on a desk'),
         'diagram': ('Local workflow', 'Illustrated workflow', (
@@ -77,25 +78,25 @@ COPY = {
         'run_kicker': 'FROM DESIGN TO DELIVERY',
         'delivery': 'What you receive',
         'final': 'Start with one task your team does every day.',
-        'intro': 'From daily freight exceptions to new medical literature, give your team a clear view of what changed, where the evidence is and what needs a human decision.',
+        'intro': 'Freight teams start with a morning brief and exception handoffs. Research teams start with evidence tracking and brief updates. Both keep sources visible, leave decisions to people and use corrections to improve the next version.',
         'run_title': 'How it runs',
         'run_steps': (
             ('Agree on the task', 'Bring a workflow example without sensitive details. We agree on the inputs, sources, access and what needs human review.'),
             ('Install and run locally', 'Install the runner on a supported computer or workstation, then configure the workflow and tools. Run it manually or on an agreed schedule where supported, using only authorized sources.'),
             ('Review the output and its evidence', 'See the brief or draft, run log and source evidence in the agreed local interface or approved channel. Uncertain or failed items go to a person. External sends follow the agreed rules.'),
         ),
-        'scope': 'You receive a configured local workflow, output templates, and run and review records. We verify the setup together using agreed samples.',
+        'scope': 'You receive a configured local workflow, agreed integrations, output templates, and run and review records. We verify it on agreed examples. Later corrections become candidate changes, tested separately and released only with your approval.',
         'cta': 'Discuss your workflow',
         'cards': (
-            ('Freight Forwarding Customer Service Assistant', 'Spend less time switching between systems and miss fewer follow-ups. See what changed, what needs attention and why.',
-             ('Bring together authorized shipment updates and surface changes and open follow-ups.',
-              'Show what needs checking when a key detail is missing, and why it matters before responding.',
-              'Suggest a next step or draft a reply from confirmed information. Staff review it, make any edits and decide whether to send it.',
-              'Every lookup, check and draft keeps its timestamp and source for review and later reference.'),
-             'Sample follow-up card (synthetic)',
-             (('No confirmed date', 'A shipment update does not include a confirmed date, so there is no date to promise.'),
-              ('Response draft', 'We’re checking the date and will update you once it’s confirmed.'),
-              ('Status', 'Draft only. Awaiting staff review; not sent.'))),
+            ('Freight Forwarding Assistant', 'Turn scattered shipment records and emails into one import brief: what changed, which container is nearing its last free day and what still needs checking. Agents receive the brief in Outlook or Teams; the operations lead can trace the evidence in the workbench.',
+             ('Match authorized freight records and rescheduling emails by shipment and container. The lead adds terminal evidence when a manual check is needed.',
+              'Flag conflicting sources, missing material and unconfirmed delivery instead of treating them as settled.',
+              'Prepare a versioned brief on the agreed schedule and deliver it through approved channels. Never modify source records, release cargo or file on the customer’s behalf in this workflow.',
+              'The lead can review follow-ups, evidence and delivery records. Corrections preserve the original version.'),
+             'One exception in the brief (synthetic)',
+             (('Conflicting last free day', 'The freight record and rescheduling email show different dates.'),
+              ('Morning brief follow-up', 'Keep both sources and mark the date as unconfirmed.'),
+              ('Status', 'The operations lead confirms the terminal information before updating the record.'))),
             ('Medical Literature & Intelligence Assistant', 'Go beyond alerts about new papers. See what new evidence may change and trace each conclusion to its source. Researchers keep the final judgment.',
              ('Track approved literature, guideline publishers and study registries by topic.',
               'Compare with previous briefs. Flag conclusions that may need updating, those that remain unchanged and questions still open. Keep the source link, publication date and relevant passage.',
@@ -169,7 +170,7 @@ def add_solutions(pages, lang):
               <dl>{notes}</dl>
             </section>
           </div>
-          {extra}
+{walkthrough(lang) if i == 0 else ''}{extra}
         </article>''')
     steps = ''.join(
         f'<li><span class="hl-run-number">{i:02}</span><h3>{escape(heading)}</h3><p>{escape(detail)}</p></li>'
