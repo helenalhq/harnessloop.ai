@@ -41,8 +41,8 @@ for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, me
 
 }
 for (const [base, homePath, homePromise, contactPromise] of [
-  ['/', '/zh/', '接通你的系统。 让 AI 助手越用越好。', '从一件具体的业务任务开始。'],
-  ['/en/', '/en/', 'Connect your systems. Build an AI assistant that gets better with use.', 'Start with one real task.'],
+  ['/', '/zh/', '接通业务系统， 让 AI 助手越用越好。', '从一件具体的业务任务开始。'],
+  ['/en/', '/en/', 'AI assistants built for real work.', 'Start with one real task.'],
 ]) {
   const home=readFileSync('dist'+homePath+'index.html','utf8');
   assert.ok(home.match(/<h1 id="hl-home-title">([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').includes(homePromise), 'Home should lead with a customer outcome');
@@ -80,9 +80,12 @@ for (const [base, homePath, homePromise, contactPromise] of [
   // The product proof opens the hero; the user-initiated video follows the examples.
   const hero=home.split('class="hl-biz-hero"')[1].split('</section>')[0];
   assert.ok(hero.includes('class="hl-biz-button" href="'+base+'contact/"'));
-  assert.ok(hero.includes('class="hl-biz-secondary" href="'+base+'solutions/#hl-showcases"'));
-  assert.match(hero,/class="hl-studio-board"/);
-  assert.ok(hero.includes(base+'freight-assistant/#hl-freight-workflow'));
+  assert.ok(hero.includes('class="hl-biz-secondary" href="#hl-home-solutions"'));
+  assert.match(hero,/class="hl-loop-art"/);
+  assert.ok(existsSync('dist/assets/hl-loop-sculpture.webp'));
+  assert.ok(existsSync('dist/assets/hl-loop-sculpture-sm.webp'));
+  assert.match(home,/data-case-selector hidden/);
+  for (const kind of ['freight','medical']) assert.ok(home.includes('aria-controls="hl-case-'+kind+'"') && home.includes('id="hl-case-'+kind+'"'));
   assert.match(home,/class="hl-studio-video"[\s\S]+class="hl-video-frame"><video [^>]*data-play="/);
   assert.match(home,/<p class="hl-video-failed hidden">[^<]+<a href="https:\/\/github.com\/helenalhq\/media\/releases\/tag\/v1.0"/);
   assert.doesNotMatch(home,/class="hl-home-video"/);
