@@ -217,3 +217,20 @@ html[lang^=zh] .hl-studio .hl-home-solutions h2 {letter-spacing:-.04em}
   .hl-case-selector:not([hidden]) {display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .hl-case-selector button {font-size:.77rem;line-height:1.24;gap:6px;padding-inline:7px}
 }
+
+/* Release polish: give each example an obvious next step, without adding a form. */
+.hl-studio .hl-case-showroom .hl-home-card {row-gap:16px}
+.hl-case-inquiry {
+  grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  width:fit-content;min-height:44px;border:1px solid #b5c1e2;border-radius:7px;
+  padding:8px 14px;color:#293d84;background:#f3f6ff;font-size:.94rem;font-weight:700
+}
+.hl-case-inquiry:hover {background:#e6edff;border-color:#8496cd}
+.hl-case-inquiry span {flex:none}
+.hl-studio #contact-email {scroll-margin-top:108px}
+.hl-studio .hl-email-prompt {margin:10px 0 0;max-width:55ch;color:var(--muted);line-height:1.55;font-size:.92rem}
+.hl-studio .hl-home .hl-biz-hero h1,html[lang=en] .hl-studio .hl-home .hl-biz-hero h1 {letter-spacing:-.057em}
+@media(max-width:580px) {
+  .hl-studio .hl-case-showroom .hl-home-card {row-gap:12px}
+  .hl-case-inquiry {width:100%}
+}

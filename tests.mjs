@@ -61,6 +61,7 @@ for (const [base, homePath, homePromise, contactPromise] of [
     assert.ok(card.includes('class="hl-example-sample"'),'Show a concise output state: '+name);
     assert.ok(/专机运行|研究员工作站|designated computer|On the workstation/.test(card),'Say where the deliverable runs: '+name);
     assert.ok(card.includes('href="'+base+(id==='freight'?'freight-assistant/':'solutions/#hl-sample-'+id)+'"'));
+    assert.ok(card.includes('class="hl-case-inquiry" href="'+base+'contact/#contact-email"'));
     assert.ok(!card.includes('hl-home-facts'),'Do not bring back the dense four-row explanation');
   }
   const improvements=base==='/en/'?['Your correction','Independent validation','Your approval','Next version']:['你的纠正','独立验证','你批准','下一版'];
@@ -93,6 +94,7 @@ for (const [base, homePath, homePromise, contactPromise] of [
   assert.ok(home.includes('class="hl-nav-contact" href="'+base+'contact/"'));
   const contact=readFileSync('dist'+base+'contact/index.html','utf8');
   assert.ok(contact.includes(contactPromise));
+  assert.match(contact,/id="contact-email"/);
   assert.equal((contact.match(/<li class="hl-engagement-step">/g)||[]).length,3);
   assert.doesNotMatch(contact, /<form|type="submit"/);
   for (const id of ['copy-email','brief-form','generate-brief','brief-panel','copy-brief','email-brief','copy-status']) {

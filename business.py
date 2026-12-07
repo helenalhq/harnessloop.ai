@@ -224,6 +224,7 @@ def home_body(lang):
             <p class="hl-home-delivery">{_example_icon('device')}<span><small>{escape(c['delivery_label'])}</small><strong>{escape(delivery)}</strong></span></p>
             <a class="hl-biz-text" href="{target}">{escape(c['card_link'])} <span aria-hidden="true">→</span></a>
           </div>{trace_output(lang, asset)}
+          <a class="hl-case-inquiry" href="{contact}#contact-email">{'聊聊类似的业务流程' if lang == 'zh' else 'Discuss a similar workflow'} <span aria-hidden="true">→</span></a>
         </article>''')
     industries = ''.join(cards)
     improvements = ''.join(f'<li>{escape(step)}</li>' for step in c['improve_steps'])
@@ -301,7 +302,9 @@ def contact_body(prepared, lang):
       </div></section>
       <section class="wrap hl-contact-grid" aria-label="{escape(c['engagement'])}">
         <div class="hl-engagement">
-          <div class="contact-address">{email}</div>
+          <div class="contact-address" id="contact-email">{email}
+            <p class="hl-email-prompt">{'邮件里写三件事就够：想做什么、现在卡在哪儿、希望交付什么。请不要附敏感资料。' if lang == 'zh' else 'Three things are enough: what the assistant should do, where the work gets stuck, and what output you need. Please leave out sensitive material.'}</p>
+          </div>
           <h2>{escape(c['engagement'])}</h2><ol>{steps}</ol>
         </div>
         <div class="hl-contact-primary">{intake_form(lang)}<details class="box hl-contact-brief"><summary>{escape(c['brief_toggle'])}</summary><div class="hl-contact-brief-body">{tool}</div></details></div>
