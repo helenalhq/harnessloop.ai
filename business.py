@@ -6,7 +6,7 @@ from intake import intake_form, ENABLED
 COPY = {
     'zh': {
         'tag': 'HarnessLoop · 为你的业务构建 AI 助手',
-        'hero': '把你的系统和流程，做成一个会持续改进的 AI 助手。',
+        'hero': ('接通你的系统。', '让 AI 助手越用越好。'),
         'lead': '你讲清现在怎么做，我们把获准使用的系统、资料和工具接起来，把流程跑通、装到你选定的设备上。上线后，助手从核对和纠错中提出改进；先验证，再由你决定是否更新。',
         'cta': '提交你的需求' if ENABLED else '讨论你的业务场景',
         'demo_cta': '看两个业务方案',
@@ -73,7 +73,7 @@ COPY = {
     },
     'en': {
         'tag': 'AI ASSISTANTS BUILT FOR YOUR OPERATIONS',
-        'hero': 'Connect your systems. Build an AI assistant that gets better with use.',
+        'hero': ('Connect your systems.', 'Build an AI assistant that gets better with use.'),
         'lead': 'Show us how the work gets done today. We connect the tools and sources you approve, get the workflow running on a device you choose, and turn corrections into tested improvements you decide whether to release.',
         'cta': 'Tell us what you need' if ENABLED else 'Discuss your workflow',
         'demo_cta': 'Explore both solutions',
@@ -160,6 +160,36 @@ def _example_icon(name):
     return f'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{paths[name]}</svg>'
 
 
+def studio_board(lang, prefix):
+    zh = lang == 'zh'
+    title = '进口货代晨报' if zh else 'Import operations brief'
+    badge = '合成示例' if zh else 'Synthetic example'
+    caption = '货代智能助手 / 运行示意' if zh else 'FREIGHT ASSISTANT / WORKFLOW'
+    flow = (
+        ('资料', '货运台账 + 改期邮件', 'sources'),
+        ('处理', '归票、核对、保留依据', 'assistant'),
+        ('交付', '晨报 + 待接手事项', 'output'),
+    ) if zh else (
+        ('INPUT', 'Shipment records + emails', 'sources'),
+        ('PROCESS', 'Match, verify, keep evidence', 'assistant'),
+        ('OUTPUT', 'Morning brief + handoffs', 'output'),
+    )
+    nodes = ''.join(
+        f'<li><span class="hl-studio-icon">{_example_icon(icon)}</span><span><small>{escape(label)}</small><strong>{escape(detail)}</strong></span></li>'
+        for label, detail, icon in flow
+    )
+    return f'''<figure class="hl-studio-board">
+      <figcaption><span class="hl-studio-caption"><i aria-hidden="true"></i>{escape(caption)}</span><span class="hl-studio-badge">{escape(badge)}</span></figcaption>
+      <div class="hl-studio-content">
+        <div class="hl-studio-board-head"><strong>{escape(title)}</strong><span aria-hidden="true">01 / 03</span></div>
+        <ol class="hl-studio-path">{nodes}</ol>
+        <div class="hl-studio-result"><span aria-hidden="true">!</span><div><strong>{'免堆截止日期不一致' if zh else 'Last free day conflicts'}</strong>
+          <p>{'并列显示两条来源，请负责人确认' if zh else 'Show both sources; ask the lead to verify'}</p></div></div>
+      </div>
+      <a class="hl-studio-board-link" href="{prefix}freight-assistant/#hl-freight-workflow">{'查看货代流程演示' if zh else 'Explore the freight walkthrough'} <span aria-hidden="true">→</span></a>
+    </figure>'''
+
+
 def home_body(lang):
     c = COPY[lang]
     prefix = '/en/' if lang == 'en' else '/'
@@ -200,17 +230,18 @@ def home_body(lang):
           <p class="hl-video-note">{escape(c['video_note'])} {github_link}</p>
         </div>
 '''
-    hero = escape(c['hero'])
+    hero_main, hero_accent = map(escape, c['hero'])
     if lang == 'zh':
-        hero = hero.replace('AI 助手', '<span class="hl-no-break">AI 助手</span>')
+        hero_accent = hero_accent.replace('AI 助手', '<span class="hl-no-break">AI 助手</span>')
+    board = studio_board(lang, prefix)
     return f'''<div class="hl-business hl-home">
       <section class="hl-biz-hero" aria-labelledby="hl-home-title">
         <div class="wrap hl-biz-hero-grid"><div>
-          <p class="hl-biz-kicker">{escape(c['tag'])}</p><h1 id="hl-home-title">{hero}</h1>
+          <p class="hl-biz-kicker">{escape(c['tag'])}</p><h1 id="hl-home-title">{hero_main} <em>{hero_accent}</em></h1>
           <p class="hl-biz-lead">{escape(c['lead'])}</p><div class="hl-biz-actions">
             <a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a>
             <a class="hl-biz-secondary" href="{demo}">{escape(c['demo_cta'])} <span aria-hidden="true">→</span></a>
-          </div></div>{player}</div>
+          </div></div>{board}</div>
       </section>
       <section class="wrap hl-home-flow" aria-labelledby="hl-home-flow-title"><p class="hl-biz-kicker" id="hl-home-flow-title">{escape(c['deliver'])}</p><ol>{flow}</ol></section>
       <section class="wrap hl-home-solutions" id="hl-home-solutions" aria-labelledby="hl-home-examples-title">
@@ -229,6 +260,10 @@ def home_body(lang):
           <details class="hl-home-proof"><summary>{escape(c['show_demo'])}</summary>{demonstration}</details>
         </div>
       </section>
+      <section class="hl-studio-video"><div class="wrap hl-video-layout">
+        <div><p class="hl-biz-kicker">{'产品演示 · 55 秒' if lang == 'zh' else 'PRODUCT WALKTHROUGH · 55 SEC'}</p>
+          <h2>{'看一个工作流怎么跑。' if lang == 'zh' else 'See a workflow in action.'}</h2></div>{player}
+      </div></section>
       <section class="hl-biz-final"><div class="wrap hl-biz-final-grid"><div><h2>{escape(c['next'])}</h2><p>{escape(c['final_copy'])}</p></div><a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a></div></section>
     </div>'''
 

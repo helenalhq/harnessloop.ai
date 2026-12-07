@@ -16,7 +16,7 @@ documents += [Path('dist/en') / (slug + '/' if slug else '') / 'index.html' for 
 
 problems = []
 for path in documents:
-    problems += [f'{path}: {problem}' for problem in audit(path.read_text().split('<body>', 1)[1])]
+    problems += [f'{path}: {problem}' for problem in audit(path.read_text().split('<body', 1)[1].split('>', 1)[1])]
 
 # (source key, page, language, phrase that must stay next to the source link)
 QUOTES = (
