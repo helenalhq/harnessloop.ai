@@ -5,18 +5,18 @@ ORIGIN='https://harnessloop.ai'
 # Vercel context is authoritative: a Preview must never inherit a production override.
 PRODUCTION=(os.environ.get('VERCEL_ENV')=='production') if 'VERCEL_ENV' in os.environ else os.environ.get('SITE_ENV')=='production'
 DESCRIPTIONS={
- '':['一个属于你自己的 AI 助手：按你的业务定制，装在你自己的电脑上，用你自己的模型账号。发出之前先经你审批，并从每一次纠正里改进。','An AI assistant of your own: built around your work, running on your own computer with your own model account. Nothing is sent without your review.'],
+ '':['HarnessLoop 为你的业务接通授权系统、跑通流程、交付在指定设备运行的 AI 助手，并把反馈变成经过验证的版本改进。','HarnessLoop connects approved systems, builds AI assistants that run your workflows, and turns team feedback into tested improvements you control.'],
  'how-it-works':['了解 HarnessLoop 的运行环与改进环：明确权限、保留证据、验证候选版本，再决定发布。','Explore execution and improvement loops: scoped permissions, traceable evidence, independent validation and controlled releases.'],
  'data-factory':['通过合成采购示例，了解资料抽取、来源定位、质量检查和候选改进如何组成数据与知识工厂。','A synthetic procurement example shows how extraction, source evidence, quality checks and candidate improvements form a data factory.'],
  'demo':['三幕交互演示：合成晨报汇总异常、跟进卡审批草稿、四元组留痕记录。只读、无后端、不收集数据。','A three-act interactive demo: a synthetic morning brief, an approval card and a four-part audit trail. Read-only, no backend, no data collection.'],
- 'solutions':['货代与医学文献两类示例工作流：本地运行、保留出处、关键节点人工复核，并含 ISF 申报倒计时合成示例。','Example workflows for freight forwarding and medical literature: local operation, traceable sources and human review points, including a synthetic ISF countdown.'],
+ 'solutions':['了解货代智能助手的进口晨报、异常交接流程，以及医学文献及情报管理助手的证据跟踪与简报。','Explore the freight assistant’s import morning brief workflow and the medical literature assistant’s evidence tracking and research briefs.'],
  'research':['HarnessLoop 实践笔记：双闭环设计、失败分类、独立评测与可追溯的版本改进。','HarnessLoop design notes on dual loops, failure classification, independent evaluation and traceable version improvement.'],
  'contact':['联系 HarnessLoop，讨论业务任务与验收标准。使用本地简报工具整理需求，再由你选择是否发送邮件。','Discuss your business task and acceptance criteria with HarnessLoop. Prepare a brief locally and choose whether to email it.'],
  'faq':['关于本地运行、数据边界、申报合规、收费与交付的常见问题。','Local operation, data boundaries, filing compliance, pricing and delivery: questions and answers.'],
  'privacy':['了解 HarnessLoop 网站的本地简报、语言偏好、托管访问日志与邮件联系的数据处理范围。','Learn about local briefs, language preferences, hosting access logs and email contact on the HarnessLoop website.']}
 # Search-result titles, [Chinese, English]. They name the page's subject, not only its nav label.
 TITLES={
- '':['按你的业务定制的私有 AI 助手','An AI Assistant of Your Own, Built Around Your Work'],
+ '':['为你的业务构建 AI 助手与 Harness','AI Assistant & Harness Development for Your Business'],
  'demo':['交互演示：晨报、审批与留痕','Interactive Demo: Brief, Approval, Audit Trail'],
  'solutions':['货代与医学文献 AI 助手示例','Examples: Freight & Medical AI Assistants'],
  'how-it-works':['工作原理：运行环与改进环','How It Works: Run Loop and Improvement Loop'],
@@ -48,6 +48,6 @@ def metadata(lang,slug,title):
  path='/zh/' if lang=='zh' and not slug else ('/en/' if lang=='en' else '/')+(slug+'/' if slug else '')
  zh=ORIGIN+'/'+(slug+'/' if slug else 'zh/');en=ORIGIN+'/en/'+(slug+'/' if slug else '')
  desc=DESCRIPTIONS[slug][lang=='en'];url=ORIGIN+path
- share=ORIGIN+('/assets/social-zh.png' if lang=='zh' else '/assets/social.png');alt='HarnessLoop：按你的业务定制的私有 AI 助手' if lang=='zh' else 'HarnessLoop: an AI assistant of your own, built around your work'
+ share=ORIGIN+('/assets/social-zh.png' if lang=='zh' else '/assets/social.png');alt='HarnessLoop：为你的业务构建 AI 助手与 Harness' if lang=='zh' else 'HarnessLoop: an AI assistant of your own, built around your work'
  from seo import structured
  return desc, structured(lang,slug,title,desc)+f'''<link rel="canonical" href="{url}"><link rel="alternate" hreflang="zh-CN" href="{zh}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="x-default" href="{en}"><meta property="og:type" content="website"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="{escape(title)} | HarnessLoop"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{'en_US' if lang=='en' else 'zh_CN'}"><meta property="og:image" content="{share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}"><meta name="twitter:image" content="{share}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)} | HarnessLoop"><meta name="twitter:description" content="{escape(desc)}">'''

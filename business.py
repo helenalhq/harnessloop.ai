@@ -4,11 +4,11 @@ from refine import system
 
 COPY = {
     'zh': {
-        'tag': '私有 AI 助手 · 装在你自己的电脑上',
-        'hero': '一个属于你自己的 AI 助手，按你的业务定制。',
-        'lead': '用起来像 Claude Desktop、Codex 这类工具，区别是它已经按你的业务配好。装在你自己的电脑上，用你自己的模型账号，数据不出门；草拟、跟进、盯期限，发出之前永远先经你审批。',
+        'tag': 'HarnessLoop · 为你的业务构建 AI 助手',
+        'hero': '把你的系统和流程，做成一个会持续改进的 AI 助手。',
+        'lead': '你讲清现在怎么做，我们把获准使用的系统、资料和工具接起来，把流程跑通、装到你选定的设备上。上线后，助手从核对和纠错中提出改进；先验证，再由你决定是否更新。',
         'cta': '讨论你的业务场景',
-        'demo_cta': '看一个演示',
+        'demo_cta': '看两个业务方案',
         'brief_cta': '下载晨报样例（PDF）',
         'pains_kicker': '以货代为例 · 每个数字都可点击核查',
         'pains_title': '漏掉一个期限，代价是确定的。',
@@ -17,26 +17,26 @@ COPY = {
             ('滞期费与滞箱费账单', '只有 30 天争议窗口', '账单须在最后一次收费后 30 个日历日内开出，被收费方有至少 30 个日历日可以争议。往来记录就是证据。', '来源：美国联邦海事委员会 · 最终规则', 'https://www.fmc.gov/articles/fmc-publishes-final-rule-on-detention-and-demurrage-billing-practices/'),
             ('进口申报', '逾期按日计征滞报金', '自运输工具申报进境之日起第 15 日起按日征收，日征收金额为计税价格的 0.5‰，起征点为人民币 50 元。', '来源：海关总署令第 128 号（2024 年第 273 号令修正）', 'https://www.customs.gov.cn/customs/302249/302266/302267/356554/index.html'),
         ),
-        'deliver': '从你的一项任务，到你自己的助手',
+        'deliver': '从接通系统，到把助手持续做好',
         'flow': (
             ('描述一项任务', '说清现在怎么做、哪里最费时。不需要先共享业务数据。'),
-            ('我们定制，装到你的电脑', '接入你批准的资料和工具，用你自己的模型账号。'),
-            ('它在业务里运行，也会变好', '每次纠正成为候选改进，经独立验证和你批准后进入下一版。'),
+            ('接系统，跑通流程', '用约定的样例把输入、处理、交付和出错后的接手跑一遍，再安装到你的设备。'),
+            ('用真实反馈改进下一版', '每次纠正成为候选改进，经独立验证和你批准后进入下一版。'),
         ),
         'sector': '两个例子 · 同一种定制方法',
         'examples': '业务不同，助手也该不同。',
         'examples_lead': '你把任务讲清楚，我们按你的资料、流程和审批方式定制。',
-        'node_labels': ('授权资料', '你的助手', '你来审批'),
+        'node_labels': ('授权资料', '你的助手', '可交付结果'),
         'delivery_label': '你拿到什么',
         'improve_label': '它怎么变好',
         'improve_steps': ('你的纠正', '独立验证', '你批准', '下一版'),
         'cards': (
-            ('货代 · 客户跟进', '客户在催，船期还没确认。',
-             '邮件、船司门户、表格，各有一段答案。',
-             ('邮件 / 门户 / 表格', '汇总 / 核对 / 草拟', '回复草稿'),
-             '日期未确认 · 草稿未发送',
-             '你的电脑：客服助手 + 回复模板 + 运行记录'),
-            ('医学研究 · 情报简报', '新文献来了，结论要不要改？',
+            ('货代智能助手', '不再挨个系统找进口待办。',
+             '把货运台账和改期邮件归到同一票、同一柜。日期有冲突，交给负责人核对。',
+             ('货运台账 / 业务邮箱', '归票 / 核对 / 汇总', '晨报与接手清单'),
+             '免堆截止冲突 · 待负责人确认',
+             '专机运行；客服在 Outlook 或 Teams 收晨报，负责人查看依据'),
+            ('医学文献及情报管理助手', '新文献来了，结论要不要改？',
              '人工追来源、对简报、找原文，费时又难追溯。',
              ('文献 / 指南 / 旧简报', '对照 / 标注 / 溯源', '证据提示'),
              '仅读到摘要 · 需核对全文',
@@ -58,7 +58,7 @@ COPY = {
         'demo': '查看数据工厂演示',
         'show_demo': '展开一个合成示例',
         'next': '你想先解决哪件事？',
-        'final_copy': '不需要先共享业务数据。用几句话说清任务、目前的难点，以及怎样才算做好。我们会在 24 小时内回复。',
+        'final_copy': '不需要先共享业务数据。用几句话说清任务、目前的难点，以及怎样才算做好。我们会和你一起判断，哪个环节最值得先做。',
         'contact_tag': '联系合作',
         'contact_title': '从一件具体的业务任务开始。',
         'contact_lead': '告诉我们你希望助手做什么、哪一步最费时，以及仍需由谁判断。初次联系请只用不含敏感信息的描述。',
@@ -71,11 +71,11 @@ COPY = {
         ),
     },
     'en': {
-        'tag': 'YOUR OWN AI ASSISTANT · ON YOUR OWN COMPUTER',
-        'hero': 'An AI assistant of your own, built around your work.',
-        'lead': 'It works like tools such as Claude Desktop or Codex, except it arrives configured for your business. It runs on your own computer with your own model account, so your data never leaves your office — and nothing is sent without your review.',
+        'tag': 'AI ASSISTANTS BUILT FOR YOUR OPERATIONS',
+        'hero': 'Connect your systems. Build an AI assistant that gets better with use.',
+        'lead': 'Show us how the work gets done today. We connect the tools and sources you approve, get the workflow running on a device you choose, and turn corrections into tested improvements you decide whether to release.',
         'cta': 'Discuss your workflow',
-        'demo_cta': 'See a demo',
+        'demo_cta': 'Explore both solutions',
         'brief_cta': 'Get a sample morning brief',
         'pains_kicker': 'TAKE FREIGHT FORWARDING · EVERY NUMBER, CHECKABLE AT THE SOURCE',
         'pains_title': 'A missed deadline has a known price.',
@@ -84,26 +84,26 @@ COPY = {
             ('D&D INVOICES', 'A 30-day window to dispute', 'Carriers must bill within 30 calendar days of the last charge, and you have at least 30 days to dispute. Your records are your evidence.', 'Source: U.S. FMC · final rule on D&D billing', 'https://www.fmc.gov/articles/fmc-publishes-final-rule-on-detention-and-demurrage-billing-practices/'),
             ('ENTRY ERRORS', 'Up to 4× the unpaid duty', 'Gross negligence under 19 U.S.C. § 1592 means 4× the underpaid duty — or 40% of dutiable value where no revenue is lost.', 'Source: 19 U.S.C. § 1592', 'https://www.law.cornell.edu/uscode/text/19/1592'),
         ),
-        'deliver': 'From one task to an assistant of your own',
+        'deliver': 'From connected systems to a better assistant',
         'flow': (
             ('Describe one task', 'How it is done today and where it costs the most time. No business data needed yet.'),
-            ('We build it, you run it', 'On your own computer, with the sources and tools you approve and your own model account.'),
-            ('It works, and it improves', 'Each correction becomes a candidate change that reaches the next version only after independent validation and your approval.'),
+            ('Connect your systems and run the workflow', 'We test the workflow, its outputs and its handoffs on agreed examples, then set it up on your device.'),
+            ('Improve it with feedback from real work', 'Each correction becomes a candidate change that reaches the next version only after independent validation and your approval.'),
         ),
         'sector': 'TWO BUSINESSES · ONE TAILORED APPROACH',
         'examples': 'Different business. A different assistant.',
         'examples_lead': 'You describe the task. We tailor the assistant to your sources, workflow and approvals.',
-        'node_labels': ('APPROVED SOURCES', 'YOUR ASSISTANT', 'YOU APPROVE'),
+        'node_labels': ('APPROVED SOURCES', 'YOUR ASSISTANT', 'WHAT COMES OUT'),
         'delivery_label': 'WHAT YOU RECEIVE',
         'improve_label': 'HOW IT IMPROVES',
         'improve_steps': ('Your correction', 'Independent validation', 'Your approval', 'Next version'),
         'cards': (
-            ('Freight · Customer follow-up', 'The customer wants a date. You don’t have one yet.',
-             'The answer is split across email, carrier portals and spreadsheets.',
-             ('Email / portals / sheets', 'Gather / check / draft', 'Reply draft'),
-             'Date unconfirmed · Not sent',
-             'On your computer: assistant + reply templates + run records'),
-            ('Medical research · Intelligence briefs', 'A new paper is out. Does the brief change?',
+            ('Freight Forwarding Assistant', 'Start with the import follow-ups that need attention.',
+             'Match freight records and rescheduling emails to the same shipment and container. Send conflicts to the operations lead.',
+             ('Freight records / operations inbox', 'Match / cross-check / summarize', 'Morning brief & follow-ups'),
+             'Last free day conflicts · Lead to verify',
+             'Runs on a designated computer. Staff receive the brief in Outlook or Teams; the lead can trace the evidence.'),
+            ('Medical Literature & Intelligence Assistant', 'A new paper is out. Does the brief change?',
              'Tracking sources, comparing briefs and finding passages by hand.',
              ('Papers / guidance / briefs', 'Compare / flag / cite', 'Evidence alert'),
              'Abstract only · Review full text',
@@ -125,7 +125,7 @@ COPY = {
         'demo': 'See the data factory demo',
         'show_demo': 'Open a synthetic example',
         'next': 'What would you start with?',
-        'final_copy': 'No need to share business data. Tell us what the task is, what’s difficult today and what a good result would look like. We reply within 24 hours.',
+        'final_copy': 'No need to share business data. Tell us what the task is, what’s difficult today and what a good result would look like. We’ll help identify the best place to start.',
         'contact_tag': 'CONTACT',
         'contact_title': 'Start with one real task.',
         'contact_lead': 'Tell us what you need the assistant to do, what takes the most time and where a person needs to decide. Keep initial enquiries free of sensitive information.',
@@ -163,7 +163,7 @@ def home_body(lang):
     c = COPY[lang]
     prefix = '/en/' if lang == 'en' else '/'
     contact = prefix + 'contact/'
-    demo = prefix + 'demo/'
+    demo = prefix + 'solutions/#hl-showcases'
     brief = '/assets/sample-brief-zh.pdf' if lang == 'zh' else '/assets/sample-brief.pdf'
     flow = ''.join(
         f'<li><span aria-hidden="true">{n:02}</span><div><strong>{escape(label)}</strong><p>{escape(description)}</p></div></li>'
@@ -207,8 +207,8 @@ def home_body(lang):
         <div class="wrap hl-biz-hero-grid"><div>
           <p class="hl-biz-kicker">{escape(c['tag'])}</p><h1 id="hl-home-title">{hero}</h1>
           <p class="hl-biz-lead">{escape(c['lead'])}</p><div class="hl-biz-actions">
-            <a class="hl-biz-button" href="{demo}">{escape(c['demo_cta'])} <span aria-hidden="true">→</span></a>
-            <a class="hl-biz-secondary" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a>
+            <a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a>
+            <a class="hl-biz-secondary" href="{demo}">{escape(c['demo_cta'])} <span aria-hidden="true">→</span></a>
           </div></div>{player}</div>
       </section>
       <section class="wrap hl-home-flow" aria-labelledby="hl-home-flow-title"><p class="hl-biz-kicker" id="hl-home-flow-title">{escape(c['deliver'])}</p><ol>{flow}</ol></section>
