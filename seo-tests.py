@@ -18,7 +18,7 @@ for lang in ('zh','en'):
  graph=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html).group(1))['@graph']
  assert graph[-1]['@type']=='FAQPage'
  for q,a in FAQ[lang]:
-  body=html.split('<body>',1)[1]
+  body=html.split('<body', 1)[1].split('>', 1)[1]
   assert q in body and a in body
   assert any(x['name']==q and x['acceptedAnswer']['text']==a for x in graph[-1]['mainEntity'])
 assert Path('dist/assets/social.png').stat().st_size>1000
