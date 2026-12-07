@@ -1,7 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo'];
+const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo','freight-assistant'];
 for(const lang of ['zh','en'])for(const route of routes){const prefix=lang==='en'?'en/':(route?'':'zh/');const html=readFileSync(`dist/${prefix}${route?route+'/':''}index.html`,'utf8');assert.match(html,new RegExp(`lang="${lang==='zh'?'zh-CN':'en'}"`));assert.match(html,/name="viewport"/);assert.match(html,/name="robots" content="(?:noindex,nofollow|index,follow)"/);assert.match(html,/data-language=/);for(const m of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)){const p=m[1];assert.ok(existsSync(`dist${p}${p.endsWith('/')?'index.html':''}`),`Broken link: ${p}`);} if(lang==='en'){const body=html.replace(/<a class="language".*?<\/a>/,'');assert.ok(!/[\u4e00-\u9fff]/.test(body),`Chinese in English ${route}`);}}
 for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, medical] of [
   ['/zh/', '/solutions/', '/en/solutions/', '/contact/', '我们如何把业务流程做成智能助手', '货代智能助手', '医学文献及情报管理助手'],
@@ -60,7 +60,7 @@ for (const [base, homePath, homePromise, contactPromise] of [
     assert.ok(/合成示例|SYNTHETIC/.test(card),'The home output must say it is synthetic');
     assert.ok(card.includes('class="hl-example-sample"'),'Show a concise output state: '+name);
     assert.ok(/专机运行|研究员工作站|designated computer|On the workstation/.test(card),'Say where the deliverable runs: '+name);
-    assert.ok(card.includes('href="'+base+'solutions/#hl-sample-'+id+'"'));
+    assert.ok(card.includes('href="'+base+(id==='freight'?'freight-assistant/':'solutions/#hl-sample-'+id)+'"'));
     assert.ok(!card.includes('hl-home-facts'),'Do not bring back the dense four-row explanation');
   }
   const improvements=base==='/en/'?['Your correction','Independent validation','Your approval','Next version']:['你的纠正','独立验证','你批准','下一版'];
@@ -115,7 +115,7 @@ for(const lang of ['zh-CN','en']){
  vm.createContext(ctx);vm.runInContext(app,ctx);vm.runInContext('showStage(2)',ctx);assert.match(els.get('#demo-output').innerHTML,lang==='en'?/15 business days/:/15 个工作日/);assert.equal(buttons[2]['aria-selected'],'true');els.get('#generate-brief').handlers.click();assert.match(els.get('#brief').textContent,/<script>alert/);assert.match(els.get('#brief').textContent,lang==='en'?/Not sent/:/未发送/);assert.match(els.get('#brief').textContent,lang==='en'?/From: ACME Freight/:/联系人：ACME Freight/,'The optional name belongs in the brief');assert.doesNotMatch(decodeURIComponent(els.get('#email-brief').href),/Not sent|未发送/,'The email draft must not carry the on-screen status line');assert.match(els.get('#email-brief').href,/^mailto:contact@harnessloop\.ai\?subject=/);const before=els.get('#brief').textContent;els.get('#brief-form').querySelectorAll=()=>[{name:'task',value:'',reportValidity(){return false}}];els.get('#generate-brief').handlers.click();assert.equal(els.get('#brief').textContent,before);
 }
 const language=readFileSync('dist/assets/language.js','utf8');for(const [path,saved,locale,expect] of [['/',null,'zh-CN',false],['/',null,'en-US',false],['/','zh','en-US',false],['/','en','zh-CN',false],['/en/contact/',null,'zh-CN',false]]){let redirected=false;vm.runInNewContext(language,{location:{pathname:path,search:'',hash:'',replace(){redirected=true}},navigator:{language:locale},localStorage:{getItem(){return saved}}});assert.equal(redirected,expect);}
-console.log('PASS: 18 routes, links, localization, preview boundary; bilingual demo + safe local briefs; stable language URLs.');
+console.log('PASS: 20 routes, links, localization, preview boundary; bilingual demo + safe local briefs; stable language URLs.');
 
 // Revision 3 regression: contact route and footer on all locales; client-side email draft.
 for(const lang of ['', 'en/']) {
@@ -129,7 +129,7 @@ const config=JSON.parse(readFileSync('vercel.json','utf8'));assert.ok(config.red
 assert.match(config.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value,/media-src https:\/\/github\.com /,'Only GitHub media is allowed through the CSP');
 assert.match(readFileSync('dist/zh/index.html','utf8'),/canonical" href="https:\/\/harnessloop.ai\/zh\/"/);
 assert.match(readFileSync('dist/en/contact/index.html','utf8'),/The email link opens a draft in your mail app; you review and send it\./);
-assert.match(readFileSync('dist/contact/index.html','utf8'),/本站不会提交表单或自动发邮件/);
+assert.match(readFileSync('dist/contact/index.html','utf8'),/本地简报工具不会提交表单或自动发邮件/);
 
 // Three-act interactive demo: synthetic banner, three acts, approval buttons, audit trail, client-side-only script.
 for (const [path, banner, heading, approve, headers, contactPath] of [

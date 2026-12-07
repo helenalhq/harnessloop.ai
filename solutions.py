@@ -1,6 +1,7 @@
 """Bilingual Solutions page, built with the existing site components."""
 from html import escape
 from freight_workflow import walkthrough
+from intake import ENABLED
 
 
 COPY = {
@@ -31,7 +32,7 @@ COPY = {
             ('交付结果，保留依据', '在约定的本地界面或获准渠道查看简报或草稿，以及运行记录和来源依据。不确定或失败的项目交由人工处理，对外发送按约定执行。'),
         ),
         'scope': '交付包括配置好的本地流程、约定的系统连接、输出模板，以及运行和复核记录。用约定样例验收；后续纠错进入独立验证，通过且经你批准后再更新。',
-        'cta': '讨论你的方案',
+        'cta': '提交类似需求' if ENABLED else '讨论你的方案',
         'cards': (
             ('货代智能助手', '把分散在货运系统、邮件里的进口动态变成一份晨报：哪票有变化、哪一柜临近免堆截止、哪项还要核对。客服在 Outlook 或 Teams 收到重点，负责人再到工作台追溯和接手。',
              ('按票、按柜归集获准读取的记录与改期邮件。需要核对码头口径时，由负责人补充依据。',
@@ -86,7 +87,7 @@ COPY = {
             ('Review the output and its evidence', 'See the brief or draft, run log and source evidence in the agreed local interface or approved channel. Uncertain or failed items go to a person. External sends follow the agreed rules.'),
         ),
         'scope': 'You receive a configured local workflow, agreed integrations, output templates, and run and review records. We verify it on agreed examples. Later corrections become candidate changes, tested separately and released only with your approval.',
-        'cta': 'Discuss your workflow',
+        'cta': 'Discuss a similar request' if ENABLED else 'Discuss your workflow',
         'cards': (
             ('Freight Forwarding Assistant', 'Turn scattered shipment records and emails into one import brief: what changed, which container is nearing its last free day and what still needs checking. Agents receive the brief in Outlook or Teams; the operations lead can trace the evidence in the workbench.',
              ('Match authorized freight records and rescheduling emails by shipment and container. The lead adds terminal evidence when a manual check is needed.',
@@ -130,6 +131,8 @@ def _icon(name):
 def add_solutions(pages, lang):
     data = COPY[lang]
     contact = '/en/contact/' if lang == 'en' else '/contact/'
+    freight_page = '/en/freight-assistant/' if lang == 'en' else '/freight-assistant/'
+    freight_label = 'View the freight solution' if lang == 'en' else '查看货代晨报方案'
     diagram_title, diagram_label, diagram_steps = data['diagram']
     diagram = ''.join(
         f'<li class="hl-workflow-step"><span class="hl-workflow-icon">{_icon(icon)}</span>'
@@ -149,6 +152,7 @@ def add_solutions(pages, lang):
         items = ''.join(f'<li>{escape(step)}</li>' for step in steps)
         notes = ''.join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label, value in rows)
         extra = ''
+        dedicated = f'<p><a class="hl-biz-text" href="{freight_page}">{freight_label} →</a></p>' if i == 0 else ''
         if i == 0:
             from business import COPY as HOME_COPY
             pain_cards = ''.join(
@@ -163,7 +167,7 @@ def add_solutions(pages, lang):
             <div class="hl-showcase-copy">
               <p class="hl-kicker"><span>{i + 1:02}</span>{escape(data['industries'][i])}</p>
               <h3>{escape(title)}</h3><p class="hl-showcase-summary">{escape(summary)}</p>
-              <details class="hl-example-details"><summary>{escape(data['details'])}</summary><ul class="hl-feature-list">{items}</ul></details>
+              {dedicated}<details class="hl-example-details"><summary>{escape(data['details'])}</summary><ul class="hl-feature-list">{items}</ul></details>
             </div>
             <section class="hl-sample" aria-labelledby="hl-sample-{asset}">
               <div class="hl-sample-title"><span class="hl-sample-icon">{_icon('sources')}</span><h4 id="hl-sample-{asset}">{escape(sample)}</h4></div>

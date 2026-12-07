@@ -5,23 +5,27 @@ source=Path(__file__).parent
 with tempfile.TemporaryDirectory() as tmp:
  p=Path(tmp)/'site'; shutil.copytree(source,p,ignore=shutil.ignore_patterns('.git','node_modules','__pycache__'))
  for env,expected in [({},False),({'SITE_ENV':'production'},True),({'SITE_ENV':'production','VERCEL_ENV':'preview'},False),({'VERCEL_ENV':'production'},True)]:
-  clean={k:v for k,v in os.environ.items() if k not in ('SITE_ENV','VERCEL_ENV')};clean.update(env)
+  clean={k:v for k,v in os.environ.items() if k not in ('SITE_ENV','VERCEL_ENV','LEAD_INTAKE_ENABLED')};clean.update(env)
   subprocess.run(['python3','build.py'],cwd=p,env=clean,check=True)
   contact=(p/'dist/contact/index.html').read_text()
-  assert '<form' not in contact, 'Local brief must not have native form submission fallback'
+  assert 'data-enabled="1"' not in contact and 'src="/assets/intake.js"' not in contact
+  if env.get('VERCEL_ENV')=='preview':
+   assert 'data-enabled="0"' in contact and '收件尚未连接' in contact
+  else:
+   assert '<form' not in contact
   privacy=(p/'dist/en/privacy/index.html').read_text()+(p/'dist/privacy/index.html').read_text()
   assert 'GitHub' in privacy and 'GitHub' in (p/'dist/en/index.html').read_text(), 'The GitHub-hosted video must be disclosed where it is used'
   home=(p/'dist/index.html').read_text()
   assert ('name="robots" content="index,follow"' in home)==expected, f'Wrong indexing policy: {env}'
   assert ('Disallow: /' in (p/'dist/robots.txt').read_text()) != expected
   for prefix in ('','en/'):
-   for slug in ('','how-it-works/','data-factory/','contact/','research/','privacy/','faq/','solutions/','demo/'):
+   for slug in ('','how-it-works/','data-factory/','contact/','research/','privacy/','faq/','solutions/','demo/','freight-assistant/'):
     html=(p/f'dist/{prefix}{slug}index.html').read_text()
     assert 'rel="canonical"' in html and 'hreflang="zh-CN"' in html and 'hreflang="en"' in html
     assert 'property="og:title"' in html and 'name="twitter:card"' in html
     assert '开发预览' not in html and 'Development preview' not in html
   locations = [element.text for element in ET.parse(p/'dist/sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-  assert len(locations) == (18 if expected else 16) and len(set(locations)) == len(locations)
+  assert len(locations) == (20 if expected else 18) and len(set(locations)) == len(locations)
   for slug, other in [('solutions/', 'en/solutions/'), ('en/solutions/', 'solutions/')]:
    html=(p/f'dist/{slug}index.html').read_text()
    assert f'<link rel="canonical" href="https://harnessloop.ai/{slug}">' in html
@@ -29,4 +33,4 @@ with tempfile.TemporaryDirectory() as tmp:
    assert ('name="robots" content="index,follow"' in html) == expected
    assert (f'https://harnessloop.ai/{slug}' in locations) == expected
   assert (p/'dist/404.html').exists()
-print('PASS release: safe no-JS contact, four environment modes, 18 SEO routes, sitemap and 404')
+print('PASS release: safe no-JS contact, four environment modes, 20 SEO routes, sitemap and 404')

@@ -1,8 +1,9 @@
 from pathlib import Path
 from html import escape
 from release import PRODUCTION, ORIGIN, TITLES, metadata, prepare
+from intake import ENABLED as INTAKE_ENABLED
 root=Path(__file__).parent/'dist'
-nav=[('demo','演示'),('solutions','示例'),('how-it-works','工作原理'),('faq','常见问题'),('contact','联系合作')]
+nav=[('demo','演示'),('solutions','示例'),('how-it-works','工作原理'),('faq','常见问题'),('contact','提交需求' if INTAKE_ENABLED else '联系合作')]
 def cta():return '''<div class="wrap band"><div><span class="eyebrow">从具体问题开始</span><h2>从一个真实业务问题开始。</h2><p class="lead">先定义什么是好结果，再讨论如何让 AI 做到。</p></div><a class="btn" href="/contact/">讨论你的业务场景 <span>↗</span></a></div>'''
 pages={}
 pages['how-it-works']=('工作原理','''<div class="wrap subhero"><span class="eyebrow">工作原理</span><h1>模型之外，<br>还有一整套工作要做好。</h1><p class="lead">所谓 Harness，就是围绕模型的执行系统：上下文、工具、流程与检查，作为一个整体来设计。模型负责推理，Harness 组织这些环节；我们从业务验收标准出发，设计每一个部分。</p></div><div data-dual-loop></div><section class="light"><div class="wrap"><span class="eyebrow">系统的组成</span><h2>为业务补齐四个层次。</h2><div class="sysgrid"><div><h3>模型 · 推理能力</h3><p>选择与任务匹配的模型与推理预算。</p></div><div><h3>信息与工具 · 任务资源</h3><p>授权资料、来源证据与可用工具。</p></div><div><h3>流程与权限 · 执行边界</h3><p>执行步骤、权限范围与人工节点。</p></div><div><h3>评测与反馈 · 改进依据</h3><p>验收标准、失败分类与回归检查。</p></div></div><p class="lead">这是一种系统设计方法，不意味着所有业务都能自动优化，也不等于持续训练模型权重。</p><p class="hl-approach-links"><a href="/data-factory/">查看数据工厂合成演示 →</a><a href="/research/">阅读实践笔记 →</a></p></div></section><section class="wrap"><span class="eyebrow">试点交付方向</span><h2>可交付的，不只有一次回答。</h2><div class="steps"><div class="step"><h3>业务专属 Harness</h3><p>任务定义、数据与工具接入方案、权限及人工节点。</p></div><div class="step"><h3>可执行的质量标准</h3><p>代表性样本、评测维度、失败分类与回归检查方法。</p></div><div class="step"><h3>受控的版本改进机制</h3><p>候选与基线对比、独立验证、发布边界和回退方案。</p></div><div class="step"><h3>可追溯的运行记录</h3><p>将来源、版本、执行步骤与人工决策纳入试点设计。</p></div></div><p class="notice">以上是服务设计与试点交付方向。具体能力、接入方式和交付范围以场景评估与合作约定为准。</p></section>''')
@@ -20,11 +21,14 @@ extend(pages,'zh')
 extend(en_pages,'en')
 from solutions import add_solutions
 from demo import add_demo
+from freight_page import add_freight
 from business import home_body, contact_body
 add_solutions(pages,'zh')
 add_solutions(en_pages,'en')
 add_demo(pages,'zh')
 add_demo(en_pages,'en')
+add_freight(pages,'zh')
+add_freight(en_pages,'en')
 for lang, content in [('zh',pages),('en',en_pages)]:
  for slug,(title,body) in content.items():
   if not slug: body=home_body(lang)
@@ -32,7 +36,7 @@ for lang, content in [('zh',pages),('en',en_pages)]:
   if slug=='contact': body=contact_body(body,lang)
   base='/' if lang=='zh' else '/en/'
   def url(s):return '/zh/' if lang=='zh' and not s else base+(s+'/' if s else '')
-  en_labels={'':'Home','demo':'Demo','how-it-works':'Approach','solutions':'Examples','data-factory':'Data factory','research':'Field notes','faq':'FAQ','contact':'Contact'}
+  en_labels={'':'Home','demo':'Demo','how-it-works':'Approach','solutions':'Examples','data-factory':'Data factory','research':'Field notes','faq':'FAQ','contact':'Submit a request' if INTAKE_ENABLED else 'Contact'}
   def nav_link(s,label):
    style=' class="hl-nav-contact"' if s=='contact' else ''
    current=' aria-current="page"' if s==slug else ''
@@ -45,12 +49,13 @@ for lang, content in [('zh',pages),('en',en_pages)]:
   page_title=TITLES[slug][lang=='en']
   desc,seo=metadata(lang,slug,page_title)
   robots='index,follow' if PRODUCTION else 'noindex,nofollow'
-  solution_style='<link rel="stylesheet" href="/assets/solutions.css">' if slug=='solutions' else ''
-  freight_script='<script defer src="/assets/freight-workflow.js"></script>' if slug=='solutions' else ''
+  solution_style='<link rel="stylesheet" href="/assets/solutions.css">' if slug in ('solutions','freight-assistant') else ''
+  intake_script='<script defer src="/assets/intake.js"></script>' if slug=='contact' and INTAKE_ENABLED else ''
+  freight_script='<script defer src="/assets/freight-workflow.js"></script>' if slug in ('solutions','freight-assistant') else ''
   # demo.css stays last on the demo page, so shared overrides in business.css use `body`-level specificity.
   demo_style='<link rel="stylesheet" href="/assets/demo.css">' if slug=='demo' else ''
   demo_script='<script defer src="/assets/demo.js"></script>' if slug=='demo' else ''
-  html=f'''<!doctype html><html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page_title)} | HarnessLoop</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}">{seo}<meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#fbf6ed"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css">{solution_style}<link rel="stylesheet" href="/assets/business.css">{demo_style}{demo_script}<script src="/assets/language.js"></script><script defer src="/assets/app.js"></script><script defer src="/assets/evolution.js"></script><script defer src="/assets/video.js"></script><script defer src="/assets/motion.js"></script>{freight_script}</head><body><a class="skip" href="#main">{'跳转到主要内容' if lang=='zh' else 'Skip to content'}</a><header><div class="wrap nav"><a class="brand" href="{url('')}" aria-label="HarnessLoop {'首页' if lang=='zh' else 'home'}"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{links}</nav><div class="navtools">{switch}<button class="menu" aria-label="{'切换导航' if lang=='zh' else 'Toggle navigation'}" aria-expanded="false" aria-controls="navigation">{'菜单' if lang=='zh' else 'Menu'}</button></div></div></header><main id="main">{body}{(cta() if lang=='zh' else en_cta().replace('href="/contact/"','href="/en/contact/"')) if slug not in ['','contact','privacy','solutions','demo'] else ''}</main><footer><div class="wrap foot"><div>© 2026 HarnessLoop <span>{'为业务而构建。' if lang=='zh' else 'Built around your work.'}</span></div><div class="foot-pricing">{'一次性部署 · 年度维保 · 无按坐席订阅 · 试点开放中' if lang=='zh' else 'One-time setup · Annual maintenance · No per-seat subscription · Pilots available'}</div><div><a class="footer-email" href="mailto:contact@harnessloop.ai">contact@harnessloop.ai</a><br><a href="{url('research')}">{'实践笔记' if lang=='zh' else 'Field notes'}</a> · <a href="{url('data-factory')}">{'数据工厂' if lang=='zh' else 'Data factory'}</a> · <a href="{url('privacy')}">{'隐私说明' if lang=='zh' else 'Privacy'}</a><br><span class="foot-local">{'简报在本地生成' if lang=='zh' else 'Briefs are generated locally'}</span></div></div></footer></body></html>'''
+  html=f'''<!doctype html><html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page_title)} | HarnessLoop</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}">{seo}<meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#fbf6ed"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css">{solution_style}<link rel="stylesheet" href="/assets/business.css">{demo_style}{demo_script}{intake_script}<script src="/assets/language.js"></script><script defer src="/assets/app.js"></script><script defer src="/assets/evolution.js"></script><script defer src="/assets/video.js"></script><script defer src="/assets/motion.js"></script>{freight_script}</head><body><a class="skip" href="#main">{'跳转到主要内容' if lang=='zh' else 'Skip to content'}</a><header><div class="wrap nav"><a class="brand" href="{url('')}" aria-label="HarnessLoop {'首页' if lang=='zh' else 'home'}"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{links}</nav><div class="navtools">{switch}<button class="menu" aria-label="{'切换导航' if lang=='zh' else 'Toggle navigation'}" aria-expanded="false" aria-controls="navigation">{'菜单' if lang=='zh' else 'Menu'}</button></div></div></header><main id="main">{body}{(cta() if lang=='zh' else en_cta().replace('href="/contact/"','href="/en/contact/"')) if slug not in ['','contact','privacy','solutions','demo','freight-assistant'] else ''}</main><footer><div class="wrap foot"><div>© 2026 HarnessLoop <span>{'为业务而构建。' if lang=='zh' else 'Built around your work.'}</span></div><div class="foot-pricing">{'一次性部署 · 年度维保 · 无按坐席订阅 · 试点开放中' if lang=='zh' else 'One-time setup · Annual maintenance · No per-seat subscription · Pilots available'}</div><div><a class="footer-email" href="mailto:contact@harnessloop.ai">contact@harnessloop.ai</a><br><a href="{url('research')}">{'实践笔记' if lang=='zh' else 'Field notes'}</a> · <a href="{url('data-factory')}">{'数据工厂' if lang=='zh' else 'Data factory'}</a> · <a href="{url('privacy')}">{'隐私说明' if lang=='zh' else 'Privacy'}</a><br><span class="foot-local" hidden>{'简报在本地生成' if lang=='zh' else 'Briefs are generated locally'}</span></div></div></footer></body></html>'''
   html=html.replace(' <span>↗</span>','').replace('<span>↗</span>','').replace(' ↗','').replace('↗','')
   path=root/('en' if lang=='en' else ('zh' if not slug else ''))/slug/'index.html';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(html)
 (root/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#fbf6ed"/><path d="M14 20h25a13 13 0 0 1 0 26H25a13 13 0 0 1 0-26M14 20v12m0-12h12" fill="none" stroke="#933d2b" stroke-width="4"/></svg>')

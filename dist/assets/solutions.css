@@ -197,3 +197,4 @@ html[lang^="zh"] .hl-solutions-hero h1,[lang^="zh"] .hl-solutions-hero h1 {lette
   .hl-freight-graph ul { min-height:auto;grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); }
 }
 @media (prefers-reduced-motion:reduce) { .hl-freight-graph path.is-active { animation:none; } }
+.hl-freight-page-cards { margin:1.25rem 0; padding:0; }
