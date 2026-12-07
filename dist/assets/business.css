@@ -619,3 +619,16 @@ main [data-phase="4"] .branch-route:first-of-type {color:#bfe6d6}
 main .branch-route.rejected {color:#b3a091}
 main .orbit-path {stroke:#9a7460}
 main .orbit-path circle {fill:#f3c1a7}
+
+.hl-intake {padding:clamp(1.15rem,4vw,2.2rem);border:1px solid #d8c9b7;border-radius:1rem;background:#fffaf3;margin-bottom:1rem}
+.hl-intake h2 {margin:0 0 .5rem;font-size:clamp(1.5rem,3vw,2.2rem)}
+.hl-intake label {display:block;margin:1rem 0;font-weight:650}
+.hl-intake input,.hl-intake textarea {display:block;width:100%;font:inherit;font-weight:400;color:#33261f;background:white;border:1px solid #ad9888;border-radius:.45rem;min-height:44px;margin-top:.35rem;padding:.65rem;box-sizing:border-box}
+.hl-intake :is(input,textarea,button,a):focus-visible {outline:2px solid #853925;outline-offset:3px}
+.hl-intake .hl-biz-button:disabled {opacity:.67;cursor:default}
+.hl-intake [data-intake-status] {overflow-wrap:anywhere;margin:.85rem 0 0;font-weight:650}
+.hl-intake [data-intake-status]:empty {display:none}
+.hl-intake .hl-intake-warning {font-size:.86rem;color:#5a493d}
+.hl-contact-primary {min-width:0}
+
+@media (max-width:700px) { .hl-contact-primary:has([data-intake][data-enabled="1"]) { grid-row:1; } }

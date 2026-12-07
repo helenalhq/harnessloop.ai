@@ -1,13 +1,14 @@
 """Business-first landing and contact layout. Contact controls are reused, not reimplemented."""
 from html import escape
 from refine import system
+from intake import intake_form, ENABLED
 
 COPY = {
     'zh': {
         'tag': 'HarnessLoop · 为你的业务构建 AI 助手',
         'hero': '把你的系统和流程，做成一个会持续改进的 AI 助手。',
         'lead': '你讲清现在怎么做，我们把获准使用的系统、资料和工具接起来，把流程跑通、装到你选定的设备上。上线后，助手从核对和纠错中提出改进；先验证，再由你决定是否更新。',
-        'cta': '讨论你的业务场景',
+        'cta': '提交你的需求' if ENABLED else '讨论你的业务场景',
         'demo_cta': '看两个业务方案',
         'brief_cta': '下载晨报样例（PDF）',
         'pains_kicker': '以货代为例 · 每个数字都可点击核查',
@@ -74,7 +75,7 @@ COPY = {
         'tag': 'AI ASSISTANTS BUILT FOR YOUR OPERATIONS',
         'hero': 'Connect your systems. Build an AI assistant that gets better with use.',
         'lead': 'Show us how the work gets done today. We connect the tools and sources you approve, get the workflow running on a device you choose, and turn corrections into tested improvements you decide whether to release.',
-        'cta': 'Discuss your workflow',
+        'cta': 'Tell us what you need' if ENABLED else 'Discuss your workflow',
         'demo_cta': 'Explore both solutions',
         'brief_cta': 'Get a sample morning brief',
         'pains_kicker': 'TAKE FREIGHT FORWARDING · EVERY NUMBER, CHECKABLE AT THE SOURCE',
@@ -171,7 +172,7 @@ def home_body(lang):
     )
     cards = []
     for asset, (industry, headline, pain, nodes, sample, delivery) in zip(('freight', 'medical'), c['cards']):
-        target = prefix + 'solutions/#hl-sample-' + asset
+        target = prefix + ('freight-assistant/' if asset=='freight' else 'solutions/#hl-sample-' + asset)
         steps = []
         for i, (label, value) in enumerate(zip(c['node_labels'], nodes)):
             icon = ('sources', 'assistant', 'output')[i]
@@ -258,6 +259,6 @@ def contact_body(prepared, lang):
           <div class="contact-address">{email}</div>
           <h2>{escape(c['engagement'])}</h2><ol>{steps}</ol>
         </div>
-        <details class="box hl-contact-brief"><summary>{escape(c['brief_toggle'])}</summary><div class="hl-contact-brief-body">{tool}</div></details>
+        <div class="hl-contact-primary">{intake_form(lang)}<details class="box hl-contact-brief"><summary>{escape(c['brief_toggle'])}</summary><div class="hl-contact-brief-body">{tool}</div></details></div>
       </section>{suffix}
     </div>'''

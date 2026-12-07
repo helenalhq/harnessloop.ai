@@ -68,3 +68,14 @@ Stable language URLs, bilingual visible FAQ with matching JSON-LD, Organization/
 ## Review (2026-11-26)
 
 Page titles name the page's subject rather than only its nav label. The demo states its counts consistently and no longer suggests that static rows expand. On narrow screens the audit table stacks into cards and the statistics row keeps three columns. Legacy home-page code was removed. Not done yet: a real lead-capture form (the brief is still generated locally and sent by the visitor) and A/B tests on the calls to action.
+
+## Website inquiry setup
+
+The submission form is off on production unless the site is built with `LEAD_INTAKE_ENABLED=1`. A default Preview shows the disabled design. The existing direct email and local email draft remain accessible. No automated outbound email is configured; the restricted database is the source of truth until an owner assigns inbox notifications and validates them.
+
+1. Use dedicated, separately scoped HarnessLoop Supabase projects for Preview and Production, never another product database. Apply `supabase/intake.sql` separately, then as the database owner insert one row into `harnessloop_intake.config(environment)` using exactly `preview` or `production` for that project. Do not change the marker to reuse a project across environments.
+2. In each corresponding Vercel environment configure `LEAD_DB_URL` (project API origin, no path), `LEAD_DB_SECRET` (server-only Supabase secret key), and a separate random `LEAD_HMAC_SECRET` of at least 32 characters. Vercel system environment variables must be exposed for `VERCEL_ENV`, `VERCEL_URL`, and `VERCEL_BRANCH_URL`. Never put keys in HTML, repository or chat.
+3. Set `LEAD_INTAKE_ENABLED=1` only for the environment whose database is configured. Redeploy, submit one fictional lead, confirm the exact receipt UUID exists in `harnessloop_intake.leads`, test a retry and verify email fallback. Do not claim receipt on any failed or unconfirmed write. Unset the feature flag and redeploy to fall back to email without deleting received leads.
+4. The project owner reads inquiries through private Supabase dashboard access. Use the `reviewed_at` column to record triage; do not share the table with visitors. Agree who checks inquiries and how long to retain them before production. Delete synthetic rows after acceptance and keep content/addresses out of public analytics.
+
+The function has no read or list endpoint. Only the backend can invoke storage. A per-network hashed hourly bucket and an idempotency UUID help curb accidental duplicate requests; no raw IP is stored by the intake code. Runtime failures leave the client form available for retry or direct email.
