@@ -127,3 +127,7 @@ html[lang^=zh] .hl-video-layout h2 {max-width:14em}
   .hl-studio .hl-biz-hero h1 {overflow-wrap:normal}
   .hl-studio .hl-biz-button,.hl-studio .hl-biz-secondary {padding-inline:12px;font-size:.93rem}
 }
+/* Keep headline phrases together on desktop without leaving a one-word last line. */
+html[lang=en] .hl-studio .hl-home .hl-biz-hero h1 {font-size:clamp(2.25rem,4.55vw,4.2rem);letter-spacing:-.055em;max-width:18ch}
+html[lang=en] .hl-studio .hl-home .hl-biz-hero h1 em {text-wrap:balance}
+.hl-studio #hl-freight-workflow {scroll-margin-top:112px}
