@@ -132,7 +132,7 @@ def add_solutions(pages, lang):
     data = COPY[lang]
     contact = '/en/contact/' if lang == 'en' else '/contact/'
     freight_page = '/en/freight-assistant/' if lang == 'en' else '/freight-assistant/'
-    freight_label = 'View the freight solution' if lang == 'en' else '查看货代晨报方案'
+    freight_label = 'Explore the freight forwarding assistant' if lang == 'en' else '查看货代智能助手'
     diagram_title, diagram_label, diagram_steps = data['diagram']
     diagram = ''.join(
         f'<li class="hl-workflow-step"><span class="hl-workflow-icon">{_icon(icon)}</span>'

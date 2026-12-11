@@ -1,0 +1,46 @@
+from html.parser import HTMLParser
+from pathlib import Path
+import json
+import re
+
+class Parsed(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.text = path.read_text()
+        self.links = []
+        self.attrs = {}
+        self.feed(self.text)
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'a':
+            self.links.append(a.get('href', ''))
+        if tag == 'link':
+            self.attrs[a.get('hreflang', a.get('rel'))] = a.get('href')
+
+guides = ('freight-email-automation', 'shipment-exception-management')
+site = 'https://harnessloop.ai'
+for lang, prefix, title in [('zh', '/', '货代智能助手'), ('en', '/en/', 'AI Assistant for Freight Forwarders')]:
+    paths = [prefix + slug + '/' for slug in ('freight-assistant', *guides)]
+    product, *pages = [Parsed(Path('dist')/p.lstrip('/')/'index.html') for p in paths]
+    assert re.search(r'<h1[^>]*>\s*' + re.escape(title) + r'\s*</h1>', product.text), lang
+    assert title in product.text.split('</title>', 1)[0], lang
+    assert ('另行评估' if lang == 'zh' else 'assessed separately') in product.text, lang
+    assert len(re.findall(r'<details class="hl-freight-faq-item"', product.text)) == 4, lang
+    assert all(p in product.links for p in paths[1:]), lang
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', product.text).group(1))['@graph']
+    service = graph[-1]['mainEntity']
+    assert service['@type'] == 'Service' and service['name'] == title
+    assert service['offers']['price'] == 2500 and service['offers']['priceCurrency'] == 'USD'
+    assert service['offers']['url'] == site + paths[0] + '#freight-plan'
+    assert 'checkout' not in json.dumps(service)
+    home_path = Path('dist/zh/index.html' if lang == 'zh' else 'dist/en/index.html')
+    assert paths[0] in Parsed(home_path).links
+    for page, path, slug in zip(pages, paths[1:], guides):
+        assert page.attrs['canonical'] == site + path
+        assert page.attrs['zh-CN'] == site + '/' + slug + '/'
+        assert page.attrs['en'] == site + '/en/' + slug + '/'
+        assert paths[0] in page.links and paths[0] + '#freight-plan' in page.links
+        assert any(h.startswith('https://') for h in page.links)
+        assert page.text.count('<h1') == 1
+    assert all(site+p in Path('dist/sitemap.xml').read_text() for p in paths)
+print('PASS freight discovery: bilingual positioning, scope, two linked guides, business offer and discovery metadata')

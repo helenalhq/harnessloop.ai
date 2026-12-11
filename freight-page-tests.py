@@ -1,0 +1,35 @@
+from html.parser import HTMLParser
+from pathlib import Path
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids, self.links = [], []
+        self.feed(Path(path).read_text())
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "a":
+            self.links.append(a.get("href", ""))
+
+for prefix, report_path in (("", "sample-brief-zh.pdf"), ("en/", "sample-brief.pdf")):
+    p = 'dist/' + prefix + 'freight-assistant/index.html'
+    page = Page(p)
+    assert {'freight-preview', 'freight-pilot', 'hl-freight-workflow'} <= set(page.ids), p
+    assert all(page.ids.count(anchor) == 1 for anchor in ('freight-preview', 'freight-pilot', 'hl-freight-workflow')), p
+    assert '/'+prefix+'contact/#contact-email' in page.links, p
+    assert '/assets/'+report_path in page.links and (Path('dist/assets')/report_path).is_file(), p
+    assert '#hl-freight-workflow' in page.links
+    assert 'href="/' + ('freight-assistant/' if prefix else 'en/freight-assistant/') + '"' in Path(p).read_text(), p
+print('Freight product page: bilingual pilot, evidence, walkthrough, sample PDFs and contact verified')
+for lang in ('zh', 'en'):
+    prefix = 'en/' if lang == 'en' else ''
+    html = Path('dist/'+prefix+'freight-assistant/index.html').read_text()
+    p = Page('dist/'+prefix+'freight-assistant/index.html')
+    assert '<p class="hl-freight-short-price"><strong>US$2,500</strong>' in html
+    assert '<p class="hl-freight-amount"><strong>US$2,500</strong>' in html
+    assert p.ids.count('freight-plan') == 1 and '#freight-plan' in p.links, lang
+    assert '/'+prefix+'contact/#contact-email' in p.links, lang
+    assert not any('checkout' in a or 'creem.io' in a for a in p.links), lang
+print('Standard commercial offer: bilingual fixed price, scoping before payment and existing contact path verified')

@@ -1,48 +1,196 @@
+"""Product page for a scoped import-operations deployment; all examples are synthetic."""
 from html import escape
 from freight_workflow import walkthrough
-from intake import ENABLED
+
+STANDARD_PRICE = 'US$2,500'
 
 PAGES = {
-'zh': (
- '货代晨报自动化',
- '把进口待办整理成一份晨报，发到客服每天用的地方。',
- '货运台账、改期邮件、免堆截止与待确认事项不用再各处翻。我们按你的业务配置货代智能助手，把当天该跟进的票和柜、信息来源，以及谁该接手整理到一起。',
- '从一个流程开始：进口待办晨报',
- (
- ('接入什么','先接你授权的货运台账和业务邮箱。码头数据不可直连时，保留人工查询和记录来源的步骤。'),
- ('交付什么','配置好的助手、晨报样式和负责人工作台。按约定发到 Outlook 或 Teams，能追查原始依据、报告版本和投递结果。'),
- ('怎样算做成','用约定的样票验证归票、日期冲突、证据缺失和投递失败；不把未知写成已确认，不代放货或改单。'),
- ),
- '查看晨报 PDF 样例','公开演示使用合成数据。系统连接、运行时间和权限在合作前确认。',
- '提交类似需求' if ENABLED else '讨论你的进口晨报流程',
-),
-'en': (
- 'Freight Morning Brief Automation',
- 'Get import follow-ups in one brief, delivered where your team already works.',
- 'Stop reconciling shipment records, change emails and last free days by hand. We configure a freight assistant that shows which shipments and containers need attention, what supports each finding and who should take over.',
- 'Start with one workflow: the import morning brief',
- (
- ('Connect approved sources','Start with the freight records and operations inbox you authorize. Where terminal information needs a manual check, preserve that step and its evidence.'),
- ('Get a brief and a workbench','Receive a configured assistant, brief template and lead’s workbench. Deliver through the agreed Outlook or Teams channel and track the underlying evidence, report versions and delivery results.'),
- ('Agree how to verify it','Use agreed sample shipments to test matching, conflicting dates, missing evidence and delivery failures. The assistant does not release cargo or edit shipment records in this workflow.'),
- ),
- 'View a sample morning brief (PDF)','This public demo uses synthetic data. We confirm integrations, schedules and permissions before setup.',
- 'Submit a similar request' if ENABLED else 'Discuss your import brief',
-)
+    'zh': {
+        'title': '货代智能助手',
+        'hero': '把货代跟单从邮箱搬到一张待办清单上。',
+        'lead': '给国际货代操作和客服团队用的 AI 助手。把业务邮箱里的变更与货运台账按票、按柜对照，标出今天要跟进的异常和需要人工确认的事项。',
+        'cta': '查看标准版与价格',
+        'short_price': '标准版 · 一次性',
+        'sample': '查看晨报样例（PDF）',
+        'walk': '看它怎样处理冲突',
+        'example': '晨报预览 · 合成场景',
+        'status': '待核对',
+        'issue': '同一个柜，两条免堆截止日期',
+        'sources': (('货运台账', '周五 · 原记录'), ('改期邮件', '周四 · 新通知')),
+        'action': '先由进口操作负责人向码头确认；晨报保留两条依据，不擅自覆盖日期。',
+        'features_title': '接着用你的货代系统，少在系统之间来回查',
+        'features': (
+            ('按票、按柜对照','同一张提单有多个柜，也分别列出各自的截止和待办。'),
+            ('先看需要人处理的事','并列显示日期冲突、未确认到账或待审批项，并说明接下来该核对什么。'),
+            ('报告可回查、可交接','保留来源和报告版本。正式配置后可投递到约定的 Outlook 或 Teams，负责人不用翻回所有邮件。'),
+        ),
+        'offer_label': '进口晨报标准版',
+        'offer_title': '把进口晨报交付给一支团队',
+        'offer_payment': '一次性项目价',
+        'offer_intro': '这是安装和交付套餐，不是一次性的样本报告。适合一支仍要每天对照货运台账和改期邮件的进口操作组。',
+        'included': (
+            '一处办公室 · 一台工作电脑 · 一个进口晨报流程',
+            '在客户电脑安装助手，配置一份标准台账导出、一处授权业务邮箱或邮件导出。',
+            '交付晨报模板、待核事项工作台、运行记录与操作手册；培训一位负责人。',
+            '与人工清单并行核对五个当地工作日；若客户同意并通过权限和投递测试，可设置一处内部 Outlook 或 Teams 投递。',
+            '验收后 14 天内修正在约定范围内发现的问题。',
+        ),
+        'excluded': '不含对外自动发信、放货、改单、多办公室或新增系统开发。第三方账号与订阅由客户自行准备。',
+        'offer_cta': '申请安装评估',
+        'offer_caption': '先确认电脑、数据来源和权限，双方确认交付范围后再下单。无需先付款。',
+        'pilot_title': '怎么确认装好后能用',
+
+        'pilot_steps': (
+            ('先用历史样本','约定数据处理方式后，用脱敏台账和变更邮件回放一个历史工作日；不需要先开正式账号。'),
+            ('把结果摊开对照','拿晨报和人工清单核对漏项、串柜、冲突和耗时；看哪些已经能用，哪些仍需团队确认。'),
+            ('签认后交接','业务负责人核对关键待办、证据和缺口。定时运行或内部投递在授权和实测通过后启用。'),
+        ),
+        'footer_cta': '邮件申请安装评估',
+        'footnote': '首次联系我们只需描述团队规模、现用系统和目前最容易漏的事项。请不要在邮件里附真实单据、账号或客户资料。',
+    },
+    'en': {
+        'title': 'AI Assistant for Freight Forwarders',
+        'hero': 'Turn shipment emails into follow-ups your team can act on.',
+        'lead': 'Freight forwarding workflow automation for operations and customer service teams. Match updates from your business inbox to existing shipments, flag conflicting deadlines, and show who needs to check them.',
+        'cta': 'See package & price',
+        'short_price': 'Standard package · one-time',
+        'sample': 'View a full sample brief (PDF)',
+        'walk': 'See how it handles a conflict',
+        'example': 'MORNING BRIEF PREVIEW · SYNTHETIC EXAMPLE',
+        'status': 'Needs verification',
+        'issue': 'One container, two last free dates',
+        'sources': (('Shipment record', 'Friday · earlier record'), ('Change email', 'Thursday · newer notice')),
+        'action': 'The import operations lead checks with the terminal. The brief keeps both sources without replacing either date.',
+        'features_title': 'Work from the freight systems you already use',
+        'features': (
+            ('Match by shipment and container','Keep deadlines and follow-ups separate even when several containers share the same bill of lading.'),
+            ('Put exceptions first','Show conflicting dates, unconfirmed payments or pending approvals together with what a person should check next.'),
+            ('Trace the report and hand it off','Keep sources and report versions. Once configured, deliver to the agreed Outlook or Teams channel without asking the lead to dig through every thread.'),
+        ),
+        'offer_label': 'IMPORT MORNING BRIEF · STANDARD',
+        'offer_title': 'One import desk, set up and verified',
+        'offer_payment': 'one-time package price',
+        'offer_intro': 'A working installation, not a one-off sample report. For an import team that still checks shipment records against change emails every morning.',
+        'included': (
+            'One office, one workstation, and one import morning-brief workflow.',
+            'Local assistant setup using one standard shipment export and one approved mailbox or mail export.',
+            'Brief template, exception workbench and run history, plus a runbook and training for one operations lead.',
+            'Five local business days of comparison with your manual checklist. One internal Outlook or Teams destination can be configured after access and delivery checks.',
+            '14 days of fixes for in-scope issues after acceptance.',
+        ),
+        'excluded': 'No outbound customer messaging, cargo release, edits to shipment records, multi-office deployment, or new integrations. Third-party accounts and subscriptions are not included.',
+        'offer_cta': 'Request a setup assessment',
+        'offer_caption': 'Confirm the workstation, inputs and permissions before ordering. No payment is due to request an assessment.',
+        'pilot_title': 'How we verify it with your team',
+
+        'pilot_steps': (
+            ('Replay historical samples','After agreeing on data handling, use de-identified shipment records and change emails from one historical business day. No production access needed up front.'),
+            ('Compare against the manual list','Check missed items, mismatched containers, conflicting evidence and time spent. See what works and what still needs a human check.'),
+            ('Hand over after sign-off','Your lead signs off on critical follow-ups, evidence, and gaps. Scheduling or internal delivery is enabled only after authorization and testing.'),
+        ),
+        'footer_cta': 'Email us about setup',
+        'footnote': 'For your first email, tell us the size of your team, the tools you use and what tends to slip through. Please leave out shipment documents, credentials and customer information.',
+    },
 }
 
-def add_freight(pages,lang):
-    title,hero,lead,phase,blocks,sample,note,cta=PAGES[lang]
-    base='/en/' if lang=='en' else '/'
-    brief='/assets/sample-brief.pdf' if lang=='en' else '/assets/sample-brief-zh.pdf'
-    cards=''.join(f'<li><h3>{escape(a)}</h3><p>{escape(b)}</p></li>' for a,b in blocks)
-    pages['freight-assistant']=(title,f'''<div class="hl-solutions">
-      <section class="hl-solutions-hero"><div class="wrap hl-hero-copy">
-      <p class="hl-kicker">{escape(title)}</p><h1>{escape(hero)}</h1><p class="hl-intro">{escape(lead)}</p>
-      <div class="hl-actions"><a class="hl-action hl-action--primary" href="{base}contact/">{escape(cta)}</a>
-      <a class="hl-action hl-action--secondary" href="{brief}">{escape(sample)}</a></div>
-      </div></section>
-      <section class="wrap hl-showcases"><h2>{escape(phase)}</h2>
-      <ol class="hl-run-steps hl-freight-page-cards">{cards}</ol><p>{escape(note)}</p>
-      {walkthrough(lang)}
-      <div class="hl-actions"><a class="hl-action hl-action--primary" href="{base}contact/">{escape(cta)}</a></div></section></div>''')
+
+FREIGHT_FAQ = {
+    'zh': (
+        ('它是新的货代软件吗？', '不是新的货代管理系统。助手使用你授权的台账导出和业务邮箱处理待办，原系统继续保留正式记录。'),
+        ('只做进口吗？', '现有标准版先交付一条进口操作流程。出口跟单、报价、订舱或客服自动回复可以讨论，但不属于现成套餐。'),
+        ('能和 Outlook 或 Teams 一起用吗？', '可评估经授权的 Outlook 邮箱或邮件导出；管理员授权并测试通过后，可配置一处 Outlook 或 Teams 内部投递。未接通的系统不会假装已读取。'),
+        ('US$2,500 包括什么？', '一次性安装交付：一处办公室、一台工作电脑、一条进口晨报工作流，包含操作交接及五个当地工作日并行核对。评估不收费，外部账户和订阅不包含。'),
+    ),
+    'en': (
+        ('Does it replace our freight forwarding software?', 'No. It works from approved shipment exports and business email. Your current freight software remains the system of record.'),
+        ('Is it for imports only?', 'The current standard package covers one import operations workflow. Export follow-up, quoting, booking and automated customer replies may be discussed, but are not included.'),
+        ('Can we use Outlook or Teams?', 'We assess access to one approved Outlook inbox or a mail export. One internal Outlook or Teams destination can be set up after permission and delivery checks. Unconnected sources are never represented as read.'),
+        ('What does US$2,500 cover?', 'One-time setup for one office, one workstation and one import morning brief, plus handover and five local business days of parallel checks. Assessment is free. Third-party accounts and subscriptions are not included.'),
+    ),
+}
+
+def _guides(base, lang):
+    labels = (('Freight email automation: matching Outlook to shipments',
+               'Shipment exception management: conflicting last free dates')
+              if lang == 'en' else
+              ('货代邮件自动化：Outlook 邮件怎么归票',
+               '货代异常跟进：免堆截止不一致怎么办'))
+    return ''.join(f'<a href="{base}{slug}/">{escape(label)}</a>' for slug, label in
+                   zip(('freight-email-automation', 'shipment-exception-management'), labels))
+
+
+def _cards(items):
+    return ''.join(f'<li><h3>{escape(title)}</h3><p>{escape(body)}</p></li>' for title, body in items)
+
+
+def add_freight(pages, lang):
+    c = PAGES[lang]
+    base = '/en/' if lang == 'en' else '/'
+    contact = f'{base}contact/#contact-email'
+    brief = '/assets/sample-brief.pdf' if lang == 'en' else '/assets/sample-brief-zh.pdf'
+    sources = ''.join(f'<div><dt>{escape(title)}</dt><dd>{escape(body)}</dd></div>'
+                      for title, body in c['sources'])
+    en = lang == 'en'
+    faq_title = 'Questions freight teams ask' if en else '货代团队常问的问题'
+    faq = ''.join(f'<details class="hl-freight-faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in FREIGHT_FAQ[lang])
+    scope = ('The demonstrable standard package covers import operations. Export, quoting and other workflows are assessed separately.' if en else '当前标准版可演示、可评估的是进口操作流程。出口、询报价及其他流程另行评估。')
+    guides = _guides(base, lang)
+    included = ''.join(f'<li>{escape(item)}</li>' for item in c['included'])
+    pages['freight-assistant'] = (c['title'], f'''<div class="hl-solutions hl-freight-product">
+      <section class="hl-solutions-hero" aria-labelledby="hl-freight-title">
+        <div class="wrap hl-hero-grid">
+          <div class="hl-hero-copy">
+            <p class="hl-kicker">{"HARNESSLOOP · FREIGHT OPERATIONS" if en else "哈洛智能 · 国际货代作业"}</p>
+            <h1 id="hl-freight-title">{escape(c['title'])}</h1>
+            <p class="hl-freight-value">{escape(c['hero'])}</p>
+            <p class="hl-intro">{escape(c['lead'])}</p>
+            <p class="hl-freight-scope">{escape(scope)}</p>
+            <div class="hl-actions">
+              <a class="hl-action hl-action--primary" href="#freight-plan">{escape(c['cta'])}</a>
+              <a class="hl-action hl-action--secondary" href="{brief}">{escape(c['sample'])}</a>
+            </div>
+            <p class="hl-freight-short-price"><strong>{STANDARD_PRICE}</strong> <span>{escape(c['short_price'])}</span></p>
+          </div>
+          <section class="hl-sample hl-freight-proof" id="freight-preview" aria-labelledby="freight-exception">
+            <p class="hl-kicker">{escape(c['example'])}</p>
+            <p class="hl-freight-badge">{escape(c['status'])}</p>
+            <h2 id="freight-exception">{escape(c['issue'])}</h2>
+            <dl>{sources}</dl>
+            <p class="hl-freight-next">{escape(c['action'])}</p>
+            <a class="hl-biz-text" href="#hl-freight-workflow">{escape(c['walk'])} <span aria-hidden="true">↓</span></a>
+          </section>
+        </div>
+      </section>
+      <section class="wrap hl-showcases" aria-labelledby="freight-features-title">
+        <h2 id="freight-features-title">{escape(c['features_title'])}</h2>
+        <ol class="hl-run-steps hl-freight-page-cards">{_cards(c['features'])}</ol>
+        {walkthrough(lang)}
+      </section>
+      <section class="wrap hl-showcases hl-freight-offer-wrap" id="freight-plan" aria-labelledby="freight-offer-title">
+        <div class="hl-freight-offer">
+          <div>
+            <p class="hl-kicker">{escape(c['offer_label'])}</p>
+            <h2 id="freight-offer-title">{escape(c['offer_title'])}</h2>
+            <p class="hl-freight-amount"><strong>{STANDARD_PRICE}</strong><span>{escape(c['offer_payment'])}</span></p>
+            <p>{escape(c['offer_intro'])}</p>
+            <div class="hl-actions"><a class="hl-action hl-action--primary" href="{contact}">{escape(c['offer_cta'])}</a></div>
+            <p class="hl-freight-advice">{escape(c['offer_caption'])}</p>
+          </div>
+          <div>
+            <ul class="hl-freight-included">{included}</ul>
+            <p class="hl-freight-advice">{escape(c['excluded'])}</p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap hl-showcases hl-freight-pilot" id="freight-pilot" aria-labelledby="freight-pilot-title">
+        <h2 id="freight-pilot-title">{escape(c['pilot_title'])}</h2>
+        <ol class="hl-run-steps hl-freight-page-cards">{_cards(c['pilot_steps'])}</ol>
+        <div class="hl-actions"><a class="hl-action hl-action--primary" href="{contact}">{escape(c['footer_cta'])}</a></div>
+        <p class="hl-freight-advice">{escape(c['footnote'])}</p>
+      </section>
+      <section class="wrap hl-showcases hl-freight-faq" aria-labelledby="freight-faq-title">
+        <h2 id="freight-faq-title">{faq_title}</h2>
+        {faq}
+        <div class="hl-approach-links" aria-label="{'Freight operations guides' if en else '货代操作指南'}">{guides}</div>
+      </section>
+    </div>''')

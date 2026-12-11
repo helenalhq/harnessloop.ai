@@ -42,5 +42,11 @@ def structured(lang,slug,title,desc):
  org={'@type':'Organization','@id':ORIGIN+'/#organization','name':'HarnessLoop','url':ORIGIN,'email':'contact@harnessloop.ai'}
  web={'@type':'WebSite','@id':ORIGIN+'/#website','url':ORIGIN,'name':'HarnessLoop','publisher':{'@id':org['@id']},'inLanguage':['zh-CN','en']}
  page={'@type':'FAQPage' if slug=='faq' else 'WebPage','@id':url+'#webpage','url':url,'name':title+' | HarnessLoop','description':desc,'inLanguage':'en' if lang=='en' else 'zh-CN','isPartOf':{'@id':web['@id']},'about':{'@id':org['@id']}}
+ if slug=='freight-assistant':
+  from freight_page import PAGES
+  page['mainEntity']={'@type':'Service','@id':url+'#service','url':url,'name':PAGES[lang]['title'],
+    'description':desc,'provider':{'@id':org['@id']},
+    'offers':{'@type':'Offer','price':2500,'priceCurrency':'USD','url':url+'#freight-plan',
+      'name':'Import Morning Brief Standard' if lang=='en' else '进口晨报标准版'}}
  if slug=='faq':page['mainEntity']=[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ[lang]]
  return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':[org,web,page]},ensure_ascii=False).replace('<','\\u003c')+'</script>'
