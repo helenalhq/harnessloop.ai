@@ -1,12 +1,8 @@
 /* The editorial system is scoped to the bilingual Solutions routes. */
 .hl-solutions {
-  --hl-paper: #f7f1e8;
-  --hl-light: #fffaf2;
-  --hl-ink: #281d18;
-  --hl-muted: #655850;
-  --hl-divider: #ded0c0;
-  --hl-rust: #a14431;
-  --hl-dark: #261a17;
+  --hl-paper:var(--bg); --hl-light:var(--white); --hl-ink:var(--ink);
+  --hl-muted:var(--muted); --hl-divider:var(--line);
+  --hl-rust:var(--accent); --hl-dark:var(--forest);
   color: var(--hl-ink);
   background: var(--hl-paper);
 }
@@ -20,7 +16,7 @@
   background:radial-gradient(ellipse at 85% 45%,#734132 0%,#38231d 41%,#241a16 77%);
   border-bottom:4px solid #a8543c;
 }
-.hl-hero-grid {display:grid;grid-template-columns:1.15fr minmax(280px,.85fr);gap:clamp(38px,6vw,88px);align-items:center;padding-block:clamp(68px,10vw,142px)}
+.hl-hero-grid {display:grid;grid-template-columns:1.15fr minmax(280px,.85fr);gap:clamp(38px,6vw,88px);align-items:center;padding-block:clamp(38px,5vw,76px)}
 .hl-hero-copy,.hl-workflow {min-width:0}
 .hl-kicker {display:flex;align-items:center;gap:10px;font-size:.75rem;font-weight:700;letter-spacing:.085em;color:var(--hl-rust)}
 .hl-hero-kicker {color:#f0a181;margin-bottom:18px}
@@ -73,7 +69,7 @@ html[lang^="zh"] .hl-solutions-hero h1,[lang^="zh"] .hl-solutions-hero h1 {lette
 .hl-sample h4 {font-size:1rem}
 .hl-sample dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .hl-sample dl>div {background:#f6eee6;border:1px solid #e5d7c9;border-radius:5px;padding:12px;min-width:0}
-.hl-sample dt {color:#713427;font-size:.8rem;font-weight:700;margin-bottom:6px}
+.hl-sample dt {color:var(--accent);font-size:.8rem;font-weight:700;margin-bottom:6px}
 .hl-sample dd {font-size:.85rem;line-height:1.5;color:var(--hl-ink);overflow-wrap:anywhere}
 .hl-run {background:#efe3d4;border-block:1px solid #e1d2c2}
 .hl-run h2 {margin-top:13px}
@@ -115,12 +111,11 @@ html[lang^="zh"] .hl-solutions-hero h1,[lang^="zh"] .hl-solutions-hero h1 {lette
 @media(max-width:540px) {.hl-sample--isf dl {grid-template-columns:1fr}}
 
 /* Output first: the sample is the hero of each complete example. */
-.hl-solutions .hl-solutions-hero {padding:clamp(54px,7vw,92px) 0 30px}
-.hl-solutions .hl-solutions-hero p {font-size:clamp(17px,1.5vw,21px)}
+.hl-solutions-hero :is(.hl-intro,.hl-promise) {font-size:clamp(1rem,1.4vw,1.2rem)}
 .hl-solutions .hl-showcase-intro>p {font-size:17px}
 .hl-example-anchors {display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 48px}
-.hl-example-anchors a {display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 16px;border:1px solid #d5bdab;border-radius:5px;background:#fffaf3;color:#743122;font-size:16px;font-weight:700;text-decoration:none}
-.hl-example-anchors a:hover {border-color:#8b3929;background:#f5e6d9}
+.hl-example-anchors a {display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--accent);font-size:16px;font-weight:700;text-decoration:none}
+.hl-example-anchors a:hover {border-color:var(--accent-line);background:var(--accent-soft)}
 .hl-solutions .hl-showcase {margin:0 0 clamp(64px,8vw,96px);scroll-margin-top:105px}
 .hl-solutions .hl-showcase-pair {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,4vw,54px);align-items:start}
 .hl-solutions .hl-showcase-copy h3 {font-size:clamp(30px,3.2vw,44px);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
@@ -201,51 +196,49 @@ html[lang^="zh"] .hl-solutions-hero h1,[lang^="zh"] .hl-solutions-hero h1 {lette
 
 /* Freight product page: proof first; scoped so the Solutions gallery is unchanged. */
 .hl-freight-product .hl-sample.hl-freight-proof {
-  padding:clamp(18px,3.1vw,32px); margin-top:0; color:#f2f4ff;
-  border-color:#55648d; background:linear-gradient(147deg,#222c48,#151e33);
-  box-shadow:0 18px 48px #04081445;
+  padding:clamp(18px,3.1vw,32px); margin-top:0; color:var(--on-forest);
+  border-color:var(--forest-line); background:var(--forest);
+  box-shadow:0 8px 28px #25352c12;
 }
 .hl-freight-product .hl-freight-proof dl {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.hl-freight-product .hl-sample.hl-freight-proof dl>div {background:#273452;border-color:#495d87;padding:10px}
-.hl-freight-product .hl-freight-proof dt {color:#c9d5fa}
-.hl-freight-product .hl-freight-proof dd {color:#f4f6ff}
-.hl-freight-product .hl-freight-proof a {color:#d9e1ff;text-underline-offset:4px}
-.hl-freight-product .hl-solutions-hero .hl-freight-next {color:#e0e7f9;font-size:.96rem;line-height:1.58}
+.hl-freight-product .hl-sample.hl-freight-proof dl>div {background:var(--forest-raised);border-color:var(--forest-line);padding:10px}
+.hl-freight-product .hl-freight-proof dt {color:var(--on-forest-muted)}
+.hl-freight-product .hl-freight-proof dd {color:var(--on-forest)}
+.hl-freight-product .hl-freight-proof a {color:var(--on-forest-muted);text-underline-offset:4px}
+.hl-freight-product .hl-solutions-hero .hl-freight-next {color:var(--on-forest-muted);font-size:.96rem;line-height:1.58}
 .hl-freight-product .hl-freight-proof h2 {margin:.15em 0 .75em; font-size:clamp(1.25rem,2.45vw,2rem); letter-spacing:-.02em; line-height:1.2}
-.hl-freight-product .hl-freight-proof .hl-kicker {margin:0 0 .7rem; line-height:1.5}
+.hl-freight-product .hl-freight-proof .hl-kicker {color:var(--on-forest-accent);margin:0 0 .7rem; line-height:1.5}
 .hl-freight-product .hl-freight-badge {display:inline-block; margin:0 0 .5rem; border-radius:100px; padding:.22em .72em; color:#ffd995; background:#3b3225; font-size:.81rem; font-weight:650}
 .hl-freight-product .hl-freight-next {margin:1rem 0}
 .hl-freight-product .hl-freight-pilot {margin-top:2rem; padding-bottom:clamp(44px,7vw,90px); scroll-margin-top:86px}
 .hl-freight-product .hl-freight-advice {max-width:62ch; opacity:.86; margin-top:.8rem}
 .hl-freight-product .hl-freight-walk {scroll-margin-top:86px}
 @media (max-width:640px) {
-  .hl-solutions.hl-freight-product .hl-solutions-hero {padding-top:24px}
   .hl-freight-product .hl-hero-grid {padding-block:30px 20px;gap:26px}
-  html[lang^="zh"] .hl-solutions.hl-freight-product .hl-solutions-hero h1 {font-size:clamp(1.62rem,7.4vw,2.12rem)}
   .hl-freight-product .hl-hero-copy .hl-actions {margin-top:18px;gap:8px}
   .hl-freight-product .hl-hero-copy .hl-action {padding-inline:13px;font-size:.875rem}
 }
 
 /* Fixed-price product offer, isolated from the solution directory. */
-.hl-freight-product .hl-solutions-hero .hl-freight-short-price {display:flex;align-items:baseline;gap:.65rem;margin:14px 0 0;color:#dce4fb;font-size:.9rem}
-.hl-freight-product .hl-freight-short-price strong {font-size:1.25rem;font-variant-numeric:tabular-nums;color:#fff}
+.hl-freight-product .hl-solutions-hero .hl-freight-short-price {display:flex;align-items:baseline;gap:.65rem;margin:14px 0 0;color:var(--muted);font-size:.9rem}
+.hl-freight-product .hl-freight-short-price strong {font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--ink)}
 .hl-freight-product .hl-freight-offer-wrap {padding-block:1.1rem 0;scroll-margin-top:86px}
-.hl-freight-product .hl-freight-offer {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(22px,5vw,62px);background:#e9eefa;color:#16223d;border:1px solid #bdcbed;border-radius:16px;padding:clamp(22px,5.1vw,65px)}
+.hl-freight-product .hl-freight-offer {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(22px,5vw,62px);background:var(--sage);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,5.1vw,65px)}
 .hl-freight-product .hl-freight-offer h2 {margin:.4rem 0 .75rem;text-wrap:balance}
-.hl-freight-product .hl-freight-offer .hl-kicker {color:#324a86;margin:0}
+.hl-freight-product .hl-freight-offer .hl-kicker {color:var(--accent);margin:0}
 .hl-freight-product .hl-freight-amount {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .65rem;line-height:1.14;margin:.65rem 0 1.15rem}
-.hl-freight-product .hl-freight-amount strong {color:#182b58;font-variant-numeric:tabular-nums;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.035em}
-.hl-freight-product .hl-freight-amount span {color:#35496f;font-size:.93rem}
+.hl-freight-product .hl-freight-amount strong {color:var(--ink);font-variant-numeric:tabular-nums;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.035em}
+.hl-freight-product .hl-freight-amount span {color:var(--muted);font-size:.93rem}
 .hl-freight-product .hl-freight-included {list-style:none;padding:0;margin:0}
-.hl-freight-product .hl-freight-included li {position:relative;border-top:1px solid #bdcbe7;padding:.67rem .2rem .67rem 1.6rem;line-height:1.48}
-.hl-freight-product .hl-freight-included li::before {content:"";position:absolute;left:.3rem;top:1.02rem;width:8px;height:8px;border:2px solid #405a99;border-radius:50%}
-.hl-freight-product .hl-freight-offer .hl-action {background:#263d75;color:#fff;border-color:#263d75}
-.hl-freight-product .hl-freight-offer .hl-action:hover {background:#172b5a;border-color:#172b5a}
+.hl-freight-product .hl-freight-included li {position:relative;border-top:1px solid var(--line);padding:.67rem .2rem .67rem 1.6rem;line-height:1.48}
+.hl-freight-product .hl-freight-included li::before {content:"";position:absolute;left:.3rem;top:1.02rem;width:8px;height:8px;border:2px solid var(--accent);border-radius:50%}
+.hl-freight-product .hl-freight-offer .hl-action {background:var(--ink);color:#fff;border-color:var(--ink)}
+.hl-freight-product .hl-freight-offer .hl-action:hover {background:var(--forest);border-color:var(--forest)}
 @media(max-width:790px){.hl-freight-product .hl-freight-offer{grid-template-columns:minmax(0,1fr)}}
 
-.hl-freight-product .hl-freight-value{font-size:clamp(1.12rem,2vw,1.45rem);font-weight:650;color:#f3f8f2;margin:1rem 0 .55rem;max-width:30rem}
-.hl-freight-product .hl-freight-scope{max-width:31rem;color:#c4d8c9;font-size:.92rem;line-height:1.55}
+.hl-freight-product .hl-freight-value{font-size:clamp(1.12rem,2vw,1.45rem);font-weight:650;color:var(--ink);margin:1rem 0 .55rem;max-width:34rem}
+.hl-freight-product .hl-freight-scope{margin-top:.7rem;max-width:31rem;color:var(--muted);font-size:.92rem;line-height:1.55}
 .hl-freight-faq-item{padding:1.1rem 0;border-bottom:1px solid #6a9b783d}
-.hl-freight-faq-item summary{cursor:pointer;font-weight:640;color:var(--studio-ink,#e7f5eb)}
+.hl-freight-faq-item summary{cursor:pointer;font-weight:640;color:var(--ink)}
 .hl-freight-faq-item p{margin:.65rem 0 0;max-width:48rem}
 .hl-freight-faq .hl-approach-links{margin-top:1.4rem}

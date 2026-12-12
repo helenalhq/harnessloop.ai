@@ -56,16 +56,11 @@ a:hover .link-arrow { transform: translateX(3px); }
 .preview-sheet:has([value=draft]:checked) #preview-draft,
 .preview-sheet:has([value=review]:checked) #preview-review { visibility: visible; }
 
-.hl-studio .hl-home .landing-hero {
-  --ink: #212922; --muted: #525d55; --accent: #99482f; --line: #d9dbd1;
-  background: transparent;
-}
-.hl-studio .hl-home { background: #f8f7f2; }
 .hl-studio .hl-home-flow { border-top: 1px solid var(--line); }
 .hl-studio .hl-home-method .hl-loop-art {
   grid-column: 2; grid-row: 1 / span 4; width: 100%; max-width: 460px;
   margin: 0 !important; transform: none; align-self: center; justify-self: end;
-  border-radius: 10px; overflow: hidden; background: #0a1124;
+  border-radius: 10px; overflow: hidden; background: var(--forest);
 }
 .hl-studio .hl-home-method .wrap > :is(.hl-biz-kicker,h2,p,.hl-biz-actions,.hl-home-proof) { grid-column: 1; grid-row: auto; }
 .hl-studio .hl-home-method .hl-biz-actions { flex-direction: row; flex-wrap: wrap; padding: 0; border: 0; gap: 8px 18px; }

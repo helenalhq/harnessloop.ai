@@ -6,7 +6,7 @@ from intake import intake_form, ENABLED
 
 COPY = {
     'zh': {
-        'cta': '提交你的需求' if ENABLED else '讨论你的业务场景',
+        'cta': '提交你的需求' if ENABLED else '讨论你的工作流程',
         'brief_cta': '下载晨报样例（PDF）',
         'pains_kicker': '以货代为例 · 每个数字都可点击核查',
         'pains_title': '漏掉一个期限，代价是确定的。',
@@ -21,9 +21,9 @@ COPY = {
             ('接系统，跑通流程', '用约定的样例把输入、处理、交付和出错后的接手跑一遍，再安装到你的设备。'),
             ('用真实反馈改进下一版', '每次纠正成为候选改进，经独立验证和你批准后进入下一版。'),
         ),
-        'sector': '两个例子 · 同一种定制方法',
-        'examples': '先看助手怎么干活。',
-        'examples_lead': '你把任务讲清楚，我们按你的资料、流程和审批方式定制。',
+        'sector': '业务示例',
+        'examples': '从货代跟单到文献复核',
+        'examples_lead': '选一个示例，查看助手依据哪些资料、交付什么，以及哪一步需要你复核。',
         'node_labels': ('授权资料', '你的助手', '可交付结果'),
         'delivery_label': '你拿到什么',
         'improve_label': '它怎么变好',
@@ -50,8 +50,8 @@ COPY = {
         'video_play': '播放 55 秒视频',
         'video_failed': '视频暂时无法加载。',
         'proof': '我们的工作方法',
-        'method': '先看结果，再决定要不要扩大范围。',
-        'method_detail': '助手背后是一套我们叫作 Harness 的系统：上下文、工具、流程和检查，让模型按你的标准可靠地干活。先用约定样本验证输出有没有出处、未知有没有标出、复核能不能接得上，再决定要不要扩大范围。',
+        'method': '用实际样本验收助手',
+        'method_detail': '助手背后是一套我们叫作 Harness 的系统：上下文、工具、流程和检查，让模型按你的标准可靠地干活。双方先选定样本，逐项核对来源、待确认事项和复核记录，再决定是否扩大使用范围。',
         'approach': '了解工作原理',
         'demo': '查看数据工厂演示',
         'show_demo': '展开一个合成示例',
@@ -84,9 +84,9 @@ COPY = {
             ('Connect your systems and run the workflow', 'We test the workflow, its outputs and its handoffs on agreed examples, then set it up on your device.'),
             ('Improve it with feedback from real work', 'Each correction becomes a candidate change that reaches the next version only after independent validation and your approval.'),
         ),
-        'sector': 'TWO BUSINESSES · ONE TAILORED APPROACH',
-        'examples': 'See the work, not just the promise.',
-        'examples_lead': 'You describe the task. We tailor the assistant to your sources, workflow and approvals.',
+        'sector': 'WORKFLOW EXAMPLES',
+        'examples': 'From shipment follow-up to literature review',
+        'examples_lead': 'Choose an example to see the sources, the output and the decision that needs your review.',
         'node_labels': ('APPROVED SOURCES', 'YOUR ASSISTANT', 'WHAT COMES OUT'),
         'delivery_label': 'WHAT YOU RECEIVE',
         'improve_label': 'HOW IT IMPROVES',
@@ -113,7 +113,7 @@ COPY = {
         'video_play': 'Play the 55-second video',
         'video_failed': 'The video could not be loaded.',
         'proof': 'HOW WE WORK',
-        'method': 'Check the result before expanding the scope.',
+        'method': 'Test the assistant on agreed samples',
         'method_detail': 'Behind the assistant sits what we call a harness: the context, tools, workflow and checks that make a model do reliable work to your standard. We first verify on agreed examples that outputs have sources, uncertainty is flagged and review handoffs work, then decide whether to expand.',
         'approach': 'Explore the approach',
         'demo': 'See the data factory demo',
@@ -239,7 +239,7 @@ def home_body(lang):
           <div class="hl-case-selector" role="group" aria-label="{'切换演示场景' if lang == 'zh' else 'Choose a demo'}" data-case-selector hidden>{''.join(choices)}</div>
           <div class="hl-home-cards">{industries}</div>
         </div>
-        <p class="hl-case-more"><a class="hl-biz-text" href="{prefix}solutions/">{'浏览完整解决方案' if lang == 'zh' else 'Browse the full solutions'} <span aria-hidden="true">→</span></a></p>
+        <p class="hl-case-more"><a class="hl-biz-text" href="{prefix}solutions/">{'查看全部业务示例' if lang == 'zh' else 'Explore all examples'} <span aria-hidden="true">→</span></a></p>
         <div class="hl-home-improve"><span class="hl-home-improve-icon">{_example_icon('loop')}</span><div><p>{escape(c['improve_label'])}</p><ol>{improvements}</ol></div></div>
         <p class="hl-home-tail">{escape(c['tail'])} <a href="{contact}">{escape(c['tail_link'])} <span aria-hidden="true">→</span></a></p>
       </section>
@@ -255,7 +255,7 @@ def home_body(lang):
       </section>
       <section class="hl-studio-video"><div class="wrap hl-video-layout">
         <div><p class="hl-biz-kicker">{'产品演示 · 55 秒' if lang == 'zh' else 'PRODUCT WALKTHROUGH · 55 SEC'}</p>
-          <h2>{'看一个工作流怎么跑。' if lang == 'zh' else 'See a workflow in action.'}</h2></div>{player}
+          <h2>{'观看货代晨报演示' if lang == 'zh' else 'Watch the freight morning brief'}</h2></div>{player}
       </div></section>
       <section class="hl-biz-final"><div class="wrap hl-biz-final-grid"><div><h2>{escape(c['next'])}</h2><p>{escape(c['final_copy'])}</p></div><a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a></div></section>
     </div>'''

@@ -59,11 +59,11 @@ def add_guides(pages, lang):
     for slug, content in GUIDES.items():
         title, direct, steps, source = content[lang]
         reference, href = source
-        panels = ''.join(
-            f'<section class="box hl-faq-item"><h2>{escape(h)}</h2><p>{escape(p)}</p></section>'
+        sections = ''.join(
+            f'<section class="guide-section"><h2>{escape(h)}</h2><p>{escape(p)}</p></section>'
             for h, p in steps)
-        next_label = 'See the AI assistant for freight forwarders' if en else '查看哈洛智能货代智能助手'
-        offer_label = 'See what the US$2,500 package includes' if en else '查看 US$2,500 标准版包含什么'
+        next_label = 'Explore the freight assistant' if en else '了解货代助手'
+        offer_label = 'View the US$2,500 package' if en else '查看 US$2,500 标准版交付范围'
         scope = ('Our current standard package uses these checks in one import operations workflow. Other workflows are assessed separately.' if en else '标准版把这些检查用在一条进口操作流程里。出口、报价或其他流程另行评估。')
         pages[slug] = (title, f'''
           <article>
@@ -72,14 +72,15 @@ def add_guides(pages, lang):
               <h1>{escape(title)}</h1>
               <p class="lead">{escape(direct)}</p>
             </div>
-            <div class="wrap" style="padding-top: 0">
-              {panels}
-              <p class="hl-faq-more">{'Reference' if en else '延伸参考'}: <a href="{escape(href)}">{escape(reference)}</a></p>
-              <div class="box">
-                <h2>{'See it in a working example' if en else '看一条流程怎么跑'}</h2>
-                <p>{escape(scope)}</p>
-                <p class="hl-approach-links"><a href="{product}">{next_label}</a>
-                  <a href="{product}#freight-plan">{offer_label}</a></p>
+            <div class="wrap guide-layout">
+              <div>{sections}
+                <p class="guide-reference"><small>{'Reference' if en else '参考资料'}</small><a href="{escape(href)}">{escape(reference)}</a></p>
               </div>
+              <aside class="guide-related">
+                <h2>{'The import morning brief' if en else '进口晨报中的应用'}</h2>
+                <p>{escape(scope)}</p>
+                <a href="{product}">{next_label}</a>
+                <a href="{product}#freight-plan">{offer_label}</a>
+              </aside>
             </div>
           </article>''')

@@ -1,7 +1,7 @@
 """English editorial content. Internal links are localized by the build."""
 
 def cta():
-    return '''<div class="wrap band"><div><span class="eyebrow">A PLACE TO START</span><h2>Bring us a real task.</h2><p class="lead">First, agree on what a good result looks like. Then work out how to get there.</p></div><a class="btn" href="/contact/">Discuss your workflow <span>↗</span></a></div>'''
+    return '''<div class="wrap band"><div><h2>Where could an assistant help?</h2><p class="lead">Tell us which step takes the most time and who reviews the result.</p></div><a class="btn" href="/contact/">Discuss your workflow <span>↗</span></a></div>'''
 
 pages = {}
 
