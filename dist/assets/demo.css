@@ -234,3 +234,11 @@ body .hl-demo-final p {font-size:1rem;line-height:1.65}
   body .hl-demo-stats b {font-size:1.2rem}
   body .hl-demo-stats span {font-size:1rem;line-height:1.4}
 }
+
+#draft-editor { padding: 14px; }
+#draft-editor label { display: block; margin-bottom: 6px; font-weight: 600; }
+#draft-editor textarea { width: 100%; min-height: 100px; padding: 12px; resize: vertical; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 5px; }
+.editor-actions { display: flex; gap: 9px; margin-top: 10px; }
+.hl-demo-actions[hidden] { display: none; }
+.hl-demo-btn:disabled { opacity: .55; cursor: default; }
+#draft-text { white-space: pre-wrap; overflow-wrap: anywhere; }

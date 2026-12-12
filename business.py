@@ -1,15 +1,12 @@
 """Business-first landing and contact layout. Contact controls are reused, not reimplemented."""
 from html import escape
 from refine import system
+from landing import home_hero
 from intake import intake_form, ENABLED
 
 COPY = {
     'zh': {
-        'tag': 'HarnessLoop · 为你的业务构建 AI 助手',
-        'hero': ('接通业务系统，', '让 AI 助手越用越好。'),
-        'lead': '从一条业务流程开始。我们接通你授权的系统，把流程跑在你选定的设备上。日常纠错变成可验证的改进，是否上线由你决定。',
         'cta': '提交你的需求' if ENABLED else '讨论你的业务场景',
-        'demo_cta': '试用两个场景演示',
         'brief_cta': '下载晨报样例（PDF）',
         'pains_kicker': '以货代为例 · 每个数字都可点击核查',
         'pains_title': '漏掉一个期限，代价是确定的。',
@@ -64,7 +61,7 @@ COPY = {
         'contact_title': '从一件具体的业务任务开始。',
         'contact_lead': '告诉我们你希望助手做什么、哪一步最费时，以及仍需由谁判断。初次联系请只用不含敏感信息的描述。',
         'engagement': '来信之后怎么推进',
-        'brief_toggle': '不知道怎样描述？整理一份本地需求简报',
+        'brief_toggle': '整理一份本地需求简报',
         'contact_steps': (
             ('描述任务', '说清目前怎么做、问题在哪，以及希望得到什么输出。'),
             ('一起确认范围', '约定能用的资料、设备和权限，哪些步骤必须人工复核，以及如何验收。'),
@@ -72,11 +69,7 @@ COPY = {
         ),
     },
     'en': {
-        'tag': 'AI ASSISTANTS BUILT FOR YOUR OPERATIONS',
-        'hero': ('AI assistants built', 'for real work.'),
-        'lead': 'We connect your approved tools and run your workflow on a device you choose. Feedback from real work becomes tested improvements you decide whether to release.',
         'cta': 'Tell us what you need' if ENABLED else 'Discuss your workflow',
-        'demo_cta': 'Explore the demos',
         'brief_cta': 'Get a sample morning brief',
         'pains_kicker': 'TAKE FREIGHT FORWARDING · EVERY NUMBER, CHECKABLE AT THE SOURCE',
         'pains_title': 'A missed deadline has a known price.',
@@ -131,7 +124,7 @@ COPY = {
         'contact_title': 'Start with one real task.',
         'contact_lead': 'Tell us what you need the assistant to do, what takes the most time and where a person needs to decide. Keep initial enquiries free of sensitive information.',
         'engagement': 'What happens after you write',
-        'brief_toggle': 'Not sure how to describe it? Prepare a local brief',
+        'brief_toggle': 'Prepare a local pilot brief',
         'contact_steps': (
             ('Describe the task', 'Tell us how it works today, where it breaks down and what output you need.'),
             ('Agree on scope', 'Define allowed sources, devices, permissions, review steps and acceptance criteria.'),
@@ -164,7 +157,7 @@ def loop_art(lang):
     zh = lang == 'zh'
     return f'''<figure class="hl-loop-art" aria-hidden="true">
       <img src="/assets/hl-loop-sculpture.webp" srcset="/assets/hl-loop-sculpture-sm.webp 590w, /assets/hl-loop-sculpture.webp 1160w"
-           sizes="(max-width: 700px) 92vw, 52vw" width="1160" height="773" fetchpriority="high" alt="">
+           sizes="(max-width: 700px) 90vw, 33vw" width="1160" height="773" loading="lazy" alt="">
       <span class="hl-loop-mark hl-loop-mark--top">01 <i></i> {'运行工作流' if zh else 'RUN THE WORK'}</span>
       <span class="hl-loop-mark hl-loop-mark--bottom">02 <i></i> {'核验后迭代' if zh else 'TEST THE CHANGE'}</span>
     </figure>'''
@@ -198,7 +191,6 @@ def home_body(lang):
     c = COPY[lang]
     prefix = '/en/' if lang == 'en' else '/'
     contact = prefix + 'contact/'
-    demo = '#hl-home-solutions'
     brief = '/assets/sample-brief-zh.pdf' if lang == 'zh' else '/assets/sample-brief.pdf'
     flow = ''.join(
         f'<li><span aria-hidden="true">{n:02}</span><div><strong>{escape(label)}</strong><p>{escape(description)}</p></div></li>'
@@ -237,19 +229,8 @@ def home_body(lang):
           <p class="hl-video-note">{escape(c['video_note'])} {github_link}</p>
         </div>
 '''
-    hero_main, hero_accent = map(escape, c['hero'])
-    if lang == 'zh':
-        hero_accent = hero_accent.replace('AI 助手', '<span class="hl-no-break">AI 助手</span>')
-    art = loop_art(lang)
     return f'''<div class="hl-business hl-home">
-      <section class="hl-biz-hero" aria-labelledby="hl-home-title">
-        <div class="wrap hl-biz-hero-grid"><div>
-          <p class="hl-biz-kicker">{escape(c['tag'])}</p><h1 id="hl-home-title">{hero_main} <em>{hero_accent}</em></h1>
-          <p class="hl-biz-lead">{escape(c['lead'])}</p><div class="hl-biz-actions">
-            <a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a>
-            <a class="hl-biz-secondary" href="{demo}">{escape(c['demo_cta'])} <span aria-hidden="true">→</span></a>
-          </div></div>{art}</div>
-      </section>
+      {home_hero(lang)}
       <section class="wrap hl-home-flow" aria-labelledby="hl-home-flow-title"><p class="hl-biz-kicker" id="hl-home-flow-title">{escape(c['deliver'])}</p><ol>{flow}</ol></section>
       <section class="wrap hl-home-solutions" id="hl-home-solutions" aria-labelledby="hl-home-examples-title">
         <p class="hl-biz-kicker">{escape(c['sector'])}</p><h2 id="hl-home-examples-title">{escape(c['examples'])}</h2>
@@ -265,6 +246,7 @@ def home_body(lang):
       <section class="hl-home-method" id="hl-home-method" aria-labelledby="hl-home-method-title">
         <div class="wrap"><p class="hl-biz-kicker">{escape(c['proof'])}</p><h2 id="hl-home-method-title">{escape(c['method'])}</h2>
           <p>{escape(c['method_detail'])}</p>
+          {loop_art(lang)}
           <div class="hl-biz-actions"><a class="hl-biz-text" href="{prefix}how-it-works/">{escape(c['approach'])} <span aria-hidden="true">→</span></a>
           <a class="hl-biz-text" href="{prefix}data-factory/">{escape(c['demo'])} <span aria-hidden="true">→</span></a>
           <a class="hl-biz-text" href="{brief}">{escape(c['brief_cta'])} <span aria-hidden="true">↓</span></a></div>
@@ -295,18 +277,19 @@ def contact_body(prepared, lang):
         f'<li class="hl-engagement-step"><span aria-hidden="true">{n:02}</span><div><h3>{escape(heading)}</h3><p>{escape(detail)}</p></div></li>'
         for n, (heading, detail) in enumerate(c['contact_steps'], start=1)
     )
+    form = intake_form(lang)
+    brief_open = '' if form else ' open'
     return f'''<div class="hl-business hl-contact">
-      <section class="hl-biz-hero" aria-labelledby="hl-contact-title"><div class="wrap hl-contact-hero">
+      <section class="hl-biz-hero" aria-labelledby="hl-contact-title"><div class="wrap hl-contact-hero"><div>
         <p class="hl-biz-kicker">{escape(c['contact_tag'])}</p>
         <h1 id="hl-contact-title">{escape(c['contact_title'])}</h1><p class="hl-biz-lead">{escape(c['contact_lead'])}</p>
+        </div>
+          <div class="contact-address" id="contact-email">{email}</div>
       </div></section>
       <section class="wrap hl-contact-grid" aria-label="{escape(c['engagement'])}">
         <div class="hl-engagement">
-          <div class="contact-address" id="contact-email">{email}
-            <p class="hl-email-prompt">{'邮件里写三件事就够：想做什么、现在卡在哪儿、希望交付什么。请不要附敏感资料。' if lang == 'zh' else 'Three things are enough: what the assistant should do, where the work gets stuck, and what output you need. Please leave out sensitive material.'}</p>
-          </div>
           <h2>{escape(c['engagement'])}</h2><ol>{steps}</ol>
         </div>
-        <div class="hl-contact-primary">{intake_form(lang)}<details class="box hl-contact-brief"><summary>{escape(c['brief_toggle'])}</summary><div class="hl-contact-brief-body">{tool}</div></details></div>
+        <div class="hl-contact-primary">{form}<details class="box hl-contact-brief"{brief_open}><summary>{escape(c['brief_toggle'])}</summary><div class="hl-contact-brief-body">{tool}</div></details></div>
       </section>{suffix}
     </div>'''

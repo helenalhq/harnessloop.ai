@@ -40,12 +40,21 @@ for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, me
 
 
 }
-for (const [base, homePath, homePromise, contactPromise] of [
-  ['/', '/zh/', '接通业务系统， 让 AI 助手越用越好。', '从一件具体的业务任务开始。'],
-  ['/en/', '/en/', 'AI assistants built for real work.', 'Start with one real task.'],
+for (const [base, homePath, contactPromise] of [
+  ['/', '/zh/', '从一件具体的业务任务开始。'],
+  ['/en/', '/en/', 'Start with one real task.'],
 ]) {
   const home=readFileSync('dist'+homePath+'index.html','utf8');
-  assert.ok(home.match(/<h1 id="hl-home-title">([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').includes(homePromise), 'Home should lead with a customer outcome');
+  const en=base==='/en/';
+  const hero=home.split('class="wrap landing landing-hero"')[1].split('</section>')[0];
+  assert.ok(hero.includes('id="home-title"') && hero.includes('href="'+base+'demo/"'));
+  assert.ok(hero.includes('BK-20431') && hero.includes(en?'Synthetic example':'合成示例'));
+  assert.ok(hero.includes('href="#hl-home-solutions"'));
+  for(const stage of ['source','draft','review']) {
+    assert.ok(hero.includes('type="radio" name="preview" value="'+stage+'"'));
+    assert.ok(hero.includes('aria-controls="preview-'+stage+'"') && hero.includes('id="preview-'+stage+'"'));
+  }
+  assert.match(hero,/value="draft"[^>]* checked>/);
   assert.doesNotMatch(home, /Bring us a real task|从一个真实业务问题开始/, 'Remove the duplicate legacy Home CTA only');
   assert.ok(home.indexOf('id="hl-home-solutions"') > 0);
   assert.ok(home.indexOf('id="hl-home-solutions"') < home.indexOf('id="hl-home-method"'), 'Industry examples precede technical proof');
@@ -78,11 +87,8 @@ for (const [base, homePath, homePromise, contactPromise] of [
   const poster=video[1].match(/poster="(\/[^"]+)"/);assert.ok(existsSync('dist'+poster[1]),'Video poster must ship with the site');
   assert.ok(home.includes('href="https://github.com/helenalhq/media/releases/tag/v1.0" target="_blank" rel="noopener noreferrer"'),'Offer the GitHub copy as fallback');
   assert.ok(/合成数据|synthetic data/.test(home),'The video uses synthetic data and must say so');
-  // The product proof opens the hero; the user-initiated video follows the examples.
-  const hero=home.split('class="hl-biz-hero"')[1].split('</section>')[0];
-  assert.ok(hero.includes('class="hl-biz-button" href="'+base+'contact/"'));
-  assert.ok(hero.includes('class="hl-biz-secondary" href="#hl-home-solutions"'));
-  assert.match(hero,/class="hl-loop-art"/);
+  // The original loop illustration now accompanies the method it explains.
+  assert.match(home.split('id="hl-home-method"')[1], /class="hl-loop-art"/);
   assert.ok(existsSync('dist/assets/hl-loop-sculpture.webp'));
   assert.ok(existsSync('dist/assets/hl-loop-sculpture-sm.webp'));
   assert.match(home,/data-case-selector hidden/);
@@ -140,8 +146,8 @@ assert.match(readFileSync('dist/contact/index.html','utf8'),/本地简报工具�
 
 // Three-act interactive demo: synthetic banner, three acts, approval buttons, audit trail, client-side-only script.
 for (const [path, banner, heading, approve, headers, contactPath] of [
-  ['/demo/', '合成数据 · 交互演示 · 非真实货物', '三幕，看它怎么工作。', '批准发送', ['时间','来源','判断','动作'], '/contact/'],
-  ['/en/demo/', 'Synthetic data · Interactive demo · No real shipments', 'Three acts. Watch how it works.', 'Approve', ['Time','Source','Judgment','Action'], '/en/contact/'],
+  ['/demo/', '合成数据 · 交互演示 · 非真实货物', '亲手复核一封货代回信。', '批准发送', ['时间','来源','判断','动作'], '/contact/'],
+  ['/en/demo/', 'Synthetic data · Interactive demo · No real shipments', 'Review a freight reply.', 'Approve', ['Time','Source','Judgment','Action'], '/en/contact/'],
 ]) {
   const html = readFileSync(`dist${path}index.html`, 'utf8');
   assert.ok(html.includes('class="hl-demo-banner"'), 'Demo page needs the fixed synthetic-data banner');
@@ -169,16 +175,43 @@ for (const [path, banner, heading, approve, headers, contactPath] of [
 const demoJs=readFileSync('dist/assets/demo.js','utf8');
 assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/.test(demoJs),'Demo must stay client-side with no storage');
 for(const lang of ['zh-CN','en']){
-  const notice={set textContent(v){this.value=v}},log={rows:{length:2},_n:2,getAttribute:k=>'2',appendChild(){this._n++;this.rows.length++},deleteRow(){this._n--;this.rows.length--}};
-  const buttons=[['approve'],['edit'],['reject'],['reset']].map(([action])=>({handlers:{},addEventListener(k,f){this.handlers[k]=f},getAttribute:()=>action}));
-  const ctx={document:{readyState:'complete',documentElement:{lang},getElementById:id=>id==='hl-demo-log'?log:notice,querySelectorAll:()=>buttons,createElement:()=>({textContent:'',appendChild(){}})},Date:class{toLocaleTimeString(){return '08:04:11'}}};
-  vm.createContext(ctx);vm.runInContext(demoJs,ctx);
-  buttons[0].handlers.click();
-  assert.equal(log.rows.length,3,'Approve must append one audit row');
-  assert.match(notice.value,lang==='en'?/Approval simulated/:/已模拟批准/);
-  buttons[3].handlers.click();
-  assert.equal(log.rows.length,2,'Reset must restore the seeded rows');
-  assert.match(notice.value,lang==='en'?/Reset/:/已重置/);
+  function element(textContent='') {
+    return {textContent,handlers:{},dataset:{},focus(){},setCustomValidity(v){this.invalid=v},
+      reportValidity(){return !this.invalid},addEventListener(k,f){this.handlers[k]=f},
+      click(){if(!this.disabled) this.handlers.click()}};
+  }
+  const els=Object.fromEntries(['hl-demo-notice','draft-text','draft-editor','draft-input','draft-actions','save-draft','cancel-edit'].map(id=>[id,element()]));
+  const log={rows:[[],[]],insertRow(){const cells=[];this.rows.push(cells);return {insertCell(){const cell=element();cells.push(cell);return cell}}},deleteRow(i){this.rows.splice(i,1)}};
+  els['hl-demo-log']=log;
+  els['draft-text'].textContent='Original draft';
+  const buttons=Object.fromEntries(['approve','edit','reject','reset'].map(action=>[action,{...element(),dataset:{demoAction:action}}]));
+  els['draft-actions'].querySelectorAll=()=>Object.values(buttons);
+  const document={documentElement:{lang},getElementById:id=>els[id],querySelector:()=>element()};
+  vm.runInNewContext(demoJs,{document,Date});
+  buttons.edit.click();
+  assert.equal(els['draft-input'].value,'Original draft');
+  els['draft-input'].value='Discard this change';
+  els['cancel-edit'].click();
+  assert.equal(els['draft-text'].textContent,'Original draft');
+  assert.equal(log.rows.length,2);
+  buttons.edit.click();
+  els['draft-input'].value='  ';
+  els['save-draft'].click();
+  assert.equal(els['draft-editor'].hidden,false);
+  els['draft-input'].value='<sample> revised reply';
+  els['save-draft'].click();
+  assert.equal(els['draft-text'].textContent,'<sample> revised reply');
+  assert.equal(log.rows.length,3);
+  buttons.approve.click();
+  assert.equal(log.rows.length,4);
+  assert.match(els['hl-demo-notice'].textContent,lang==='en'?/Approval simulated/:/已模拟批准/);
+  buttons.reject.click();
+  assert.equal(log.rows.length,4,'A final decision is recorded once.');
+  buttons.reset.click();
+  assert.equal(log.rows.length,2);
+  assert.equal(els['draft-text'].textContent,'Original draft');
+  buttons.reject.click();
+  assert.equal(log.rows.length,3);
 }
 console.log('PASS: three-act demo page, synthetic labelling, client-side audit trail, language parity.');
 

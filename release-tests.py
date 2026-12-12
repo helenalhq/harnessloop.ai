@@ -33,4 +33,11 @@ with tempfile.TemporaryDirectory() as tmp:
    assert ('name="robots" content="index,follow"' in html) == expected
    assert (f'https://harnessloop.ai/{slug}' in locations) == expected
   assert (p/'dist/404.html').exists()
+ # The enabled inquiry form and the local-only draft share the contact page.
+ enabled_env = {**os.environ, 'VERCEL_ENV': 'preview', 'LEAD_INTAKE_ENABLED': '1'}
+ subprocess.run(['python3','build.py'],cwd=p,env=enabled_env,check=True)
+ for prefix in ('','en/'):
+  contact=(p/f'dist/{prefix}contact/index.html').read_text()
+  for marker in ('data-enabled="1"', 'src="/assets/intake.js"', 'id="brief-form"', 'id="contact-email"'):
+   assert marker in contact, f'{prefix}contact is missing {marker} with inquiry intake enabled'
 print('PASS release: safe no-JS contact, four environment modes, 24 SEO routes, sitemap and 404')

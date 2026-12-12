@@ -29,8 +29,10 @@ FAQ={
 def extend(pages,lang):
  en=lang=='en'
  title='Questions & answers' if en else '常见问题'
- body='<div class="wrap subhero"><span class="eyebrow">'+('GUIDE' if en else '概念与合作指南')+'</span><h1>'+title+'</h1><p class="lead">'+('Local operation, data boundaries, filing compliance, pricing and delivery: how an engagement works.' if en else '本地运行、数据边界、申报合规、收费与交付：关于合作方式的常见问题。')+'</p></div><section class="wrap">'
- for q,a in FAQ[lang]:body+='<article class="box hl-faq-item"><h2>'+escape(q)+'</h2><p>'+escape(a)+'</p></article>'
+ body='<div class="wrap subhero"><span class="eyebrow">'+('GUIDE' if en else '概念与合作指南')+'</span><h1>'+title+'</h1><p class="lead">'+('Local operation, data boundaries, filing compliance, pricing and delivery: how an engagement works.' if en else '本地运行、数据边界、申报合规、收费与交付：关于合作方式的常见问题。')+'</p></div><section class="wrap hl-faq-list">'
+ for i,(q,a) in enumerate(FAQ[lang]):
+  opened=' open' if i==0 else ''
+  body+=f'<details class="faq-question"{opened}><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
  base='/en/' if en else '/'
  body+='<p class="hl-faq-more"><a href="'+base+'how-it-works/">'+('Explore our approach' if en else '了解工作原理')+'</a> · <a href="'+base+'data-factory/">'+('See the synthetic data-factory demonstration' if en else '查看数据工厂合成演示')+'</a></p></section>'
  pages['faq']=(title,body)

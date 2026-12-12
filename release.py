@@ -9,7 +9,7 @@ DESCRIPTIONS={
  '':['HarnessLoop 为你的业务接通授权系统、跑通流程、交付在指定设备运行的 AI 助手，并把反馈变成经过验证的版本改进。','HarnessLoop connects approved systems, builds AI assistants that run your workflows, and turns team feedback into tested improvements you control.'],
  'how-it-works':['了解 HarnessLoop 的运行环与改进环：明确权限、保留证据、验证候选版本，再决定发布。','Explore execution and improvement loops: scoped permissions, traceable evidence, independent validation and controlled releases.'],
  'data-factory':['通过合成采购示例，了解资料抽取、来源定位、质量检查和候选改进如何组成数据与知识工厂。','A synthetic procurement example shows how extraction, source evidence, quality checks and candidate improvements form a data factory.'],
- 'demo':['三幕交互演示：合成晨报汇总异常、跟进卡审批草稿、四元组留痕记录。只读、无后端、不收集数据。','A three-act interactive demo: a synthetic morning brief, an approval card and a four-part audit trail. Read-only, no backend, no data collection.'],
+ 'demo':['用合成晨报找出待跟进的货物，编辑或审批回信，再查看留痕记录。所有操作仅在当前页面生效。','Find the shipment that needs attention, edit or review its reply and inspect the audit trail. This synthetic demo runs in your browser.'],
  'solutions':['了解货代智能助手的进口晨报、异常交接流程，以及医学文献及情报管理助手的证据跟踪与简报。','Explore the freight assistant’s import morning brief workflow and the medical literature assistant’s evidence tracking and research briefs.'],
  'freight-assistant':['哈洛智能为国际货代团队提供 AI 智能助手。连接已授权的货运台账和业务邮箱，按票归集邮件、提示异常与待核对事项。进口流程标准版 US$2,500。','AI assistant for freight forwarders. Match shipment emails to records, flag exceptions, and prepare handoffs. One import workflow installed for US$2,500.'],
  'freight-email-automation':['货代邮件怎么归票？用 Outlook 邮件和货运台账核对票号、提单号与箱号，保留邮件来源，歧义交人工。','A freight email automation checklist: match Outlook messages to shipment, bill of lading and container IDs while keeping uncertain matches for review.'],
@@ -46,8 +46,9 @@ def prepare(body,slug,en):
  if slug=='contact':
   # The direct email address is primary; the optional brief never submits or sends anything.
   limit=('The local brief tool does not submit or send messages. The email link opens a draft in your mail app; you review and send it.' if en else '本地简报工具不会提交表单或自动发邮件。邮件链接只会在你的邮件客户端打开草稿，由你检查并发送。')
-  explanation=f'<strong>{"Your email stays under your control" if en else "邮件由你检查并发送"}</strong><span class="notice-note">{limit}</span>'
-  body=body.replace('<div class="box"><h3>', '<div class="box"><div class="notice notice-steps">'+explanation+'</div><h3>',1)
+  intro_start=body.index('<div class="box"><h3>')
+  form_start=body.index('<form class="form" id="brief-form">',intro_start)
+  body=body[:intro_start]+f'<div class="box"><p class="brief-intro">{limit}</p>'+body[form_start:]
   body=body.replace('<form class="form" id="brief-form">','<div class="form" id="brief-form" role="group" aria-label="'+('Local brief tool' if en else '本地简报工具')+'">').replace('</form>','</div>')
   body=body.replace('type="submit"','type="button" id="generate-brief"')
   body=body.replace('name="task"','name="task" autocomplete="off"').replace('name="pain"','name="pain" autocomplete="off"').replace('name="criteria"','name="criteria" autocomplete="off"')
@@ -60,6 +61,6 @@ def metadata(lang,slug,title):
  path='/zh/' if lang=='zh' and not slug else ('/en/' if lang=='en' else '/')+(slug+'/' if slug else '')
  zh=ORIGIN+'/'+(slug+'/' if slug else 'zh/');en=ORIGIN+'/en/'+(slug+'/' if slug else '')
  desc=DESCRIPTIONS[slug][lang=='en'];url=ORIGIN+path
- share=ORIGIN+('/assets/social-zh.png' if lang=='zh' else '/assets/social.png');alt='HarnessLoop：企业 AI 智能助手定制与工作流自动化' if lang=='zh' else 'HarnessLoop: an AI assistant of your own, built around your work'
+ share=ORIGIN+('/assets/social-zh.png' if lang=='zh' else '/assets/social.png');alt='HarnessLoop 私有 AI 助手。AI 写初稿，你做决定。' if lang=='zh' else 'HarnessLoop private AI assistants. AI drafts. You decide.'
  from seo import structured
  return desc, structured(lang,slug,title,desc)+f'''<link rel="canonical" href="{url}"><link rel="alternate" hreflang="zh-CN" href="{zh}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="x-default" href="{en}"><meta property="og:type" content="website"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="{escape(title)} | HarnessLoop"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{'en_US' if lang=='en' else 'zh_CN'}"><meta property="og:image" content="{share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}"><meta name="twitter:image" content="{share}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)} | HarnessLoop"><meta name="twitter:description" content="{escape(desc)}">'''

@@ -12,7 +12,7 @@ npm test                  # routes, demo, motion, release policy, SEO and source
 npm run build:production  # explicit local production build
 ```
 
-`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies), `release.py` (privacy text, contact brief, indexing policy). There are 9 pages per language: home, demo, solutions, how-it-works, data-factory, research, contact, privacy and FAQ. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
+`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). There are 9 pages per language: home, demo, solutions, how-it-works, data-factory, research, contact, privacy and FAQ. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
 
 ### Indexing boundaries
 
@@ -51,12 +51,12 @@ Vercel's build environment must provide Python 3. Verify the actual build log an
 - The home-page walkthrough video (`demo-55s-en/zh.mp4`, release assets of the `helenalhq/media` repository) is not downloaded until the visitor presses play; a local poster shows first. With JavaScript the poster gets our own play button (`video.js`); without it the browser's controls remain. If GitHub does not answer, a line below the player links to the release. CSP `media-src` allows GitHub only for that element. The media repository and its `v1.0` release must stay public, and `source-tests.py` requires the release link to be registered in `sources.py`.
 - The freight solution walkthrough uses public-facing, synthetic labels and examples inspired by the plugin. It makes no network calls, renders all five steps without JavaScript and respects reduced motion. It shows an agreed-channel morning brief, not a live customer deployment or guaranteed integration.
 - Motion has pause, manual steps, reduced-motion support and visibility suspension. Cards fade in once on scroll (`motion.js`), only when the visitor has not asked for reduced motion; everything is visible without JavaScript and in print. The mobile menu closes with Escape or an outside click.
-- Typography is self-hosted: Instrument Sans (SIL Open Font License, see `dist/assets/fonts/`).
+- Typography is self-hosted: Instrument Sans and Instrument Serif (SIL Open Font License, see `dist/assets/fonts/`).
 - A static explanatory fallback is supplied when JavaScript is unavailable.
 
 ## Release verification (2026-11-26)
 
-Automated checks: 18 locale routes, local links/assets, bilingual content, safe plain-text brief generation, email parameter encoding, language choices, five-stage state machine, reduced motion, no native form fallback, four environment-policy combinations, canonical/hreflang/share metadata with titles that match across tab, social preview and structured data, 18 sitemap entries (16 in preview), 404, and the source registry above. The demo's headline counts (6 items, 3 anomalies, 1 draft) are checked against its rows.
+Automated checks: 18 locale routes, local links/assets, bilingual content, safe plain-text brief generation, email parameter encoding, language choices, five-stage state machine, reduced motion, no native form fallback, four environment-policy combinations, canonical/hreflang/share metadata with titles that match across tab, social preview and structured data, 18 sitemap entries (16 in preview), 404, and the source registry above. The demo's headline counts (6 items, 3 anomalies, 1 draft) are checked against its rows. Visitors can edit, approve, decline or reset the synthetic reply in the current browser page.
 
 Not proven by local tests: Vercel's actual HTTP routing/build environment, production TLS, DNS propagation, final mobile rendering, browser console, screen-reader behavior, mail application behavior or receipt at `contact@harnessloop.ai`. Verify these against the deployed preview/production artifact before announcing the launch.
 

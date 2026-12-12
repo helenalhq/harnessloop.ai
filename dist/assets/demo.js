@@ -1,72 +1,84 @@
 'use strict';
-// Three-act demo interactions. Fully client-side and in-memory:
-// no fetch, no storage, no data collection. Strings are set with textContent only.
-(function () {
-  var COPY = {
-    zh: {
-      src: '回复草稿 · BK-20431',
-      judgeApprove: '人工 · 批准', actApprove: '发送草稿邮件（本演示未实际发送）',
-      judgeEdit: '人工 · 修改', actEdit: '打开草稿编辑',
-      judgeReject: '人工 · 拒绝', actReject: '草稿标记为不采用',
-      noticeApprove: '已模拟批准。在生产环境中，这会把经你批准的回复交给发送通道，并把动作连同你的用户 ID 写入留痕记录。',
-      noticeEdit: '已模拟编辑。在生产环境中，草稿会在你的邮件客户端中打开；修改内容与理由一起留在记录里。',
-      noticeReject: '已模拟拒绝。在生产环境中，这封草稿会被标记为不采用，并要求填写原因——同样写入留痕。',
-      noticeReset: '已重置。追加的演示记录已清空。'
-    },
-    en: {
-      src: 'Reply draft · BK-20431',
-      judgeApprove: 'Human · Approved', actApprove: 'Reply sent (not actually sent in this demo)',
-      judgeEdit: 'Human · Edited', actEdit: 'Draft opened for editing',
-      judgeReject: 'Human · Declined', actReject: 'Draft marked as declined',
-      noticeApprove: 'Approval simulated. In production this hands the approved reply to the sending channel and logs the action with your user ID.',
-      noticeEdit: 'Edit simulated. In production the draft opens in your email client; your changes and the reason stay in the record.',
-      noticeReject: 'Rejection simulated. In production this draft is marked as declined, with a reason required — and that is logged too.',
-      noticeReset: 'Reset. The appended demo rows have been cleared.'
-    }
+// A synthetic review session lives only in this document.
+(() => {
+  const copy = document.documentElement.lang === 'en' ? {
+    source: 'Reply draft · BK-20431',
+    approved: ['Human · Approved', 'Cleared the draft for sending in the simulation'],
+    declined: ['Human · Declined', 'Marked the draft as declined'],
+    edited: ['Human · Edited', 'Saved a revised reply draft'],
+    approve: 'Approval simulated. Your decision is in the audit trail. No email was sent.',
+    reject: 'Rejection recorded. The draft was set aside.',
+    save: 'Revised draft saved in this page. It still needs your approval.',
+    empty: 'Enter a reply before saving.',
+    reset: 'Reset. The original draft and sample records are restored.'
+  } : {
+    source: '回复草稿 · BK-20431',
+    approved: ['人工 · 批准', '模拟批准发送这封回复草稿'],
+    declined: ['人工 · 拒绝', '草稿标记为不采用'],
+    edited: ['人工 · 修改', '保存了修改后的回复草稿'],
+    approve: '已模拟批准。你的决定已写入记录，演示不会发送邮件。',
+    reject: '已记录拒绝。这封草稿已标记为不采用。',
+    save: '已在本页保存修改后的草稿，仍待你审批。',
+    empty: '请先填写回复内容。',
+    reset: '已重置。已恢复原始草稿和示例记录。'
   };
-  function lang() { return document.documentElement && document.documentElement.lang === 'en' ? 'en' : 'zh'; }
-  function text(key) { return COPY[lang()][key]; }
-  function now() { return new Date().toLocaleTimeString('en-GB'); }
-  function setNotice(message) {
-    var node = document.getElementById('hl-demo-notice');
-    if (node) node.textContent = message;
-  }
-  function appendRow(judgmentKey, actionKey) {
-    var tbody = document.getElementById('hl-demo-log');
-    if (!tbody) return;
-    var values = [now(), text('src'), text(judgmentKey), text(actionKey)];
-    var row = document.createElement('tr');
-    for (var i = 0; i < values.length; i++) {
-      var cell = document.createElement('td');
-      cell.textContent = values[i];
-      row.appendChild(cell);
-    }
-    tbody.appendChild(row);
-  }
-  function act(action) {
-    if (action === 'approve') { appendRow('judgeApprove', 'actApprove'); setNotice(text('noticeApprove')); }
-    else if (action === 'edit') { appendRow('judgeEdit', 'actEdit'); setNotice(text('noticeEdit')); }
-    else if (action === 'reject') { appendRow('judgeReject', 'actReject'); setNotice(text('noticeReject')); }
-  }
-  function reset() {
-    var tbody = document.getElementById('hl-demo-log');
-    if (!tbody) return;
-    var seed = parseInt(tbody.getAttribute('data-seed') || '0', 10);
-    while (tbody.rows && tbody.rows.length > seed) tbody.deleteRow(seed);
-    setNotice(text('noticeReset'));
-  }
-  function wire() {
-    var buttons = document.querySelectorAll('[data-demo-action]');
-    for (var i = 0; i < buttons.length; i++) {
-      (function (button) {
-        button.addEventListener('click', function () {
-          var action = button.getAttribute('data-demo-action');
-          if (action === 'reset') reset();
-          else act(action);
-        });
-      })(buttons[i]);
+  const byId = id => document.getElementById(id);
+  const audit = byId('hl-demo-log');
+  const notice = byId('hl-demo-notice');
+  const draft = byId('draft-text');
+  const original = draft.textContent;
+  const editor = byId('draft-editor');
+  const input = byId('draft-input');
+  const actions = byId('draft-actions');
+  const buttons = Object.fromEntries(Array.from(actions.querySelectorAll('[data-demo-action]'),
+    button => [button.dataset.demoAction, button]));
+  const seedCount = audit.rows.length;
+
+  function record(decision) {
+    const row = audit.insertRow();
+    for (const value of [new Date().toLocaleTimeString('en-GB'), copy.source, ...decision]) {
+      row.insertCell().textContent = value;
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
-  else wire();
+  function finishReview(decision, message) {
+    record(decision);
+    notice.textContent = message;
+    for (const button of [buttons.approve, buttons.edit, buttons.reject]) button.disabled = true;
+    document.querySelector('.hl-demo-exit .hl-demo-next').focus({preventScroll: true});
+  }
+  function edit(open) {
+    editor.hidden = !open;
+    draft.hidden = open;
+    actions.hidden = open;
+    if (open) {
+      input.value = draft.textContent;
+      input.setCustomValidity('');
+      input.focus();
+    } else {
+      buttons.edit.focus();
+    }
+  }
+  actions.hidden = false;
+  buttons.approve.addEventListener('click', () => finishReview(copy.approved, copy.approve));
+  buttons.reject.addEventListener('click', () => finishReview(copy.declined, copy.reject));
+  buttons.edit.addEventListener('click', () => edit(true));
+  byId('cancel-edit').addEventListener('click', () => edit(false));
+  input.addEventListener('input', () => input.setCustomValidity(''));
+  byId('save-draft').addEventListener('click', () => {
+    const value = input.value.trim();
+    input.setCustomValidity(value ? '' : copy.empty);
+    if (!input.reportValidity()) return;
+    if (value !== draft.textContent) {
+      draft.textContent = value;
+      record(copy.edited);
+      notice.textContent = copy.save;
+    }
+    edit(false);
+  });
+  buttons.reset.addEventListener('click', () => {
+    while (audit.rows.length > seedCount) audit.deleteRow(seedCount);
+    draft.textContent = original;
+    for (const button of Object.values(buttons)) button.disabled = false;
+    notice.textContent = copy.reset;
+  });
 })();

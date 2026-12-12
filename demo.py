@@ -1,6 +1,6 @@
 """Three-act interactive demo page: synthetic morning brief, approval card, audit trail.
 
-All content is synthetic and clearly labelled. The page is read-only client-side:
+All content is synthetic and clearly labelled. Edits and review decisions are held in the current document:
 no backend, no form, no data collection. The only script is demo.js, which appends
 audit rows in memory and writes status text via textContent.
 """
@@ -35,11 +35,11 @@ def add_demo(pages, lang):
     if en:
         banner = 'Synthetic data · Interactive demo · No real shipments'
         kicker = 'INTERACTIVE DEMO · ABOUT 3 MINUTES'
-        title = 'Three acts. Watch how it works.'
-        lead = 'Act one: a morning brief lays out six items and their anomalies at a glance. Act two: a reply draft with an unconfirmed date — approve, edit or reject, it is your click. Act three: the four-part record every action leaves behind. Read-only, no backend, no data collection.'
+        title = 'Review a freight reply.'
+        lead = 'A customer needs a departure date. Start with the morning brief, review the draft for BK-20431 and see your decision appear in its audit trail.'
         acts = (('01', 'Brief'), ('02', 'Follow-up'), ('03', 'Audit trail'))
-        a1 = ('ACT ONE · THE MORNING BRIEF', 'Every morning, the anomalies surface.',
-              'The daily brief lays out status, anomalies and sources at a glance. The red and amber rows are the three anomalies; only BK-20431 has a draft waiting for you.')
+        a1 = ('ACT ONE · THE MORNING BRIEF', 'Which shipment needs a reply?',
+              'Of the six items in this brief, three need attention. BK-20431 has a reply waiting for review.')
         a2 = ('ACT TWO · THE FOLLOW-UP CARD', 'Ready to send? You decide.',
               'The customer asks for an estimated departure and the date is not confirmed. The assistant drafts the reply — and does not send it. Approve, edit or reject: your click.')
         review = ('THE REVIEW BOUNDARY', 'A draft is not an action.', (
@@ -52,31 +52,30 @@ def add_demo(pages, lang):
         brief_mast = ('Morning brief · Synthetic example', 'NO. 004')
         brief_meta = ('Wednesday, 25 November 2026', 'Runs locally; data never leaves your device')
         stats = (('6', 'items summarized'), ('3', 'anomalies flagged'), ('1', 'draft awaiting approval'))
-        a1_note = 'The green rows keep their sources too. Here they are static rows; in a live brief, every row opens to show its source and the original passage.'
         a2_head = ('Follow-up card · BK-20431', 'Date unconfirmed')
         draft_label = 'Draft email · Not sent'
         draft_rows = (('From', 'You (not sent)'), ('To', 'shipper@example.com'), ('Subject', 'Re: BK-20431 estimated departure'))
         draft_body = 'Hello, regarding the estimated departure of BK-20431, we are checking with the carrier and will update you as soon as it is confirmed.'
         buttons = (('approve', 'Approve'), ('edit', 'Edit'), ('reject', 'Reject'), ('reset', 'Reset demo'))
-        notice_default = 'Click any button above and watch what happens.'
+        notice_default = 'Your decision is recorded in this page. The demo sends no email.'
         log_headers = ('Time', 'Source', 'Judgment', 'Action')
         seed = (
             ('08:00:12', 'System · Brief v004', 'Automatic', 'Aggregated 6 items; flagged 3 anomalies'),
             ('08:00:14', 'System · Brief v004', 'Automatic', 'Drafted reply: BK-20431 ETD (date unconfirmed)'),
         )
         a3_note = 'Synthetic demo records, held only in this page. Refresh clears them.'
-        final_h = 'That is the whole demo.'
+        final_h = 'Try the same review on your workflow.'
         final_p = 'No backend, no login, no data collection — every number and row above is synthetic. In a real deployment, the same three acts run on your data, your SOP and your approvals.'
         exit_text = 'Discuss your workflow'
         cta = 'Discuss your workflow'
     else:
         banner = '合成数据 · 交互演示 · 非真实货物'
         kicker = '交互演示 · 约 3 分钟'
-        title = '三幕，看它怎么工作。'
-        lead = '第一幕：晨报把 6 项状态和异常一次性摆出来。第二幕：一封日期未确认的回复草稿，批准、编辑或拒绝由你点。第三幕：每个动作留下的四元组记录。全程只读、无后端、不收集数据。'
+        title = '亲手复核一封货代回信。'
+        lead = '客户想确认开船日期。先翻一眼晨报，再复核 BK-20431 的回复草稿，看看你的决定如何进入这票货的记录。'
         acts = (('01', '晨报'), ('02', '跟进卡'), ('03', '留痕'))
-        a1 = ('第一幕 · 晨报', '一早，异常自己浮出来。',
-              '每天生成的晨报把状态、异常和来源一次性摆出来。红色与黄色的三行就是那 3 处异常；只有 BK-20431 有一封草稿等你审批。')
+        a1 = ('第一幕 · 晨报', '今天哪票货需要回复？',
+              '晨报里共有 6 项动态，3 项需要留意。BK-20431 有一封草稿等你审批。')
         a2 = ('第二幕 · 跟进卡', '要发出去吗？你说了算。',
               '客户催问预计开船时间，而日期还没确认。助手写好草稿，但不发送——批准、编辑还是拒绝，由你点。')
         review = ('复核边界', '草稿不等于已执行。', (
@@ -89,20 +88,19 @@ def add_demo(pages, lang):
         brief_mast = ('晨报 · 合成示例', 'NO. 004')
         brief_meta = ('2026 年 11 月 25 日 · 星期三', '本地运行，数据未离开你的设备')
         stats = (('6 项', '状态汇总'), ('3 处', '异常标记'), ('1 封', '草稿待审批'))
-        a1_note = '绿色行同样保留出处。演示里它们是静态行；真实晨报中，每一行都可以点开，看到出处与原文位置。'
         a2_head = ('跟进卡 · BK-20431', '日期未确认')
         draft_label = '草稿邮件 · 未发送'
         draft_rows = (('发件人', '你（未发送）'), ('收件人', 'shipper@example.com'), ('主题', 'Re: BK-20431 预计开船时间'))
         draft_body = '您好，关于 BK-20431 的预计开船时间，我们正在与船公司确认，一旦确定会第一时间回复您。'
         buttons = (('approve', '批准发送'), ('edit', '编辑'), ('reject', '拒绝'), ('reset', '重置演示'))
-        notice_default = '点击上面任意一个按钮，看看会发生什么。'
+        notice_default = '你的决定只记在本页。演示不会发送邮件。'
         log_headers = ('时间', '来源', '判断', '动作')
         seed = (
             ('08:00:12', '系统 · 晨报 v004', '自动', '汇总 6 项状态，标记 3 处异常'),
             ('08:00:14', '系统 · 晨报 v004', '自动', '生成回复草稿：BK-20431 预计开船时间（日期未确认）'),
         )
         a3_note = '以上为合成演示记录，只存在于当前页面，刷新即清空。'
-        final_h = '演示到此为止。'
+        final_h = '把这套复核方式用在你的工作里。'
         final_p = '没有后端、没有登录、没有数据收集——上面的每一个数字、每一行记录都是合成的。真实部署里，同样的三幕跑的是你的业务数据、你的 SOP 和你的审批。'
         exit_text = '讨论你的业务场景'
         cta = '讨论你的业务场景'
@@ -120,7 +118,8 @@ def add_demo(pages, lang):
     draft_fields = ''.join(f'<div><dt>{key}</dt><dd>{value}</dd></div>' for key, value in draft_rows)
     seed_html = ''.join(f'<tr><td>{time}</td><td>{source}</td><td>{judgment}</td><td>{action}</td></tr>' for time, source, judgment, action in seed)
     headers_html = ''.join(f'<th scope="col">{header}</th>' for header in log_headers)
-    a1_note_para = f'<p class="hl-demo-note">{a1_note}</p>'
+    next_draft = 'Review the BK-20431 draft' if en else '复核 BK-20431 的草稿'
+    see_log = 'See the audit trail' if en else '查看这票货的留痕记录'
     a3_note_para = f'<p class="hl-demo-note">{a3_note}</p>'
     body = f'''<div class="hl-business hl-demo">
       <div class="hl-demo-banner">{banner}</div>
@@ -138,7 +137,7 @@ def add_demo(pages, lang):
           <div class="hl-demo-stats">{stats_html}</div>
           <div class="hl-demo-ships">{ships}</div>
         </div>
-        {a1_note_para}
+        <a class="hl-demo-next" href="#hl-demo-act-2">{next_draft} →</a>
       </section>
       <section class="wrap hl-demo-act" id="hl-demo-act-2" aria-labelledby="hl-demo-a2-title">
         <p class="hl-biz-kicker">{a2[0]}</p><h2 id="hl-demo-a2-title">{a2[1]}</h2><p class="hl-demo-lead">{a2[2]}</p>
@@ -146,18 +145,25 @@ def add_demo(pages, lang):
           <div class="hl-demo-follow">
             <div class="hl-demo-follow-head"><strong>{a2_head[0]}</strong><span class="tag">{a2_head[1]}</span></div>
             <div class="hl-demo-draft">
-              <div class="hl-demo-draft-head"><span>{draft_label}</span><span>{('Visible only in your email client' if en else '只在你的邮件客户端里可见')}</span></div>
+              <div class="hl-demo-draft-head"><span>{draft_label}</span><span>{('Synthetic correspondence' if en else '合成往来邮件')}</span></div>
               <dl class="hl-demo-draft-fields">{draft_fields}</dl>
-              <p>{draft_body}</p>
+              <p id="draft-text">{draft_body}</p>
+              <div id="draft-editor" hidden>
+                <label for="draft-input">{('Edit reply' if en else '编辑回复内容')}</label>
+                <textarea id="draft-input" rows="4" maxlength="1200" required></textarea>
+                <div class="editor-actions"><button class="hl-demo-btn" type="button" id="save-draft">{('Save draft' if en else '保存草稿')}</button>
+                <button class="hl-demo-btn" type="button" id="cancel-edit">{('Cancel' if en else '取消')}</button></div>
+              </div>
             </div>
-            <div class="hl-demo-actions">{buttons_html}</div>
+            <noscript><p class="hl-demo-note">{('The sample reply and audit trail are available below. Enable JavaScript to try a review decision.' if en else '你可以阅读示例回信和留痕记录。启用 JavaScript 后可体验审批。')}</p></noscript>
+            <div class="hl-demo-actions" id="draft-actions" hidden>{buttons_html}</div>
             <p class="hl-demo-notice" id="hl-demo-notice" role="status" aria-live="polite">{notice_default}</p>
           </div>
           <aside class="hl-demo-review" aria-label="{review[0]}">
             <p>{review[0]}</p><h3>{review[1]}</h3><ol>{review_html}</ol>
           </aside>
         </div>
-        <div class="hl-demo-exit"><a class="hl-biz-text" href="{contact}">{exit_text} <span aria-hidden="true">→</span></a></div>
+        <div class="hl-demo-exit"><a class="hl-demo-next" href="#hl-demo-act-3">{see_log} →</a><a class="hl-biz-text" href="{contact}">{exit_text} <span aria-hidden="true">→</span></a></div>
       </section>
       <section class="wrap hl-demo-act" id="hl-demo-act-3" aria-labelledby="hl-demo-a3-title">
         <p class="hl-biz-kicker">{a3[0]}</p><h2 id="hl-demo-a3-title">{a3[1]}</h2><p class="hl-demo-lead">{a3[2]}</p>
