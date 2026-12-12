@@ -17,7 +17,7 @@ function setup(lang, hash) {
   const panel={shown:false,classList:{add(){panel.shown=false;},remove(){panel.shown=true;}}};
   const msg={textContent:''}, status={textContent:''}, note={hidden:true}, location={hash};
   const email={href:'',setAttribute(_,href){this.href=href;}};
-  const details={open:false,querySelector:()=>note,dataset:{
+  const details={open:false,scrolled:false,scrollIntoView(){this.scrolled=true;},querySelector:()=>note,dataset:{
     freightSubject:lang==='zh'?'货代智能助手｜安装评估申请':'Freight Assistant | Setup assessment request',
     freightTask:'Freight task',freightPain:'Freight pain',freightCriteria:'Freight criteria'
   }};
@@ -26,7 +26,7 @@ function setup(lang, hash) {
     '#brief-form':fields,'#generate-brief':clicked('generate'),'#copy-brief':clicked('copy'),
     '#brief-panel':panel,'#copy-status':status,'#brief':msg,'#email-brief':email,'#freight-assessment':details,
   };
-  runInNewContext(app,{location, navigator:{clipboard}, addEventListener:(k,f)=>appEvents.set(k,f),
+  runInNewContext(app,{location, requestAnimationFrame:f=>f(), navigator:{clipboard}, addEventListener:(k,f)=>appEvents.set(k,f),
     document:{documentElement:{lang},querySelector:k=>nodes[k],querySelectorAll:()=>[],addEventListener(){}}});
   return {list,panel,email,note,details,clipboard,msg,generate:()=>actions.get('generate')(),copy:()=>actions.get('copy')(),
     input:(i,value)=>{list[i].value=value;fieldHandlers.input?.({target:list[i]});},
@@ -35,6 +35,7 @@ function setup(lang, hash) {
 for (const lang of ['zh','en']) {
   const p=setup(lang,'#freight-assessment');
   assert.equal(p.details.open,true,'direct link opens the freight brief');
+  assert.equal(p.details.scrolled,true,'direct link scrolls to the expanded brief under the header');
   assert.equal(p.note.hidden,false,'freight directions visible');
   assert.equal(p.list[0].placeholder,'Freight task');
   for (let i=0;i<3;i++) p.input(i,'   ');

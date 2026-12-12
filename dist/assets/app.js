@@ -30,7 +30,12 @@ if(briefFields){
     if(next!==isFreight)clearBrief();
     isFreight=next;
     if(freightNote)freightNote.hidden=!isFreight;
-    if(isFreight)freightBrief.open=true;
+    if(isFreight){
+      freightBrief.open=true;
+      requestAnimationFrame(()=>{
+        if(location.hash==='#freight-assessment')freightBrief.scrollIntoView({block:'start',behavior:'instant'});
+      });
+    }
     const hints={task:freightBrief?.dataset.freightTask,pain:freightBrief?.dataset.freightPain,criteria:freightBrief?.dataset.freightCriteria};
     inputs.forEach((input,index)=>{input.placeholder=(isFreight&&hints[input.name])||genericPlaceholders[index];});
   }
