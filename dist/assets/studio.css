@@ -148,7 +148,7 @@ html[lang^=zh] .hl-studio .hl-home-solutions h2 {letter-spacing:-.04em}
 }
 .hl-case-inquiry:hover {background:var(--sage);border-color:var(--accent-line)}
 .hl-case-inquiry span {flex:none}
-.hl-studio #contact-email {scroll-margin-top:108px}
+.hl-studio :is(#contact-email,#freight-assessment) {scroll-margin-top:108px}
 .hl-studio .hl-email-prompt {margin:10px 0 0;max-width:55ch;color:var(--muted);line-height:1.55;font-size:.92rem}
 @media(max-width:580px) {
   .hl-studio .hl-case-showroom .hl-home-card {row-gap:12px}

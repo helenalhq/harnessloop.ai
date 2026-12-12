@@ -126,7 +126,7 @@ def _cards(items):
 def add_freight(pages, lang):
     c = PAGES[lang]
     base = '/en/' if lang == 'en' else '/'
-    contact = f'{base}contact/#contact-email'
+    contact = f'{base}contact/#freight-assessment'
     brief = '/assets/sample-brief.pdf' if lang == 'en' else '/assets/sample-brief-zh.pdf'
     sources = ''.join(f'<div><dt>{escape(title)}</dt><dd>{escape(body)}</dd></div>'
                       for title, body in c['sources'])

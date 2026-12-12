@@ -7,9 +7,64 @@ const stagesEn=[{title:'Baseline · v0',status:'Not checked',delivery:'15 days',
 const stages=zh?stagesZh:stagesEn;
 function showStage(i){const s=stages[i];const out=document.querySelector('#demo-output');if(!out)return;out.innerHTML=`<div class="demohead"><h3>${s.title}</h3><span class="tag">${s.status}</span></div><div class="result-row"><b>${zh?'数量':'Quantity'}</b><span>${zh?'20 台 [L2]':'20 units [L2]'}</span></div><div class="result-row"><b>${zh?'单价':'Unit price'}</b><span>${zh?'CNY 1,200（含税）[L3]':'CNY 1,200 incl. tax [L3]'}</span></div><div class="result-row"><b>${zh?'交付时限':'Delivery'}</b><span class="${s.state}">${s.delivery}</span></div><div class="result-row"><b>${zh?'运费':'Freight'}</b><span>${s.freight}</span></div><p>${s.note}</p>`;out.setAttribute('aria-labelledby',`stage-${i}`);document.querySelectorAll('[data-stage]').forEach((b,index)=>{b.setAttribute('aria-selected',String(i===index));b.setAttribute('tabindex',String(i===index?0:-1));});}
 document.querySelectorAll('[data-stage]').forEach((b)=>{b.addEventListener('click',()=>showStage(Number(b.dataset.stage)));b.addEventListener('keydown',(e)=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();let i=Number(b.dataset.stage);i=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;document.querySelector(`[data-stage="${i}"]`).focus();showStage(i);}})});showStage(0);
-document.querySelector('#generate-brief')?.addEventListener('click',()=>{const fields=document.querySelector('#brief-form');const inputs=[...fields.querySelectorAll('input,textarea')];if(!inputs.every(input=>input.reportValidity()))return;const f={get:key=>inputs.find(input=>input.name===key)?.value.trim()||''};const who=f.get('name');const text=`${zh?'HarnessLoop 场景简报':'HarnessLoop pilot brief'}\n\n${who?(zh?'联系人：':'From: ')+who+'\n\n':''}${zh?'业务任务：':'Task: '}${f.get('task')}\n\n${zh?'当前瓶颈：':'Current bottleneck: '}${f.get('pain')}\n\n${zh?'验收标准：':'Acceptance criteria: '}${f.get('criteria')}`;/* The status line is for the screen only; it is not part of the email. */
-document.querySelector('#brief').textContent=text+'\n\n'+(zh?'状态：本地草稿，未发送。':'Status: local draft. Not sent.');const email=document.querySelector('#email-brief');if(email)email.setAttribute('href','mailto:contact@harnessloop.ai?subject='+encodeURIComponent(zh?'HarnessLoop 试点需求':'HarnessLoop pilot enquiry')+'&body='+encodeURIComponent(text));document.querySelector('#brief-panel').classList.remove('hidden');document.querySelector('#copy-status').textContent='';});
-document.querySelector('#copy-brief')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.querySelector('#brief').textContent);document.querySelector('#copy-status').textContent=zh?'已复制，尚未发送。':'Copied. Not sent.';}catch{document.querySelector('#copy-status').textContent=zh?'无法访问剪贴板，请选中上方简报手动复制。':'Clipboard unavailable. Select the brief above and copy it manually.';}});
+const briefFields=document.querySelector('#brief-form');
+if(briefFields){
+  const inputs=[...briefFields.querySelectorAll('input,textarea')];
+  const genericPlaceholders=inputs.map(input=>input.placeholder);
+  const freightBrief=document.querySelector('#freight-assessment');
+  const freightNote=freightBrief?.querySelector('[data-freight-note]');
+  const briefPanel=document.querySelector('#brief-panel');
+  const briefText=document.querySelector('#brief');
+  const email=document.querySelector('#email-brief');
+  const copyStatus=document.querySelector('#copy-status');
+  const address='mailto:contact@harnessloop.ai';
+  let isFreight=false, draft='';
+  function clearBrief(){
+    draft='';
+    briefPanel.classList.add('hidden');
+    email?.setAttribute('href',address);
+    copyStatus.textContent='';
+  }
+  function updateBriefTopic(){
+    const next=!!freightBrief && location.hash==='#freight-assessment';
+    if(next!==isFreight)clearBrief();
+    isFreight=next;
+    if(freightNote)freightNote.hidden=!isFreight;
+    if(isFreight)freightBrief.open=true;
+    const hints={task:freightBrief?.dataset.freightTask,pain:freightBrief?.dataset.freightPain,criteria:freightBrief?.dataset.freightCriteria};
+    inputs.forEach((input,index)=>{input.placeholder=(isFreight&&hints[input.name])||genericPlaceholders[index];});
+  }
+  updateBriefTopic();
+  addEventListener('hashchange',updateBriefTopic);
+  briefFields.addEventListener('input',event=>{
+    event.target.setCustomValidity?.('');
+    if(draft)clearBrief();
+  });
+  document.querySelector('#generate-brief')?.addEventListener('click',()=>{
+    for(const input of inputs){
+      input.setCustomValidity(input.required&&!input.value.trim()?(zh?'请输入内容，不能只填空格。':'Enter a value, not just spaces.'):'');
+      if(!input.reportValidity())return;
+    }
+    const get=key=>inputs.find(input=>input.name===key)?.value.trim()||'';
+    const who=get('name');
+    const subject=isFreight?freightBrief.dataset.freightSubject:zh?'HarnessLoop 试点需求':'HarnessLoop pilot enquiry';
+    const title=isFreight?subject:zh?'HarnessLoop 场景简报':'HarnessLoop pilot brief';
+    draft=`${title}\n\n${who?(zh?'联系人：':'From: ')+who+'\n\n':''}${zh?'业务任务：':'Task: '}${get('task')}\n\n${zh?'当前瓶颈：':'Current bottleneck: '}${get('pain')}\n\n${zh?'验收标准：':'Acceptance criteria: '}${get('criteria')}`;
+    briefText.textContent=draft+'\n\n'+(zh?'状态：本地草稿，未发送。':'Status: local draft. Not sent.');
+    email?.setAttribute('href',address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft));
+    briefPanel.classList.remove('hidden');
+    copyStatus.textContent='';
+  });
+  document.querySelector('#copy-brief')?.addEventListener('click',async()=>{
+    if(!draft)return;
+    try{
+      await navigator.clipboard.writeText(draft);
+      copyStatus.textContent=zh?'已复制，尚未发送。':'Copied. Not sent.';
+    }catch{
+      copyStatus.textContent=zh?'无法访问剪贴板，请选中上方简报手动复制。':'Clipboard unavailable. Select the brief above and copy it manually.';
+    }
+  });
+}
 
 document.querySelector('#copy-email')?.addEventListener('click',async e=>{const b=e.currentTarget;const label=b.textContent;try{await navigator.clipboard.writeText(b.dataset.email||'');b.textContent=zh?'已复制':'Copied';setTimeout(()=>{b.textContent=label;},2000);}catch{b.textContent=zh?'复制失败，请手动复制':'Copy failed — select manually';}});
 function closeMenu(){menu?.setAttribute('aria-expanded','false');document.querySelector('#navigation')?.classList.remove('open');}

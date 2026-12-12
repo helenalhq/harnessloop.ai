@@ -279,6 +279,29 @@ def contact_body(prepared, lang):
     )
     form = intake_form(lang)
     brief_open = '' if form else ' open'
+    if lang == 'zh':
+        freight = (
+            '申请货代智能助手安装评估',
+            '用三句话告诉我们：哪项进口业务想先做、团队现在用哪些系统、什么结果算合格。',
+            '生成草稿不算提交。请发送邮件；双方确认部署和交付范围后再下单，无需预付。',
+            '货代智能助手｜安装评估申请',
+            '例如：每天汇总同一票货的改期和免堆截止冲突。',
+            '例如：3 人用货代台账与 Outlook 跟单，改期经常漏看。',
+            '例如：每条异常同时显示台账日期、邮件日期和来源。'
+        )
+    else:
+        freight = (
+            'Request a Freight Assistant setup assessment',
+            'Tell us which import workflow you want to start with, what systems your team uses, and what a good result looks like.',
+            'Creating a draft does not submit your request. Send the email, then agree on setup and scope before ordering. No upfront payment.',
+            'Freight Assistant | Setup assessment request',
+            'Example: Flag reschedules and conflicting last free dates for the same shipment.',
+            'Example: Three people work from a shipment register and Outlook; changes get missed.',
+            'Example: Each exception shows both dates and their sources.'
+        )
+    head, prompt, boundary, subject, task, pain, criteria = map(escape, freight)
+    freight_attrs = f'id="freight-assessment" data-freight-subject="{subject}" data-freight-task="{task}" data-freight-pain="{pain}" data-freight-criteria="{criteria}"'
+    freight_note = f'<div class="notice" data-freight-note hidden><h3>{head}</h3><p>{prompt}</p><p>{boundary}</p></div>'
     return f'''<div class="hl-business hl-contact">
       <section class="hl-biz-hero" aria-labelledby="hl-contact-title"><div class="wrap hl-contact-hero"><div>
         <p class="hl-biz-kicker">{escape(c['contact_tag'])}</p>
@@ -290,6 +313,6 @@ def contact_body(prepared, lang):
         <div class="hl-engagement">
           <h2>{escape(c['engagement'])}</h2><ol>{steps}</ol>
         </div>
-        <div class="hl-contact-primary">{form}<details class="box hl-contact-brief"{brief_open}><summary>{escape(c['brief_toggle'])}</summary><div class="hl-contact-brief-body">{tool}</div></details></div>
+        <div class="hl-contact-primary">{form}<details class="box hl-contact-brief" {freight_attrs}{brief_open}><summary>{escape(c['brief_toggle'])}</summary><div class="hl-contact-brief-body">{freight_note}{tool}</div></details></div>
       </section>{suffix}
     </div>'''

@@ -18,7 +18,7 @@ for prefix, report_path in (("", "sample-brief-zh.pdf"), ("en/", "sample-brief.p
     page = Page(p)
     assert {'freight-preview', 'freight-pilot', 'hl-freight-workflow'} <= set(page.ids), p
     assert all(page.ids.count(anchor) == 1 for anchor in ('freight-preview', 'freight-pilot', 'hl-freight-workflow')), p
-    assert '/'+prefix+'contact/#contact-email' in page.links, p
+    assert page.links.count('/'+prefix+'contact/#freight-assessment') == 2, p
     assert '/assets/'+report_path in page.links and (Path('dist/assets')/report_path).is_file(), p
     assert '#hl-freight-workflow' in page.links
     assert 'href="/' + ('freight-assistant/' if prefix else 'en/freight-assistant/') + '"' in Path(p).read_text(), p
@@ -30,6 +30,10 @@ for lang in ('zh', 'en'):
     assert '<p class="hl-freight-short-price"><strong>US$2,500</strong>' in html
     assert '<p class="hl-freight-amount"><strong>US$2,500</strong>' in html
     assert p.ids.count('freight-plan') == 1 and '#freight-plan' in p.links, lang
-    assert '/'+prefix+'contact/#contact-email' in p.links, lang
+    contact = 'dist/'+prefix+'contact/index.html'
+    c = Page(contact)
+    assert c.ids.count('freight-assessment') == 1 and 'brief-form' in c.ids, lang
+    assert 'mailto:contact@harnessloop.ai' in c.links, lang
+    assert 'data-freight-note' in Path(contact).read_text(), lang
     assert not any('checkout' in a or 'creem.io' in a for a in p.links), lang
 print('Standard commercial offer: bilingual fixed price, scoping before payment and existing contact path verified')
