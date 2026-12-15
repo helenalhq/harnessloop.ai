@@ -10,3 +10,6 @@ __pycache__/
 *.tar
 
 .vercel/
+
+# Local masters are published in helenalhq/media releases.
+/dist/assets/freight-brief-*.mp4

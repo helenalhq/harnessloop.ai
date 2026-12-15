@@ -13,8 +13,11 @@ with tempfile.TemporaryDirectory() as tmp:
    assert 'data-enabled="0"' in contact and '收件尚未连接' in contact
   else:
    assert '<form' not in contact
-  privacy=(p/'dist/en/privacy/index.html').read_text()+(p/'dist/privacy/index.html').read_text()
-  assert 'GitHub' in privacy and 'GitHub' in (p/'dist/en/index.html').read_text(), 'The GitHub-hosted video must be disclosed where it is used'
+  for lang,privacy_path in [('en','en/privacy'),('zh','privacy')]:
+   assert 'GitHub' in (p/f'dist/{privacy_path}/index.html').read_text()
+   landing=(p/f'dist/{lang}/index.html').read_text()
+   assert 'https://github.com/helenalhq/media/releases/download/' in landing
+   assert f'/freight-brief-{lang}.mp4' in landing
   home=(p/'dist/index.html').read_text()
   assert ('name="robots" content="index,follow"' in home)==expected, f'Wrong indexing policy: {env}'
   assert ('Disallow: /' in (p/'dist/robots.txt').read_text()) != expected

@@ -78,14 +78,19 @@ for (const [base, homePath, contactPromise] of [
   for(const step of improvements) assert.ok(home.includes('<li>'+step+'</li>'),'Missing improvement step: '+step);
   assert.doesNotMatch(home,/One method\. Two jobs that share nothing else|方法只有一个，业务可以完全不同/);
   assert.ok(home.includes('data-evolution'), 'Optional legacy demonstration remains available');
-  // The walkthrough video streams from GitHub only on play; its poster is ours.
+  // Keep the poster local and pin playback and the GitHub link to the same release.
   const video=home.match(/<video ([^>]*)><source src="([^"]+)" type="video\/mp4">/);
   assert.ok(video,'Home page needs the walkthrough video');
-  assert.equal(video[2],'https://github.com/helenalhq/media/releases/download/v1.0/demo-55s-'+(base==='/en/'?'en':'zh')+'.mp4');
+  const media='https://github.com/helenalhq/media/releases';
+  const tag='harnessloop-v2.0';
+  const language=base==='/en/'?'en':'zh';
+  assert.equal(video[2],media+'/download/'+tag+'/freight-brief-'+language+'.mp4');
+  assert.ok(home.includes('id="walkthrough"') && /54 秒|54 SEC/.test(home));
   for(const attr of ['controls','playsinline','preload="none"']) assert.ok(video[1].includes(attr),'Video must stay user-initiated: '+attr);
   assert.doesNotMatch(video[1],/autoplay|muted/,'The video has a voice-over and starts only on request');
   const poster=video[1].match(/poster="(\/[^"]+)"/);assert.ok(existsSync('dist'+poster[1]),'Video poster must ship with the site');
-  assert.ok(home.includes('href="https://github.com/helenalhq/media/releases/tag/v1.0" target="_blank" rel="noopener noreferrer"'),'Offer the GitHub copy as fallback');
+  assert.equal(poster[1],'/assets/demo-poster-'+language+'.webp');
+  assert.ok(home.includes('href="'+media+'/tag/'+tag+'" target="_blank" rel="noopener noreferrer"'),'Offer the video release on GitHub');
   assert.ok(/合成数据|synthetic data/.test(home),'The video uses synthetic data and must say so');
   // The original loop illustration now accompanies the method it explains.
   assert.match(home.split('id="hl-home-method"')[1], /class="hl-loop-art"/);
@@ -94,7 +99,7 @@ for (const [base, homePath, contactPromise] of [
   assert.match(home,/data-case-selector hidden/);
   for (const kind of ['freight','medical']) assert.ok(home.includes('aria-controls="hl-case-'+kind+'"') && home.includes('id="hl-case-'+kind+'"'));
   assert.match(home,/class="hl-studio-video"[\s\S]+class="hl-video-frame"><video [^>]*data-play="/);
-  assert.match(home,/<p class="hl-video-failed hidden">[^<]+<a href="https:\/\/github.com\/helenalhq\/media\/releases\/tag\/v1.0"/);
+  assert.ok(home.split('<p class="hl-video-failed hidden">')[1].split('</p>')[0].includes('href="'+base+'demo/"'),'The failure message links to the same-language interactive demo');
   assert.doesNotMatch(home,/class="hl-home-video"/);
   assert.match(home,/<section class="wrap hl-home-flow" aria-labelledby="hl-home-flow-title"><p class="hl-biz-kicker" id="hl-home-flow-title">[^<]+<\/p><ol>(<li><span aria-hidden="true">\d\d<\/span><div><strong>[^<]+<\/strong><p>[^<]+<\/p><\/div><\/li>){3}<\/ol><\/section>/);
   assert.ok(home.includes('class="hl-nav-contact" href="'+base+'contact/"'));
@@ -140,7 +145,7 @@ for(const lang of ['', 'en/']) {
 assert.match(app,/encodeURIComponent/);assert.ok(!app.includes("state:'good'"));console.log('PASS: bilingual mailto, local email draft, tab relationships, no unverified success status.');
 
 const config=JSON.parse(readFileSync('vercel.json','utf8'));assert.ok(config.redirects.some(r=>r.source==='/'&&r.destination==='/en/'));
-assert.match(config.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value,/media-src https:\/\/github\.com /,'Only GitHub media is allowed through the CSP');
+assert.ok(config.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value.includes('media-src https://github.com https://*.githubusercontent.com;'),'Allow GitHub releases and their download redirects');
 assert.match(readFileSync('dist/zh/index.html','utf8'),/canonical" href="https:\/\/harnessloop.ai\/zh\/"/);
 assert.match(readFileSync('dist/en/contact/index.html','utf8'),/The email link opens a draft in your mail app; you review and send it\./);
 assert.match(readFileSync('dist/contact/index.html','utf8'),/本地简报工具不会提交表单或自动发邮件/);

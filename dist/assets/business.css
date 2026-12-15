@@ -241,22 +241,21 @@ body :is(.hl-demo-acts a,.hl-demo-chip,.hl-demo-btn) {min-height:44px}
 .language {min-width:44px;justify-content:center}
 :is(.copychip,.hl-home-proof summary,.hl-pain-source,.hl-sample a,.textlink) {min-height:44px}
 
-/* Hero player: our poster first; the file streams from GitHub only after a click. */
+/* Place playback controls in the open water below the film title. */
 .hl-hero-media {min-width:0}
 .hl-video-frame {position:relative;border-radius:12px;overflow:hidden;background:#1d120e;border:1px solid #ffffff29;box-shadow:0 30px 70px #00000066}
 .hl-video-frame video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1d120e}
 .hl-video-play {
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
-  border:0;padding:0;cursor:pointer;color:#fff8f1;font:inherit;font-size:.95rem;font-weight:700;line-height:1.3;
-  background:linear-gradient(180deg,#0000 50%,#00000080)
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;gap:10px;
+  border:0;padding:39% 0 0 6.5%;cursor:pointer;color:var(--white);font:inherit;font-size:.95rem;font-weight:650;line-height:1.3;
+  background:linear-gradient(0deg,#0b221c66,transparent 37%)
 }
 .hl-video-play-icon {
-  display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#f3c1a7;color:#2c1a15;
-  box-shadow:0 12px 30px #0009;transition:transform .22s cubic-bezier(.2,.7,.3,1),background-color .2s
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--white);color:var(--forest);
+  box-shadow:0 6px 18px #06271f55;transition:transform .22s cubic-bezier(.2,.7,.3,1),background-color .2s
 }
 .hl-video-play-icon svg {display:block;margin-left:3px}
-.hl-video-play>span:last-child {padding:6px 13px;border-radius:999px;background:#1d120eb3;color:#fff8f1}
-.hl-video-play:hover .hl-video-play-icon {transform:scale(1.08);background:#ffdfcd}
+.hl-video-play:hover .hl-video-play-icon {transform:scale(1.08);background:var(--on-forest-accent)}
 .hl-video-play:focus-visible {outline:3px solid #fff;outline-offset:-6px}
 .hl-video-frame:is(.is-playing,.is-failed) .hl-video-play {display:none}
 .hl-video-note {margin-top:12px;color:#e9d3c6;font-size:.9rem;line-height:1.5}
@@ -279,8 +278,9 @@ body :is(.hl-demo-acts a,.hl-demo-chip,.hl-demo-btn) {min-height:44px}
 @media(max-width:850px) {.hl-home-flow ol {grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:580px) {
   .hl-home-flow strong {font-size:1rem}
-  .hl-video-play {font-size:1rem}
-  .hl-video-play-icon {width:52px;height:52px}
+  .hl-video-play {font-size:.875rem;gap:7px}
+  .hl-video-play-icon {width:36px;height:36px}
+  .hl-video-play-icon svg {width:18px;height:18px}
 }
 
 /* Small, quick feedback on the things a visitor can press. */
@@ -442,7 +442,7 @@ body>header .navlinks a.hl-nav-contact {box-shadow:0 6px 18px -10px #4b2e1c5c}
 .hl-contact-brief .btn {box-shadow:0 8px 22px -10px #4b2e1c5c}
 
 /* 6. Layered elevation: a crisp contact edge under a soft warm bloom. */
-.hl-video-frame {box-shadow:0 1px 0 #ffffff24 inset,0 18px 44px -14px #00000070,0 44px 90px -24px #00000099}
+.hl-video-frame {box-shadow:0 12px 30px -12px #0004}
 .hl-dual-loop {box-shadow:0 1px 2px #43271816,0 26px 60px -18px #43271824}
 .hl-home-card {box-shadow:0 1px 2px #4b2e1c0a,0 13px 35px #4b2e1c0d}
 .hl-home-card:hover {box-shadow:0 1px 2px #4b2e1c0a,0 20px 48px #4b2e1c1f}

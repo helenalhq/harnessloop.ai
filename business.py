@@ -3,6 +3,7 @@ from html import escape
 from refine import system
 from landing import home_hero
 from intake import intake_form, ENABLED
+from sources import MEDIA_RELEASES, VIDEO_RELEASE, VIDEO_TAG
 
 COPY = {
     'zh': {
@@ -44,10 +45,10 @@ COPY = {
         'card_link': '看完整示例与输出',
         'tail': '你的业务不在上面？',
         'tail_link': '从一项具体任务开始',
-        'video_label': 'HarnessLoop 演示视频（中文，55 秒）',
-        'video_note': '动画演示，含配音；使用合成数据，不含真实货物。',
-        'video_link': '在 GitHub 上打开',
-        'video_play': '播放 55 秒视频',
+        'video_label': '从货代晨报到客户回信（中文，54 秒）',
+        'video_note': '合成数据 · 中文配音及字幕',
+        'video_link': '在 GitHub 上查看',
+        'video_play': '播放视频',
         'video_failed': '视频暂时无法加载。',
         'proof': '我们的工作方法',
         'method': '用实际样本验收助手',
@@ -107,10 +108,10 @@ COPY = {
         'card_link': 'See the full example and output',
         'tail': 'Your work is not on this list?',
         'tail_link': 'Start with one task',
-        'video_label': 'HarnessLoop demo video (English, 55 seconds)',
-        'video_note': 'Animated walkthrough with voice-over, using synthetic data (no real shipments).',
-        'video_link': 'Open on GitHub',
-        'video_play': 'Play the 55-second video',
+        'video_label': 'From morning brief to customer reply (English, 54 seconds)',
+        'video_note': 'English audio and captions · synthetic data',
+        'video_link': 'View on GitHub',
+        'video_play': 'Play video',
         'video_failed': 'The video could not be loaded.',
         'proof': 'HOW WE WORK',
         'method': 'Test the assistant on agreed samples',
@@ -132,11 +133,6 @@ COPY = {
         ),
     },
 }
-
-
-# The walkthrough videos are public release assets of the HarnessLoop media repository.
-VIDEO_RELEASE = 'https://github.com/helenalhq/media/releases/tag/v1.0'
-VIDEO = {lang: f'https://github.com/helenalhq/media/releases/download/v1.0/demo-55s-{lang}.mp4' for lang in ('zh', 'en')}
 
 
 def _example_icon(name):
@@ -221,12 +217,12 @@ def home_body(lang):
     industries = ''.join(cards)
     improvements = ''.join(f'<li>{escape(step)}</li>' for step in c['improve_steps'])
     demonstration = system(lang == 'en')
-    # Nothing is downloaded from GitHub until the visitor presses play.
-    github_link = f'''<a href="{VIDEO_RELEASE}" target="_blank" rel="noopener noreferrer">{escape(c['video_link'])} <span aria-hidden="true">→</span></a>'''
+    video = f'{MEDIA_RELEASES}/download/{VIDEO_TAG}/freight-brief-{lang}.mp4'
+    video_link = f'''<a href="{VIDEO_RELEASE}" target="_blank" rel="noopener noreferrer">{escape(c['video_link'])} <span aria-hidden="true">→</span></a>'''
     player = f'''<div class="hl-hero-media">
-          <div class="hl-video-frame"><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/demo-poster-{lang}.webp" aria-label="{escape(c['video_label'])}" data-play="{escape(c['video_play'])}"><source src="{VIDEO[lang]}" type="video/mp4">{escape(c['video_link'])}</video></div>
-          <p class="hl-video-failed hidden">{escape(c['video_failed'])} {github_link}</p>
-          <p class="hl-video-note">{escape(c['video_note'])} {github_link}</p>
+          <div class="hl-video-frame"><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/demo-poster-{lang}.webp" aria-label="{escape(c['video_label'])}" data-play="{escape(c['video_play'])}"><source src="{video}" type="video/mp4">{video_link}</video></div>
+          <p class="hl-video-failed hidden">{escape(c['video_failed'])} <a href="{prefix}demo/">{'体验交互演示' if lang == 'zh' else 'Try the interactive demo'}</a></p>
+          <p class="hl-video-note">{escape(c['video_note'])} {video_link}</p>
         </div>
 '''
     return f'''<div class="hl-business hl-home">
@@ -253,9 +249,9 @@ def home_body(lang):
           <details class="hl-home-proof"><summary>{escape(c['show_demo'])}</summary>{demonstration}</details>
         </div>
       </section>
-      <section class="hl-studio-video"><div class="wrap hl-video-layout">
-        <div><p class="hl-biz-kicker">{'产品演示 · 55 秒' if lang == 'zh' else 'PRODUCT WALKTHROUGH · 55 SEC'}</p>
-          <h2>{'观看货代晨报演示' if lang == 'zh' else 'Watch the freight morning brief'}</h2></div>{player}
+      <section class="hl-studio-video" id="walkthrough"><div class="wrap hl-video-layout">
+        <div><p class="hl-biz-kicker">{'产品演示 · 54 秒' if lang == 'zh' else 'PRODUCT DEMO · 54 SEC'}</p>
+          <h2>{'从货代晨报到客户回信' if lang == 'zh' else 'From morning brief to reply'}</h2></div>{player}
       </div></section>
       <section class="hl-biz-final"><div class="wrap hl-biz-final-grid"><div><h2>{escape(c['next'])}</h2><p>{escape(c['final_copy'])}</p></div><a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a></div></section>
     </div>'''

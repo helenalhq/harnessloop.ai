@@ -26,9 +26,10 @@
 .hl-studio .hl-studio-video {padding-block:clamp(36px,7vw,86px);background:var(--forest);color:var(--on-forest);border-bottom:1px solid var(--forest-line)}
 .hl-video-layout {display:grid;align-items:center;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:clamp(20px,6vw,80px)}
 .hl-video-layout .hl-biz-kicker {color:var(--on-forest-accent)}
-.hl-video-layout h2 {font-size:clamp(1.8rem,3.8vw,3.7rem);max-width:13ch}
+.hl-video-layout h2 {font-size:clamp(1.8rem,3.8vw,3.7rem);max-width:16ch;text-wrap:balance}
 html[lang^=zh] .hl-video-layout h2 {max-width:14em}
-.hl-studio .hl-hero-media .hl-video-note,.hl-studio .hl-hero-media .hl-video-note a {color:var(--on-forest-muted)}
+.hl-studio .hl-hero-media .hl-video-note {position:relative;color:var(--on-forest-muted);display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:.875rem}
+.hl-studio .hl-hero-media .hl-video-note a {color:var(--on-forest)}
 /* Shared components on example, contact, and informational pages. */
 .hl-studio .hl-workflow {background:var(--forest);border-color:var(--forest-line);box-shadow:0 8px 28px #25352c12}
 .hl-studio .hl-workflow figcaption {color:var(--on-forest);border-color:var(--forest-line)}
