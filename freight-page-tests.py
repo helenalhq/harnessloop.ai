@@ -22,7 +22,7 @@ for prefix, report_path in (("", "sample-brief-zh.pdf"), ("en/", "sample-brief.p
     html = Path(p).read_text()
     proof = html.split('id="freight-preview"', 1)[1].split('</section>', 1)[0]
     assert f'href="/{prefix}contact/#freight-assessment"' in proof, p
-    assert all(term in proof for term in (('A 柜', 'B 柜截止不变', '仍未放行') if not prefix else ('Container A', 'B’s deadline stays the same', 'still on hold'))), p
+    assert all(term in proof for term in (('A 柜', '码头堆存免费期', 'B 柜截止不变', '仍未放行', '不推定船司的免堆截止已变更', '提柜预约') if not prefix else ('Container A', 'Terminal storage free time', 'B’s deadline stays the same', 'still on hold', 'does not assume the carrier’s last free day changed', 'pickup appointment'))), p
     assert '/assets/'+report_path in page.links and (Path('dist/assets')/report_path).is_file(), p
     assert '#hl-freight-workflow' in page.links
     assert 'href="/' + ('freight-assistant/' if prefix else 'en/freight-assistant/') + '"' in Path(p).read_text(), p
