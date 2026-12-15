@@ -6,11 +6,11 @@ from intake import ENABLED
 
 COPY = {
     'zh': {
-        'title': '我们如何把业务流程做成智能助手',
+        'title': '如何设计与部署企业 AI 助手',
         'eyebrow': '从业务任务出发',
         'promise': '你描述业务，我们接通获准的系统，交付能运行、能持续改进的助手。',
         'jump': '看两个示例',
-        'showcases': '两个业务方案，从可交付结果看起。',
+        'showcases': '看两个业务示例，从输出到人工复核。',
         'details': '查看助手如何处理',
         'evidence': '查看货代示例背后的官方规则',
         'anchors': ('货代智能助手', '医学文献简报'),
@@ -24,7 +24,7 @@ COPY = {
         'run_kicker': '从设计到交付',
         'delivery': '你会拿到什么',
         'final': '从你每天要做的一件事开始。',
-        'intro': '货代先解决进口晨报和异常交接，医学文献先解决证据跟踪和简报更新。两者都能保留出处、交给人复核，再用纠错推动下一版。',
+        'intro': '先选一个值得自动化的业务流程，接入授权系统，再约定输出、人工复核和验收标准。下面用货代和医学文献两个合成示例，说明同一方法如何用于不同任务。',
         'run_title': '在本地怎么运行',
         'run_steps': (
             ('先明确任务', '带来一份不含敏感信息的流程样例。一起确定输入、可用资料、访问权限和哪些结果必须由人复核。'),
@@ -61,11 +61,11 @@ COPY = {
         },
     },
     'en': {
-        'title': 'How we turn your workflows into AI assistants',
+        'title': 'How we build and deploy custom AI assistants',
         'eyebrow': 'START WITH THE WORK',
         'promise': 'Show us the work. We connect approved systems and deliver an assistant that runs and improves with feedback.',
         'jump': 'Explore the examples',
-        'showcases': 'Two solutions, starting with what your team receives.',
+        'showcases': 'Two examples, from output to human review.',
         'details': 'How the assistant handles it',
         'evidence': 'Official rules behind the freight example',
         'anchors': ('Freight Forwarding Assistant', 'Medical literature brief'),
@@ -79,7 +79,7 @@ COPY = {
         'run_kicker': 'FROM DESIGN TO DELIVERY',
         'delivery': 'What you receive',
         'final': 'Start with one task your team does every day.',
-        'intro': 'Freight teams start with a morning brief and exception handoffs. Research teams start with evidence tracking and brief updates. Both keep sources visible, leave decisions to people and use corrections to improve the next version.',
+        'intro': 'Start with one workflow worth automating. Agree which systems we can connect, what people need to review, and what counts as a pass. The freight and medical literature examples below show how the same approach works for different tasks.',
         'run_title': 'How it runs',
         'run_steps': (
             ('Agree on the task', 'Bring a workflow example without sensitive details. We agree on the inputs, sources, access and what needs human review.'),
@@ -130,7 +130,7 @@ def _icon(name):
 
 def add_solutions(pages, lang):
     data = COPY[lang]
-    contact = '/en/contact/' if lang == 'en' else '/contact/'
+    contact = '/en/contact/#contact-email' if lang == 'en' else '/contact/#contact-email'
     freight_page = '/en/freight-assistant/' if lang == 'en' else '/freight-assistant/'
     freight_label = 'Explore the freight forwarding assistant' if lang == 'en' else '查看货代智能助手'
     diagram_title, diagram_label, diagram_steps = data['diagram']

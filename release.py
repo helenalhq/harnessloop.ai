@@ -6,11 +6,11 @@ ORIGIN='https://harnessloop.ai'
 # Vercel context is authoritative: a Preview must never inherit a production override.
 PRODUCTION=(os.environ.get('VERCEL_ENV')=='production') if 'VERCEL_ENV' in os.environ else os.environ.get('SITE_ENV')=='production'
 DESCRIPTIONS={
- '':['HarnessLoop 为你的业务接通授权系统、跑通流程、交付在指定设备运行的 AI 助手，并把反馈变成经过验证的版本改进。','HarnessLoop connects approved systems, builds AI assistants that run your workflows, and turns team feedback into tested improvements you control.'],
+ '':['哈洛智能为企业定制 AI 助手，对接现有系统、跑通业务流程并部署到约定环境。人工复核关键操作，版本改进先验证再上线。','Custom AI assistant development and workflow automation. Connect existing systems, test one workflow, and deploy with human review and verified updates.'],
  'how-it-works':['了解 HarnessLoop 的运行环与改进环：明确权限、保留证据、验证候选版本，再决定发布。','Explore execution and improvement loops: scoped permissions, traceable evidence, independent validation and controlled releases.'],
  'data-factory':['通过合成采购示例，了解资料抽取、来源定位、质量检查和候选改进如何组成数据与知识工厂。','A synthetic procurement example shows how extraction, source evidence, quality checks and candidate improvements form a data factory.'],
  'demo':['用合成晨报找出待跟进的货物，编辑或审批回信，再查看复核记录。所有操作仅在当前页面生效。','Find the shipment that needs attention, review its draft reply and inspect the review history. This synthetic demo runs in your browser.'],
- 'solutions':['了解货代智能助手的进口晨报、异常交接流程，以及医学文献及情报管理助手的证据跟踪与简报。','Explore the freight assistant’s import morning brief workflow and the medical literature assistant’s evidence tracking and research briefs.'],
+ 'solutions':['了解企业 AI 助手如何对接系统、设置人工复核并通过样例验收。货代与医学文献是两种应用示例。','See how HarnessLoop scopes, integrates, tests, and deploys a custom AI assistant. Freight and medical literature illustrate two different workflows.'],
  'freight-assistant':['哈洛智能为国际货代团队提供 AI 智能助手。连接已授权的货运台账和业务邮箱，按票归集邮件、提示异常与待核对事项。进口流程标准版 US$2,500。','AI assistant for freight forwarders. Match shipment emails to records, flag exceptions, and prepare handoffs. One import workflow installed for US$2,500.'],
  'freight-email-automation':['货代邮件怎么归票？用 Outlook 邮件和货运台账核对票号、提单号与箱号，保留邮件来源，歧义交人工。','A freight email automation checklist: match Outlook messages to shipment, bill of lading and container IDs while keeping uncertain matches for review.'],
  'shipment-exception-management':['货代异常跟进指南：台账和邮件的免堆截止不同，先核对同柜同节点，再保留两条证据、派给负责人。','Shipment exception management for ocean freight: verify the last free day (LFD), carrier hold and pickup appointment before dispatch.'],
@@ -22,7 +22,7 @@ DESCRIPTIONS={
 TITLES={
  '':['企业 AI 智能助手定制与工作流自动化','Custom AI Assistant Development & Workflow Automation'],
  'demo':['货代交互演示：晨报、回复草稿与复核记录','Interactive Freight Demo: Morning Brief, Reply Draft and Review History'],
- 'solutions':['货代与医学文献 AI 助手示例','Examples: Freight & Medical AI Assistants'],
+ 'solutions':['企业 AI 助手如何落地：对接、验证与部署','How We Build and Deploy Custom AI Assistants'],
  'how-it-works':['工作原理：运行环与改进环','How It Works: Run Loop and Improvement Loop'],
  'data-factory':['数据与知识工厂：合成示例演示','Data & Knowledge Factory: Synthetic Demo'],
  'freight-assistant':['货代智能助手｜货代流程自动化与异常跟进','AI Assistant for Freight Forwarders: Email & Deadline Checks'],

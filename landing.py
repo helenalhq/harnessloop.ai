@@ -4,10 +4,11 @@ from html import escape
 
 CONTENT = {
     'zh': {
-        'category': '企业 AI 助手定制 · 业务流程自动化',
-        'title': ('AI 写初稿，', '你做决定。'),
-        'intro': '助手接通你授权的业务系统，在你选定的设备上核对资料、整理待办、草拟回复。你审核每封回信，也决定哪些经过验证的改进进入下一版。',
-        'open_demo': '体验交互演示', 'see_work': '看业务示例',
+        'category': '哈洛智能 · 业务流程自动化',
+        'title': ('企业 AI 助手定制', '从一个流程开始'),
+        'tagline': 'AI 写初稿，你做决定。', 'discuss': '聊聊你的业务需求',
+        'intro': '对接你现有的系统，把一项业务跑通，再部署到你选定的环境。助手核对资料、整理待办，你保留关键审批；改进先验证，再上线。',
+        'open_demo': '体验货代示例', 'see_work': '看业务示例',
         'sample': '合成示例', 'preview': '货代跟进', 'subject': '客户想确认开船日期',
         'tabs': (
             ('来源', '船公司尚未确认船期。客户来信询问这票货的预计开船时间。'),
@@ -17,10 +18,11 @@ CONTENT = {
         'unsent': '待人工审批', 'preview_label': '查看这封回复的来源、草稿和复核说明',
     },
     'en': {
-        'category': 'Custom AI assistants for operations teams',
-        'title': ('AI drafts.', 'You decide.'),
-        'intro': 'Connect the systems you use to automate routine work. Your assistant checks records, flags open questions and drafts replies on a device you choose. You review outgoing work and approve changes to the workflow.',
-        'open_demo': 'Explore the demo', 'see_work': 'See examples',
+        'category': 'HarnessLoop · AI workflow automation',
+        'title': ('Custom AI assistants', 'for your workflows'),
+        'tagline': 'AI drafts. You decide.', 'discuss': 'Discuss your workflow',
+        'intro': 'Connect your existing systems, get one workflow working, then deploy it in an environment you choose. Your assistant checks records and flags exceptions. Your team approves key actions and reviews changes before release.',
+        'open_demo': 'Try the freight demo', 'see_work': 'See examples',
         'sample': 'Synthetic example', 'preview': 'Freight follow-up', 'subject': 'A customer needs a departure date',
         'tabs': (
             ('Source', 'The customer asks when the shipment will leave. The carrier has yet to confirm a departure date.'),
@@ -57,8 +59,9 @@ def home_hero(lang):
     return f'''<section class="wrap landing landing-hero" aria-labelledby="home-title">
         <div class="hero-message"><p class="section-label">{c['category']}</p>
           <h1 id="home-title">{c['title'][0]} <em>{c['title'][1]}</em></h1>
-          <p class="hero-intro">{c['intro']}</p>
-          <div class="landing-actions"><a class="primary-action" href="{base}demo/">{c['open_demo']} {arrow}</a>
-          <a class="quiet-action" href="#hl-home-solutions">{c['see_work']} <span aria-hidden="true">↓</span></a></div>
+          <p class="hero-intro"><strong>{c['tagline']}</strong> {c['intro']}</p>
+          <div class="landing-actions"><a class="primary-action" href="{base}contact/#contact-email">{c['discuss']} {arrow}</a>
+          <a class="quiet-action" href="#hl-home-solutions">{c['see_work']} <span aria-hidden="true">↓</span></a>
+          <a class="quiet-action" href="{base}demo/">{c['open_demo']} {arrow}</a></div>
         </div>{preview(c)}
       </section>'''

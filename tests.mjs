@@ -4,8 +4,8 @@ import vm from 'node:vm';
 const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo','freight-assistant'];
 for(const lang of ['zh','en'])for(const route of routes){const prefix=lang==='en'?'en/':(route?'':'zh/');const html=readFileSync(`dist/${prefix}${route?route+'/':''}index.html`,'utf8');assert.match(html,new RegExp(`lang="${lang==='zh'?'zh-CN':'en'}"`));assert.match(html,/name="viewport"/);assert.match(html,/name="robots" content="(?:noindex,nofollow|index,follow)"/);assert.match(html,/data-language=/);for(const m of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)){const p=m[1];assert.ok(existsSync(`dist${p}${p.endsWith('/')?'index.html':''}`),`Broken link: ${p}`);} if(lang==='en'){const body=html.replace(/<a class="language".*?<\/a>/,'');assert.ok(!/[\u4e00-\u9fff]/.test(body),`Chinese in English ${route}`);}}
 for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, medical] of [
-  ['/zh/', '/solutions/', '/en/solutions/', '/contact/', '我们如何把业务流程做成智能助手', '货代智能助手', '医学文献及情报管理助手'],
-  ['/en/', '/en/solutions/', '/solutions/', '/en/contact/', 'How we turn your workflows into AI assistants', 'Freight Forwarding Assistant', 'Medical Literature &amp; Intelligence Assistant'],
+  ['/zh/', '/solutions/', '/en/solutions/', '/contact/', '如何设计与部署企业 AI 助手', '货代智能助手', '医学文献及情报管理助手'],
+  ['/en/', '/en/solutions/', '/solutions/', '/en/contact/', 'How we build and deploy custom AI assistants', 'Freight Forwarding Assistant', 'Medical Literature &amp; Intelligence Assistant'],
 ]) {
   const local = path => readFileSync(`dist${path}index.html`, 'utf8');
   const home = local(homePath);
@@ -16,7 +16,7 @@ for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, me
   assert.ok(html.includes(`<h3>${freight}</h3>`));
   assert.ok(html.includes(`<h3>${medical}</h3>`));
   assert.ok(html.includes(`class="language" href="${otherPath}"`));
-  assert.equal([...html.matchAll(new RegExp(`class="hl-action hl-action--primary" href="${contactPath}"`, "g"))].length, 2, "Hero and final CTAs must use the contact page in the same language");
+  assert.equal([...html.matchAll(new RegExp(`class="hl-action hl-action--primary" href="${contactPath}#contact-email"`, "g"))].length, 2, "Hero and final CTAs must use the contact page in the same language");
   assert.equal((html.match(/<article class="hl-showcase/g) || []).length, 2);
   assert.ok(html.includes('id="hl-workflow-diagram"'));
   assert.ok(html.includes('href="#hl-showcases"') && html.includes('id="hl-showcases"'));
