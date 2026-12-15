@@ -18,7 +18,11 @@ for prefix, report_path in (("", "sample-brief-zh.pdf"), ("en/", "sample-brief.p
     page = Page(p)
     assert {'freight-preview', 'freight-pilot', 'hl-freight-workflow'} <= set(page.ids), p
     assert all(page.ids.count(anchor) == 1 for anchor in ('freight-preview', 'freight-pilot', 'hl-freight-workflow')), p
-    assert page.links.count('/'+prefix+'contact/#freight-assessment') == 2, p
+    assert page.links.count('/'+prefix+'contact/#freight-assessment') == 3, p
+    html = Path(p).read_text()
+    proof = html.split('id="freight-preview"', 1)[1].split('</section>', 1)[0]
+    assert f'href="/{prefix}contact/#freight-assessment"' in proof, p
+    assert all(term in proof for term in (('A 柜', 'B 柜截止不变', '仍未放行') if not prefix else ('Container A', 'B’s deadline stays the same', 'still on hold'))), p
     assert '/assets/'+report_path in page.links and (Path('dist/assets')/report_path).is_file(), p
     assert '#hl-freight-workflow' in page.links
     assert 'href="/' + ('freight-assistant/' if prefix else 'en/freight-assistant/') + '"' in Path(p).read_text(), p

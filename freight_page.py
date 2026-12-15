@@ -12,12 +12,12 @@ PAGES = {
         'cta': '查看标准版与价格',
         'short_price': '标准版 · 一次性',
         'sample': '查看晨报样例（PDF）',
-        'walk': '看它怎样处理冲突',
+        'walk': '看完整操作演示',
         'example': '晨报预览 · 合成场景',
         'status': '待核对',
-        'issue': '同一个柜，两条免堆截止日期',
-        'sources': (('货运台账', '周五 · 原记录'), ('改期邮件', '周四 · 新通知')),
-        'action': '先由进口操作负责人向码头确认；晨报保留两条依据，不擅自覆盖日期。',
+        'issue': '码头给 A 柜延长免堆期，可以派车吗？',
+        'sources': (('码头通知', '只延长 A 柜免堆期，B 柜截止不变'), ('船司状态', 'A 柜仍未放行')),
+        'action': '晨报保留两处来源，提醒进口操作负责人先向船司核实放行，再决定是否派车。助手不自行放货，也不修改台账。',
         'features_title': '接着用你的货代系统，少在系统之间来回查',
         'features': (
             ('按票、按柜对照','同一张提单有多个柜，也分别列出各自的截止和待办。'),
@@ -55,12 +55,12 @@ PAGES = {
         'cta': 'See package & price',
         'short_price': 'Standard package · one-time',
         'sample': 'View a full sample brief (PDF)',
-        'walk': 'See how it handles a conflict',
+        'walk': 'See the full workflow',
         'example': 'MORNING BRIEF PREVIEW · SYNTHETIC EXAMPLE',
         'status': 'Needs verification',
-        'issue': 'One container, two last free dates',
-        'sources': (('Shipment record', 'Friday · earlier record'), ('Change email', 'Thursday · newer notice')),
-        'action': 'The import operations lead checks with the terminal. The brief keeps both sources without replacing either date.',
+        'issue': 'The terminal extended free time for Container A. Can you dispatch?',
+        'sources': (('Terminal notice', 'Extension for A only; B’s deadline stays the same'), ('Carrier status', 'Container A is still on hold')),
+        'action': 'The brief keeps both sources and assigns the release check to the import operations lead before dispatch. It does not release cargo or edit shipment records.',
         'features_title': 'Work from the freight systems you already use',
         'features': (
             ('Match by shipment and container','Keep deadlines and follow-ups separate even when several containers share the same bill of lading.'),
@@ -157,6 +157,7 @@ def add_freight(pages, lang):
             <h2 id="freight-exception">{escape(c['issue'])}</h2>
             <dl>{sources}</dl>
             <p class="hl-freight-next">{escape(c['action'])}</p>
+            <div class="hl-actions"><a class="hl-action hl-action--primary" href="{contact}">{escape(c['offer_cta'])}</a></div>
             <a class="hl-biz-text" href="#hl-freight-workflow">{escape(c['walk'])} <span aria-hidden="true">↓</span></a>
           </section>
         </div>
