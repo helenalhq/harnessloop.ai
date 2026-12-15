@@ -22,7 +22,7 @@ extend(en_pages,'en')
 from solutions import add_solutions
 from demo import add_demo
 from freight_page import add_freight
-from freight_guides import add_guides
+from freight_guides import add_guides, guide_links
 from business import home_body, contact_body
 add_solutions(pages,'zh')
 add_solutions(en_pages,'en')
@@ -35,6 +35,7 @@ add_guides(en_pages,'en')
 for lang, content in [('zh',pages),('en',en_pages)]:
  for slug,(title,body) in content.items():
   if not slug: body=home_body(lang)
+  if slug=='research': body+=guide_links(lang)
   body=prepare(body,slug,lang=='en')
   if slug=='contact': body=contact_body(body,lang)
   base='/' if lang=='zh' else '/en/'

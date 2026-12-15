@@ -7,8 +7,8 @@ STANDARD_PRICE = 'US$2,500'
 PAGES = {
     'zh': {
         'title': '货代智能助手',
-        'hero': '把货代跟单从邮箱搬到一张待办清单上。',
-        'lead': '给国际货代操作和客服团队用的 AI 助手。把业务邮箱里的变更与货运台账按票、按柜对照，标出今天要跟进的异常和需要人工确认的事项。',
+        'hero': '哪一柜有变动，哪些还没确认，下一步谁来跟？',
+        'lead': '面向国际货代操作和客服团队的货代流程自动化。把业务邮箱里的变更与货运台账按票、按柜对照，标出免堆截止冲突和需要人工确认的事项。',
         'cta': '查看标准版与价格',
         'short_price': '标准版 · 一次性',
         'sample': '查看晨报样例（PDF）',
@@ -50,7 +50,7 @@ PAGES = {
     },
     'en': {
         'title': 'AI Assistant for Freight Forwarders',
-        'hero': 'Turn shipment emails into follow-ups your team can act on.',
+        'hero': 'See which container changed, what is unconfirmed, and who checks next.',
         'lead': 'Freight forwarding workflow automation for operations and customer service teams. Match updates from your business inbox to existing shipments, flag conflicting deadlines, and show who needs to check them.',
         'cta': 'See package & price',
         'short_price': 'Standard package · one-time',
@@ -111,7 +111,7 @@ FREIGHT_FAQ = {
 
 def _guides(base, lang):
     labels = (('Freight email automation: matching Outlook to shipments',
-               'Shipment exception management: conflicting last free dates')
+               'Shipment exception management: conflicting last free days')
               if lang == 'en' else
               ('货代邮件自动化：Outlook 邮件怎么归票',
                '货代异常跟进：免堆截止不一致怎么办'))
@@ -159,6 +159,7 @@ def add_freight(pages, lang):
             <p class="hl-freight-next">{escape(c['action'])}</p>
             <div class="hl-actions"><a class="hl-action hl-action--primary" href="{contact}">{escape(c['offer_cta'])}</a></div>
             <a class="hl-biz-text" href="#hl-freight-workflow">{escape(c['walk'])} <span aria-hidden="true">↓</span></a>
+            <p><a class="hl-biz-text" href="{base}shipment-exception-management/">{'How to check holds and last free days' if en else '免堆截止和船司放行怎么核对'} <span aria-hidden="true">→</span></a></p>
           </section>
         </div>
       </section>

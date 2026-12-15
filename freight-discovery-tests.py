@@ -44,3 +44,26 @@ for lang, prefix, title in [('zh', '/', '货代智能助手'), ('en', '/en/', 'A
         assert page.text.count('<h1') == 1
     assert all(site+p in Path('dist/sitemap.xml').read_text() for p in paths)
 print('PASS freight discovery: bilingual positioning, scope, two linked guides, business offer and discovery metadata')
+
+for prefix, home in [('/', 'zh'), ('/en/', 'en')]:
+    def load_page(slug):
+        return Parsed(Path('dist') / (prefix + slug).lstrip('/') / 'index.html')
+    assess = prefix + 'contact/#freight-assessment'
+    offer = prefix + 'freight-assistant/#freight-plan'
+    guide_paths = [prefix + slug + '/' for slug in guides]
+    home_page = Parsed(Path('dist') / home / 'index.html')
+    walkthrough = home_page.text.split('id="walkthrough"', 1)[1].split('</section>', 1)[0]
+    assert f'href="{assess}"' in walkthrough, (prefix, 'home video lost freight enquiry route')
+    assert prefix + 'contact/' in home_page.links, (prefix, 'generic contact must still work')
+    demo_final = load_page('demo').text.split('<section class="hl-demo-final"', 1)[1].split('</section>', 1)[0]
+    assert all(f'href="{href}"' in demo_final for href in (assess, offer)), (prefix, 'demo must qualify and route new enquiries')
+    assert guide_paths[0] in load_page('demo').links, prefix
+    assert all(path in load_page('research').links for path in guide_paths), prefix
+    product_preview = load_page('freight-assistant').text.split('id="freight-preview"', 1)[1].split('</section>', 1)[0]
+    assert f'href="{guide_paths[1]}"' in product_preview, prefix
+    assert guide_paths[1] in load_page(guides[0]).links and guide_paths[0] in load_page(guides[1]).links, prefix
+    guide = load_page(guides[1])
+    assert 'Last Free Day (LFD)' in guide.text, prefix
+    assert 'https://losangeles.trapac.com/appointment-policy/' in guide.links, prefix
+    assert 'https://help.terminal49.com/articles/8676150765-estimated-last-free-day' in guide.links, prefix
+print('PASS qualified freight entry from both locales, related guides, and sourced LFD example')

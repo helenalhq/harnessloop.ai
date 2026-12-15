@@ -32,6 +32,9 @@ def add_demo(pages, lang):
     en = lang == 'en'
     prefix = '/en/' if en else '/'
     contact = prefix + 'contact/'
+    assessment = contact + '#freight-assessment'
+    package = prefix + 'freight-assistant/#freight-plan'
+    email_guide = prefix + 'freight-email-automation/'
     if en:
         banner = 'Synthetic data · Interactive demo · No real shipments'
         kicker = 'INTERACTIVE DEMO · ABOUT 3 MINUTES'
@@ -64,10 +67,11 @@ def add_demo(pages, lang):
             ('08:00:14', 'System · Brief v004', 'Automatic', 'Drafted reply: BK-20431 ETD (date unconfirmed)'),
         )
         a3_note = 'Synthetic demo records, held only in this page. Refresh clears them.'
-        final_h = 'Try the same review on your workflow.'
-        final_p = 'Which replies can your team draft in advance, and who should approve them? Start with one example from your workflow.'
-        exit_text = 'Discuss your workflow'
-        cta = 'Discuss your workflow'
+        final_h = 'Start with your import workflow.'
+        final_p = 'This demo shows how a reply draft gets reviewed. The US$2,500 standard setup covers one import workflow: match shipment emails to records, flag exceptions and assign follow-up. It does not send customer emails. Assessment is free; no payment is needed to ask.'
+        exit_text = 'How Outlook emails are matched to shipments'
+        offer_text = 'See what the US$2,500 package includes'
+        cta = 'Request a free setup assessment'
     else:
         banner = '合成数据 · 交互演示 · 非真实货物'
         kicker = '交互演示 · 约 3 分钟'
@@ -100,10 +104,11 @@ def add_demo(pages, lang):
             ('08:00:14', '系统 · 晨报 v004', '自动', '生成回复草稿：BK-20431 预计开船时间（日期未确认）'),
         )
         a3_note = '以上为合成演示记录，只存在于当前页面，刷新即清空。'
-        final_h = '把这套复核方式用在你的工作里。'
-        final_p = '你的团队有哪些回信可以提前起草？由谁批准发送？可以先挑一项日常任务，一起梳理。'
-        exit_text = '讨论你的工作流程'
-        cta = '讨论你的工作流程'
+        final_h = '先从你的进口操作流程开始。'
+        final_p = '本示例演示如何复核回信草稿。US$2,500 标准版交付一条进口流程：货代邮件归票、标出异常并交给负责人跟进，不对外发信。安装评估免费，无需先付款。'
+        exit_text = 'Outlook 货代邮件怎么归票'
+        offer_text = '查看 US$2,500 标准版包含什么'
+        cta = '申请免费安装评估'
 
     # The three flagged rows are exactly the three anomalies and the single draft in the
     # stats above; keep the counts, the dots and the seed audit rows in step.
@@ -163,7 +168,7 @@ def add_demo(pages, lang):
             <p>{review[0]}</p><h3>{review[1]}</h3><ol>{review_html}</ol>
           </aside>
         </div>
-        <div class="hl-demo-exit"><a class="hl-demo-next" href="#hl-demo-act-3">{see_log} →</a><a class="hl-biz-text" href="{contact}">{exit_text} <span aria-hidden="true">→</span></a></div>
+        <div class="hl-demo-exit"><a class="hl-demo-next" href="#hl-demo-act-3">{see_log} →</a><a class="hl-biz-text" href="{email_guide}">{exit_text} <span aria-hidden="true">→</span></a></div>
       </section>
       <section class="wrap hl-demo-act" id="hl-demo-act-3" aria-labelledby="hl-demo-a3-title">
         <p class="hl-biz-kicker">{a3[0]}</p><h2 id="hl-demo-a3-title">{a3[1]}</h2><p class="hl-demo-lead">{a3[2]}</p>
@@ -177,6 +182,7 @@ def add_demo(pages, lang):
       </section>
       <section class="hl-demo-final"><div class="wrap hl-demo-final-grid"><div>
         <h2>{final_h}</h2><p>{final_p}</p>
-      </div><a class="hl-biz-button" href="{contact}">{cta} <span aria-hidden="true">→</span></a></div></section>
+        <a class="hl-biz-text" href="{package}">{offer_text} <span aria-hidden="true">→</span></a>
+      </div><a class="hl-biz-button" href="{assessment}">{cta} <span aria-hidden="true">→</span></a></div></section>
     </div>'''
     pages['demo'] = ('演示' if not en else 'Demo', body)

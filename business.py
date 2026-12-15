@@ -187,6 +187,8 @@ def home_body(lang):
     c = COPY[lang]
     prefix = '/en/' if lang == 'en' else '/'
     contact = prefix + 'contact/'
+    assessment = contact + '#freight-assessment'
+    assessment_label = '申请免费安装评估' if lang == 'zh' else 'Request a free setup assessment'
     brief = '/assets/sample-brief-zh.pdf' if lang == 'zh' else '/assets/sample-brief.pdf'
     flow = ''.join(
         f'<li><span aria-hidden="true">{n:02}</span><div><strong>{escape(label)}</strong><p>{escape(description)}</p></div></li>'
@@ -195,6 +197,8 @@ def home_body(lang):
     cards, choices = [], []
     for asset, (industry, headline, pain, nodes, sample, delivery) in zip(('freight', 'medical'), c['cards']):
         target = prefix + ('freight-assistant/' if asset=='freight' else 'solutions/#hl-sample-' + asset)
+        inquiry = assessment if asset == 'freight' else contact + '#contact-email'
+        inquiry_label = assessment_label if asset == 'freight' else ('聊聊类似的业务流程' if lang == 'zh' else 'Discuss a similar workflow')
         case_id = 'hl-case-' + asset
         choices.append(f'<button type="button" id="hl-switch-{asset}" data-case-open aria-controls="{case_id}" aria-pressed="false"><span aria-hidden="true">{len(choices)+1:02}</span>{escape(industry)}</button>')
         steps = []
@@ -212,7 +216,7 @@ def home_body(lang):
             <p class="hl-home-delivery">{_example_icon('device')}<span><small>{escape(c['delivery_label'])}</small><strong>{escape(delivery)}</strong></span></p>
             <a class="hl-biz-text" href="{target}">{escape(c['card_link'])} <span aria-hidden="true">→</span></a>
           </div>{trace_output(lang, asset)}
-          <a class="hl-case-inquiry" href="{contact}#contact-email">{'聊聊类似的业务流程' if lang == 'zh' else 'Discuss a similar workflow'} <span aria-hidden="true">→</span></a>
+          <a class="hl-case-inquiry" href="{inquiry}">{escape(inquiry_label)} <span aria-hidden="true">→</span></a>
         </article>''')
     industries = ''.join(cards)
     improvements = ''.join(f'<li>{escape(step)}</li>' for step in c['improve_steps'])
@@ -251,7 +255,9 @@ def home_body(lang):
       </section>
       <section class="hl-studio-video" id="walkthrough"><div class="wrap hl-video-layout">
         <div><p class="hl-biz-kicker">{'产品演示 · 54 秒' if lang == 'zh' else 'PRODUCT DEMO · 54 SEC'}</p>
-          <h2>{'从货代晨报到客户回信' if lang == 'zh' else 'From morning brief to reply'}</h2></div>{player}
+          <h2>{'从货代晨报到客户回信' if lang == 'zh' else 'From morning brief to reply'}</h2>
+          <p>{'此处演示如何复核回复草稿。标准版交付的是进口异常跟进，不含对外自动发信。' if lang == 'zh' else 'The video shows draft review. The standard package covers import exception follow-up, not automated customer emails.'}</p>
+          <a class="hl-biz-text" href="{assessment}">{escape(assessment_label)} <span aria-hidden="true">→</span></a></div>{player}
       </div></section>
       <section class="hl-biz-final"><div class="wrap hl-biz-final-grid"><div><h2>{escape(c['next'])}</h2><p>{escape(c['final_copy'])}</p></div><a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a></div></section>
     </div>'''

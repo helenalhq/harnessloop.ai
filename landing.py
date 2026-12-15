@@ -4,7 +4,7 @@ from html import escape
 
 CONTENT = {
     'zh': {
-        'category': '按业务定制的私有 AI 助手',
+        'category': '企业 AI 助手定制 · 业务流程自动化',
         'title': ('AI 写初稿，', '你做决定。'),
         'intro': '助手接通你授权的业务系统，在你选定的设备上核对资料、整理待办、草拟回复。你审核每封回信，也决定哪些经过验证的改进进入下一版。',
         'open_demo': '体验交互演示', 'see_work': '看业务示例',
@@ -17,9 +17,9 @@ CONTENT = {
         'unsent': '待人工审批', 'preview_label': '查看这封回复的来源、草稿和复核说明',
     },
     'en': {
-        'category': 'Private AI assistants',
+        'category': 'Custom AI assistants for operations teams',
         'title': ('AI drafts.', 'You decide.'),
-        'intro': 'Connect the systems you use. Your assistant checks records, flags open questions and drafts a reply on a device you choose. You review outgoing work and approve changes to the workflow.',
+        'intro': 'Connect the systems you use to automate routine work. Your assistant checks records, flags open questions and drafts replies on a device you choose. You review outgoing work and approve changes to the workflow.',
         'open_demo': 'Explore the demo', 'see_work': 'See examples',
         'sample': 'Synthetic example', 'preview': 'Freight follow-up', 'subject': 'A customer needs a departure date',
         'tabs': (
