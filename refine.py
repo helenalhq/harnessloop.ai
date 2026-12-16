@@ -57,10 +57,13 @@ def enhance(pages, en=False):
   block='<div class="contact-address"><span class="eyebrow">联系 HARNESSLOOP</span><a class="hl-email-address" href="mailto:contact@harnessloop.ai">contact@harnessloop.ai</a><a class="hl-direct-email" href="mailto:contact@harnessloop.ai">打开邮件草稿 →</a><button class="copychip" type="button" id="copy-email" data-email="contact@harnessloop.ai">复制邮箱</button><p>告诉我们任务是什么、难在哪里，以及怎样才算做好。请只使用不含敏感信息的示例。</p></div>'
  body=body.replace('<section class="wrap two"', '<div class="wrap">'+block+'</div><section class="wrap two"',1)
  # The email draft is the primary next step; copying is the fallback for machines without a mail app.
- note='You review and send the email yourself. Opening your email app does not send it. No mail app? Copy the brief into your webmail.' if en else '由你检查并发送邮件。打开邮件客户端不会自动发送。没有配置邮件客户端时，可复制简报到网页邮箱。'
+ note='Using webmail? Start a new message, then copy the recipient, subject and brief below. Nothing is sent until you send it.' if en else '使用网页邮箱？新建邮件，再复制下方的收件人、主题和简报。只有你点击发送后，邮件才会发出。'
+ fields=[('to','To' if en else '收件人','Copy address' if en else '复制收件人'),('subject','Subject' if en else '主题','Copy subject' if en else '复制主题')]
+ rows=''.join(f'<div class="hl-mail-field"><dt><label for="brief-{key}">{label}</label></dt><dd><input id="brief-{key}" readonly><button type="button" class="copychip" id="copy-brief-{key}">{copy}</button></dd></div>' for key,label,copy in fields)
+ body=body.replace('<pre class="brief" id="brief"></pre>', '<p class="micro">'+note+'</p><dl class="hl-mail-fields">'+rows+'</dl><pre class="brief" id="brief" tabindex="0"></pre>',1)
  actions='<div class="hl-brief-actions"><a class="btn brief-email" id="email-brief" href="mailto:contact@harnessloop.ai">'+('Open the email draft' if en else '打开邮件草稿')+'</a><button class="btn secondary" id="copy-brief" type="button">'
  assert body.count('<button class="btn secondary" id="copy-brief" type="button">')==1 and body.count('<p id="copy-status"')==1
- body=body.replace('<button class="btn secondary" id="copy-brief" type="button">',actions,1).replace('<p id="copy-status"','</div><p class="micro">'+note+'</p><p id="copy-status"',1)
+ body=body.replace('<button class="btn secondary" id="copy-brief" type="button">',actions,1).replace('<p id="copy-status"','</div><p id="copy-status"',1)
  pages['contact']=(title,body)
  title,body=pages['data-factory']
  body=body.replace('id="demo-output" aria-live="polite"','id="demo-output" role="tabpanel" aria-labelledby="stage-0" aria-live="polite" tabindex="0"')

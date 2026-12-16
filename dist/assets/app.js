@@ -17,10 +17,16 @@ if(briefFields){
   const briefText=document.querySelector('#brief');
   const email=document.querySelector('#email-brief');
   const copyStatus=document.querySelector('#copy-status');
-  const address='mailto:contact@harnessloop.ai';
+  const recipient='contact@harnessloop.ai';
+  const address='mailto:'+recipient;
+  const toField=document.querySelector('#brief-to');
+  const subjectField=document.querySelector('#brief-subject');
   let isFreight=false, draft='';
   function clearBrief(){
     draft='';
+    if(toField)toField.value='';
+    if(subjectField)subjectField.value='';
+    briefText.textContent='';
     briefPanel.classList.add('hidden');
     email?.setAttribute('href',address);
     copyStatus.textContent='';
@@ -55,20 +61,31 @@ if(briefFields){
     const subject=isFreight?freightBrief.dataset.freightSubject:zh?'HarnessLoop 试点需求':'HarnessLoop pilot enquiry';
     const title=isFreight?subject:zh?'HarnessLoop 场景简报':'HarnessLoop pilot brief';
     draft=`${title}\n\n${who?(zh?'联系人：':'From: ')+who+'\n\n':''}${zh?'业务任务：':'Task: '}${get('task')}\n\n${zh?'当前瓶颈：':'Current bottleneck: '}${get('pain')}\n\n${zh?'验收标准：':'Acceptance criteria: '}${get('criteria')}`;
-    briefText.textContent=draft+'\n\n'+(zh?'状态：本地草稿，未发送。':'Status: local draft. Not sent.');
+    briefText.textContent=draft;
+    if(toField)toField.value=recipient;
+    if(subjectField)subjectField.value=subject;
     email?.setAttribute('href',address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(draft));
     briefPanel.classList.remove('hidden');
     copyStatus.textContent='';
   });
-  document.querySelector('#copy-brief')?.addEventListener('click',async()=>{
-    if(!draft)return;
-    try{
-      await navigator.clipboard.writeText(draft);
-      copyStatus.textContent=zh?'已复制，尚未发送。':'Copied. Not sent.';
-    }catch{
-      copyStatus.textContent=zh?'无法访问剪贴板，请选中上方简报手动复制。':'Clipboard unavailable. Select the brief above and copy it manually.';
-    }
-  });
+  for(const [button,value] of [
+    ['#copy-brief',()=>draft],
+    ['#copy-brief-to',()=>toField?.value],
+    ['#copy-brief-subject',()=>subjectField?.value]
+  ]){
+    document.querySelector(button)?.addEventListener('click',async()=>{
+      if(!draft)return;
+      const text=value();
+      const href=email?.href;
+      if(!text)return;
+      try{
+        await navigator.clipboard.writeText(text);
+        if(draft&&email?.href===href)copyStatus.textContent=zh?'已复制，尚未发送。':'Copied. Not sent.';
+      }catch{
+        if(draft&&email?.href===href)copyStatus.textContent=zh?'无法访问剪贴板，请选中对应文字手动复制。':'Clipboard unavailable. Select the relevant text above and copy it manually.';
+      }
+    });
+  }
 }
 
 document.querySelector('#copy-email')?.addEventListener('click',async e=>{const b=e.currentTarget;const label=b.textContent;try{await navigator.clipboard.writeText(b.dataset.email||'');b.textContent=zh?'已复制':'Copied';setTimeout(()=>{b.textContent=label;},2000);}catch{b.textContent=zh?'复制失败，请手动复制':'Copy failed — select manually';}});
