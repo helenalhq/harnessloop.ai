@@ -632,6 +632,6 @@ main .orbit-path circle {fill:#f3c1a7}
 .hl-mail-field{min-width:0}
 .hl-mail-field dt{font-size:.88rem;font-weight:650;margin-bottom:4px}
 .hl-mail-field dd{display:flex;gap:8px;align-items:center;margin:0}
-.hl-mail-field input{flex:1;min-width:0;font:inherit;padding:8px;border:1px solid #cbc4bb;border-radius:5px;background:transparent;color:inherit}
+.hl-mail-field textarea{flex:1;min-width:0;font:inherit;padding:8px;resize:vertical;overflow-wrap:anywhere;border:1px solid #cbc4bb;border-radius:5px;background:transparent;color:inherit}
 .hl-mail-field button{flex:none}
-@media(max-width:440px){.hl-mail-field dd{flex-wrap:wrap}.hl-mail-field input{flex-basis:100%;width:100%}}
+@media(max-width:440px){.hl-mail-field dd{flex-wrap:wrap}.hl-mail-field textarea{flex-basis:100%;width:100%}}

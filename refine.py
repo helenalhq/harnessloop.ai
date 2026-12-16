@@ -59,7 +59,7 @@ def enhance(pages, en=False):
  # The email draft is the primary next step; copying is the fallback for machines without a mail app.
  note='Using webmail? Start a new message, then copy the recipient, subject and brief below. Nothing is sent until you send it.' if en else '使用网页邮箱？新建邮件，再复制下方的收件人、主题和简报。只有你点击发送后，邮件才会发出。'
  fields=[('to','To' if en else '收件人','Copy address' if en else '复制收件人'),('subject','Subject' if en else '主题','Copy subject' if en else '复制主题')]
- rows=''.join(f'<div class="hl-mail-field"><dt><label for="brief-{key}">{label}</label></dt><dd><input id="brief-{key}" readonly><button type="button" class="copychip" id="copy-brief-{key}">{copy}</button></dd></div>' for key,label,copy in fields)
+ rows=''.join(f'<div class="hl-mail-field"><dt><label for="brief-{key}">{label}</label></dt><dd><textarea id="brief-{key}" rows="2" readonly></textarea><button type="button" class="copychip" id="copy-brief-{key}">{copy}</button></dd></div>' for key,label,copy in fields)
  body=body.replace('<pre class="brief" id="brief"></pre>', '<p class="micro">'+note+'</p><dl class="hl-mail-fields">'+rows+'</dl><pre class="brief" id="brief" tabindex="0"></pre>',1)
  actions='<div class="hl-brief-actions"><a class="btn brief-email" id="email-brief" href="mailto:contact@harnessloop.ai">'+('Open the email draft' if en else '打开邮件草稿')+'</a><button class="btn secondary" id="copy-brief" type="button">'
  assert body.count('<button class="btn secondary" id="copy-brief" type="button">')==1 and body.count('<p id="copy-status"')==1
