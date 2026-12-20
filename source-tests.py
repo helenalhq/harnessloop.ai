@@ -9,10 +9,8 @@ from datetime import date
 from pathlib import Path
 from sources import SOURCES, audit, next_review
 
-routes = ['', 'how-it-works', 'data-factory', 'research', 'contact', 'privacy', 'faq', 'solutions', 'demo']
-documents = [Path('dist/zh/index.html')]
-documents += [Path('dist') / slug / 'index.html' for slug in routes if slug]
-documents += [Path('dist/en') / (slug + '/' if slug else '') / 'index.html' for slug in routes]
+documents = sorted(set(Path('dist').rglob('index.html')) - {Path('dist/index.html')})
+assert len(documents) == 24, 'Check all canonical pages in both languages'
 
 problems = []
 for path in documents:
@@ -20,10 +18,10 @@ for path in documents:
 
 # (source key, page, language, phrase that must stay next to the source link)
 QUOTES = (
-    ('isf', 'solutions', 'zh', '装船前至少 24 小时申报'),
-    ('isf', 'solutions', 'zh', '$5,000'),
-    ('isf', 'solutions', 'en', 'at least 24 hours before lading'),
-    ('isf', 'solutions', 'en', 'USD 5,000'),
+    ('isf_filing', 'solutions', 'zh', '装船前至少 24 小时申报'),
+    ('isf_filing', 'solutions', 'zh', '$5,000'),
+    ('isf_filing', 'solutions', 'en', 'at least 24 hours before lading'),
+    ('isf_filing', 'solutions', 'en', 'USD 5,000'),
     ('isf', 'demo', 'zh', '装货港代码'),
     ('dd', 'solutions', 'zh', '30 个日历日'),
     ('dd', 'solutions', 'en', '30 calendar days'),
@@ -46,4 +44,4 @@ for key, page, lang, phrase in QUOTES:
 assert not problems, '\n'.join(problems)
 due = next_review()
 state = 'OVERDUE: reopen the official pages and update `checked` in sources.py' if due <= date.today() else 'scheduled'
-print(f'PASS sources: {len(SOURCES)} registered official sources, no unregistered links or retired figures; quarterly review {state} for {due.isoformat()}')
+print(f'PASS sources: {len(SOURCES)} registered official sources, {len(documents)} pages, no unregistered links or retired figures; quarterly review {state} for {due.isoformat()}')

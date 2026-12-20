@@ -74,7 +74,8 @@ for prefix, home in [('/', 'zh'), ('/en/', 'en')]:
     generic = '企业 AI 助手定制' if home == 'zh' else 'Custom AI assistants'
     assert generic in re.search(r'<h1[^>]*>(.*?)</h1>', main_hero).group(1), home
     assert f'class="primary-action" href="{prefix}contact/#contact-email"' in main_hero, home
-    assert f'href="{prefix}demo/"' in main_hero, home
+    assert f'href="{prefix}demo/#hl-demo-act-2"' in main_hero, home
+    assert 'id="hl-demo-act-2"' in load_page('demo').text
     solutions = Parsed(Path('dist') / (prefix+'solutions/').lstrip('/') / 'index.html')
     assert prefix + 'contact/#contact-email' in solutions.links, home
     assert '部署企业 AI 助手' in solutions.text if home == 'zh' else 'deploy custom AI assistants' in solutions.text

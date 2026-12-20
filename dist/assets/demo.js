@@ -44,7 +44,7 @@
     record(decision);
     notice.textContent = message;
     for (const button of [buttons.approve, buttons.edit, buttons.reject]) button.disabled = true;
-    document.querySelector('.hl-demo-exit .hl-demo-next').focus({preventScroll: true});
+    buttons.reset.focus();
   }
   function edit(open) {
     editor.hidden = !open;

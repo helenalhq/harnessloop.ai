@@ -1,5 +1,6 @@
 """Bilingual search entry pages for common freight-forwarding workflows."""
 from html import escape
+from freight_page import STANDARD_PRICE
 
 GUIDES = {
     'freight-email-automation': {
@@ -56,13 +57,37 @@ GUIDES = {
     },
 }
 
+TOPICS = {
+    'freight-email-automation': ('matching', 'containers', 'evidence', 'testing'),
+    'shipment-exception-management': ('deadlines', 'dispatch', 'release', 'handoff', 'testing'),
+}
+
+
+def guide_sources(slug, lang):
+    source = GUIDES[slug][lang][3]
+    return (source,) if isinstance(source[0], str) else source
+
+
+def breadcrumb(slug, lang):
+    en = lang == 'en'
+    prefix = '/en/' if en else '/'
+    return (
+        ('Home' if en else '首页', '/en/' if en else '/zh/'),
+        ('Freight assistant' if en else '货代智能助手', prefix + 'freight-assistant/'),
+        (('Email matching' if en else '邮件归票') if slug == 'freight-email-automation'
+         else ('Shipment exceptions' if en else '异常跟进'), prefix + slug + '/'),
+    )
+
+
 def add_guides(pages, lang):
     en = lang == 'en'
     prefix = '/en/' if en else '/'
     product = prefix + 'freight-assistant/'
     for slug, content in GUIDES.items():
-        title, direct, steps, source = content[lang]
-        sources = (source,) if isinstance(source[0], str) else source
+        title, direct, steps, _ = content[lang]
+        crumbs = breadcrumb(slug, lang)
+        trail = ''.join(f'<a href="{path}">{escape(label)}</a><span aria-hidden="true">/</span>' for label, path in crumbs[:-1])
+        sources = guide_sources(slug, lang)
         references = ''.join(
             f'<p class="guide-reference"><a href="{escape(href)}">{escape(label)}</a></p>'
             for label, href in sources
@@ -70,21 +95,23 @@ def add_guides(pages, lang):
         other_slug = next(other for other in GUIDES if other != slug)
         other_title = GUIDES[other_slug][lang][0]
         sections = ''.join(
-            f'<section class="guide-section"><h2>{escape(h)}</h2><p>{escape(p)}</p></section>'
-            for h, p in steps)
+            f'<section class="guide-section" id="guide-{topic}"><h2><a href="#guide-{topic}">{escape(h)}</a></h2><p>{escape(p)}</p></section>'
+            for topic, (h, p) in zip(TOPICS[slug], steps))
         next_label = 'Explore the freight assistant' if en else '了解货代助手'
-        offer_label = 'View the US$2,500 package' if en else '查看 US$2,500 标准版交付范围'
+        offer_label = f'View the {STANDARD_PRICE} package' if en else f'查看 {STANDARD_PRICE} 标准版交付范围'
         scope = ('Our current standard package uses these checks in one import operations workflow. Other workflows are assessed separately.' if en else '标准版把这些检查用在一条进口操作流程里。出口、报价或其他流程另行评估。')
         pages[slug] = (title, f'''
           <article>
             <div class="wrap subhero">
+              <nav class="guide-crumbs" aria-label="{'Breadcrumb' if en else '面包屑导航'}">{trail}<span aria-current="page">{escape(crumbs[-1][0])}</span></nav>
               <p class="eyebrow">{'FREIGHT OPERATIONS GUIDE' if en else '货代操作指南'}</p>
               <h1>{escape(title)}</h1>
               <p class="lead">{escape(direct)}</p>
+              <p class="guide-credit">HarnessLoop <span aria-hidden="true">·</span> <a href="#guide-sources">{'View sources' if en else '查看参考资料'} ↓</a></p>
             </div>
             <div class="wrap guide-layout">
               <div>{sections}
-                <section class="guide-section"><h2>{'Sources' if en else '参考资料'}</h2>{references}</section>
+                <section class="guide-section" id="guide-sources"><h2>{'Sources' if en else '参考资料'}</h2>{references}</section>
               </div>
               <aside class="guide-related">
                 <h2>{'The import morning brief' if en else '进口晨报中的应用'}</h2>

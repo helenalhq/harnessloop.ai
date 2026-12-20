@@ -4,6 +4,7 @@ All content is synthetic and clearly labelled. Edits and review decisions are he
 no backend, no form, no data collection. The only script is demo.js, which appends
 audit rows in memory and writes status text via textContent.
 """
+from freight_page import STANDARD_PRICE
 
 
 def _ships(en):
@@ -68,9 +69,9 @@ def add_demo(pages, lang):
         )
         a3_note = 'Synthetic demo records, held only in this page. Refresh clears them.'
         final_h = 'Start with your import workflow.'
-        final_p = 'This demo shows how a reply draft gets reviewed. The US$2,500 standard setup covers one import workflow: match shipment emails to records, flag exceptions and assign follow-up. It does not send customer emails. Assessment is free; no payment is needed to ask.'
+        final_p = f'You just reviewed a draft. The {STANDARD_PRICE} import brief matches emails to shipment records and flags exceptions for your team. It sends no customer emails. The setup assessment is free.'
         exit_text = 'How Outlook emails are matched to shipments'
-        offer_text = 'See what the US$2,500 package includes'
+        offer_text = f'See what the {STANDARD_PRICE} package includes'
         cta = 'Request a free setup assessment'
     else:
         banner = '合成数据 · 交互演示 · 非真实货物'
@@ -105,9 +106,9 @@ def add_demo(pages, lang):
         )
         a3_note = '以上为合成演示记录，只存在于当前页面，刷新即清空。'
         final_h = '先从你的进口操作流程开始。'
-        final_p = '本示例演示如何复核回信草稿。US$2,500 标准版交付一条进口流程：货代邮件归票、标出异常并交给负责人跟进，不对外发信。安装评估免费，无需先付款。'
+        final_p = f'刚才演示的是回信复核。{STANDARD_PRICE} 的进口晨报标准版负责邮件归票、标出异常和提醒负责人跟进，不对外发信。安装评估免费。'
         exit_text = 'Outlook 货代邮件怎么归票'
-        offer_text = '查看 US$2,500 标准版包含什么'
+        offer_text = f'查看 {STANDARD_PRICE} 标准版包含什么'
         cta = '申请免费安装评估'
 
     # The three flagged rows are exactly the three anomalies and the single draft in the

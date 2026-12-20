@@ -1,7 +1,9 @@
 /* Shared components used across page templates. */
 .hl-studio .wrap {max-width:1240px}
 .hl-studio :is(a,button,input,textarea,summary):focus-visible {outline:2px solid var(--accent);outline-offset:4px}
-.hl-studio :is(.hl-biz-final,.hl-final,.hl-studio-video,.hl-freight-proof,.hl-workflow,.contact-address,footer) :focus-visible {outline-color:var(--on-forest-accent)}
+.hl-studio :is(.hl-biz-final,.hl-final,.hl-studio-video,.hl-demo-final,.hl-freight-proof,.hl-workflow,.contact-address,footer) :focus-visible {outline-color:var(--on-forest-accent)}
+.hl-studio :is(.hl-contact-brief,.hl-regulatory-evidence,.hl-example-details)>summary:focus-visible,
+.hl-studio .hl-video-frame .hl-video-play:focus-visible {outline-offset:-6px;outline-width:3px}
 .hl-studio :is(.hl-biz-hero,.hl-solutions-hero) {background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 .hl-studio .hl-solutions-hero :is(.hl-intro,.hl-promise) {color:var(--muted)}
 .hl-studio :is(.hl-biz-button,.hl-action--primary,.btn:not(.secondary)) {background:var(--ink);color:var(--white);border:1px solid var(--ink);border-radius:6px}
@@ -26,6 +28,9 @@
 .hl-studio .hl-studio-video {padding-block:clamp(36px,7vw,86px);background:var(--forest);color:var(--on-forest);border-bottom:1px solid var(--forest-line)}
 .hl-video-layout {display:grid;align-items:center;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:clamp(20px,6vw,80px)}
 .hl-video-layout .hl-biz-kicker {color:var(--on-forest-accent)}
+.hl-studio :is(.hl-studio-video,.hl-demo-final) .hl-biz-text {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--on-forest-accent)}
+.hl-studio :is(.hl-studio-video,.hl-demo-final) .hl-biz-text:hover {color:var(--white)}
+.hl-studio .hl-video-layout h2+p {color:var(--on-forest-muted);margin:16px 0 6px;max-width:44ch;line-height:1.65}
 .hl-video-layout h2 {font-size:clamp(1.8rem,3.8vw,3.7rem);max-width:16ch;text-wrap:balance}
 html[lang^=zh] .hl-video-layout h2 {max-width:14em}
 .hl-studio .hl-hero-media .hl-video-note {position:relative;color:var(--on-forest-muted);display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:.875rem}
@@ -117,7 +122,9 @@ html[lang^=zh] .hl-studio .hl-home-solutions h2 {letter-spacing:-.04em}
 .hl-case-output dd {margin:0;color:var(--on-forest-muted);overflow-wrap:anywhere}
 .hl-case-decision {display:flex;align-items:center;gap:8px;color:var(--on-forest-muted);font-size:.83rem;line-height:1.45;padding-top:11px;border-top:1px solid var(--forest-line)}
 .hl-case-decision svg {color:var(--on-forest-accent);flex:none;width:20px;height:20px}
-.hl-case-more {margin-top:14px;padding-left:2px}
+.hl-case-more {display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px;padding-left:2px}
+.hl-case-more a {display:inline-flex;align-items:center;gap:7px;min-height:44px}
+#brief-form[hidden] {display:none}
 .hl-studio .hl-home-improve {background:var(--sage);border:1px solid var(--line);color:var(--ink)}
 .hl-studio .hl-home-improve :is(p,.hl-home-improve-icon,li) {color:var(--muted)}
 .hl-studio .hl-home-improve li+li::before {color:var(--muted)}
@@ -131,13 +138,24 @@ html[lang^=zh] .hl-studio .hl-home-solutions h2 {letter-spacing:-.04em}
   .hl-studio .hl-home .hl-biz-actions {margin-top:18px;gap:8px}
   .hl-loop-art {grid-column:1;width:min(100%,515px);margin:0 auto!important;transform:none}
 }
+@media(max-width:960px) {
+  .hl-studio .hl-home-improve>div {display:block}
+  .hl-studio .hl-home-improve ol {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:12px;counter-reset:step}
+  .hl-studio .hl-home-improve li {display:flex;align-items:baseline;gap:9px;counter-increment:step}
+  .hl-studio .hl-home-improve li::before {display:block;position:static;transform:none;content:counter(step, decimal-leading-zero);font:600 .78rem var(--mono);color:var(--accent)}
+}
 @media(max-width:580px) {
-  .hl-studio .hl-case-showroom .hl-example-flow {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-  .hl-studio .hl-case-showroom .hl-example-node {display:flex;min-height:0;overflow-wrap:anywhere;padding:7px}
+  .hl-studio .hl-home-improve {gap:0}
+  .hl-studio .hl-home-improve-icon {display:none}
+  .hl-studio .hl-home-improve ol {grid-template-columns:minmax(0,1fr)}
+  .hl-studio .hl-case-showroom .hl-example-flow {grid-template-columns:minmax(0,1fr);gap:7px}
+  .hl-studio .hl-case-showroom .hl-example-node {display:grid;grid-template-columns:28px minmax(0,1fr);min-height:0;align-items:center;padding:11px 14px;box-shadow:none}
+  .hl-studio .hl-case-showroom .hl-example-node small {font-size:.73rem;line-height:1.4}
   .hl-studio .hl-case-showroom .hl-example-arrow {display:none}
-  .hl-studio .hl-case-showroom .hl-example-node strong {font-size:.72rem}
+  .hl-studio .hl-case-showroom .hl-example-node strong {font-size:.94rem}
   .hl-case-selector:not([hidden]) {display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .hl-case-selector button {font-size:.77rem;line-height:1.24;gap:6px;padding-inline:7px}
+  .hl-case-selector button {font-size:.875rem;line-height:1.3;gap:6px;padding-inline:7px;min-height:48px}
+  .hl-case-selector button>span {display:none}
 }
 
 /* Release polish: give each example an obvious next step, without adding a form. */
@@ -149,7 +167,7 @@ html[lang^=zh] .hl-studio .hl-home-solutions h2 {letter-spacing:-.04em}
 }
 .hl-case-inquiry:hover {background:var(--sage);border-color:var(--accent-line)}
 .hl-case-inquiry span {flex:none}
-.hl-studio :is(#contact-email,#freight-assessment) {scroll-margin-top:108px}
+.hl-studio :is(#contact-email,#freight-assessment) {scroll-margin-top:4px}
 .hl-contact-primary:has(> #freight-assessment:target) > .hl-intake {display:none}
 .hl-studio .hl-email-prompt {margin:10px 0 0;max-width:55ch;color:var(--muted);line-height:1.55;font-size:.92rem}
 @media(max-width:580px) {

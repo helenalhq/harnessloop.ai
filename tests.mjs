@@ -1,7 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo','freight-assistant'];
+const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo','freight-assistant','freight-email-automation','shipment-exception-management'];
 for(const lang of ['zh','en'])for(const route of routes){const prefix=lang==='en'?'en/':(route?'':'zh/');const html=readFileSync(`dist/${prefix}${route?route+'/':''}index.html`,'utf8');assert.match(html,new RegExp(`lang="${lang==='zh'?'zh-CN':'en'}"`));assert.match(html,/name="viewport"/);assert.match(html,/name="robots" content="(?:noindex,nofollow|index,follow)"/);assert.match(html,/data-language=/);for(const m of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)){const p=m[1];assert.ok(existsSync(`dist${p}${p.endsWith('/')?'index.html':''}`),`Broken link: ${p}`);} if(lang==='en'){const body=html.replace(/<a class="language".*?<\/a>/,'');assert.ok(!/[\u4e00-\u9fff]/.test(body),`Chinese in English ${route}`);}}
 for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, medical] of [
   ['/zh/', '/solutions/', '/en/solutions/', '/contact/', '如何设计与部署企业 AI 助手', '货代智能助手', '医学文献及情报管理助手'],
@@ -47,7 +47,7 @@ for (const [base, homePath, contactPromise] of [
   const home=readFileSync('dist'+homePath+'index.html','utf8');
   const en=base==='/en/';
   const hero=home.split('class="wrap landing landing-hero"')[1].split('</section>')[0];
-  assert.ok(hero.includes('id="home-title"') && hero.includes('href="'+base+'demo/"'));
+  assert.ok(hero.includes('id="home-title"') && hero.includes('href="'+base+'demo/#hl-demo-act-2"'));
   assert.ok(hero.includes('BK-20431') && hero.includes(en?'Synthetic example':'合成示例'));
   assert.ok(hero.includes('href="#hl-home-solutions"'));
   for(const stage of ['source','draft','review']) {
@@ -134,7 +134,7 @@ for(const lang of ['zh-CN','en']){
  vm.createContext(ctx);vm.runInContext(app,ctx);vm.runInContext('showStage(2)',ctx);assert.match(els.get('#demo-output').innerHTML,lang==='en'?/15 business days/:/15 个工作日/);assert.equal(buttons[2]['aria-selected'],'true');els.get('#generate-brief').handlers.click();assert.match(els.get('#brief').textContent,/<script>alert/);assert.doesNotMatch(els.get('#brief').textContent,lang==='en'?/Not sent/:/未发送/);assert.match(els.get('#brief').textContent,lang==='en'?/From: ACME Freight/:/联系人：ACME Freight/,'The optional name belongs in the brief');assert.doesNotMatch(decodeURIComponent(els.get('#email-brief').href),/Not sent|未发送/,'The email draft must not carry the on-screen status line');assert.match(els.get('#email-brief').href,/^mailto:contact@harnessloop\.ai\?subject=/);const before=els.get('#brief').textContent;briefInputs[0].value='';els.get('#generate-brief').handlers.click();assert.equal(els.get('#brief').textContent,before);
 }
 const language=readFileSync('dist/assets/language.js','utf8');for(const [path,saved,locale,expect] of [['/',null,'zh-CN',false],['/',null,'en-US',false],['/','zh','en-US',false],['/','en','zh-CN',false],['/en/contact/',null,'zh-CN',false]]){let redirected=false;vm.runInNewContext(language,{location:{pathname:path,search:'',hash:'',replace(){redirected=true}},navigator:{language:locale},localStorage:{getItem(){return saved}}});assert.equal(redirected,expect);}
-console.log('PASS: 20 routes, links, localization, preview boundary; bilingual demo + safe local briefs; stable language URLs.');
+console.log(`PASS: ${routes.length*2} routes, links, localization, preview boundary; bilingual demo + safe local briefs; stable language URLs.`);
 
 // Revision 3 regression: contact route and footer on all locales; client-side email draft.
 for(const lang of ['', 'en/']) {

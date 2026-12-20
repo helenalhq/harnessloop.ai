@@ -9,18 +9,18 @@ COPY = {
     'zh': {
         'cta': '提交你的需求' if ENABLED else '讨论你的工作流程',
         'brief_cta': '下载晨报样例（PDF）',
-        'pains_kicker': '以货代为例 · 每个数字都可点击核查',
-        'pains_title': '漏掉一个期限，代价是确定的。',
+        'pains_kicker': '货代实务 · 附原始出处',
+        'pains_title': '哪些期限需要人工核对？',
         'pains': (
-            ('ISF 申报', '错过 24 小时截止线', 'ISF 须在装船前至少 24 小时申报；逾期未申报，每次违规可被处以 $5,000（美元）定额赔偿金。', '来源：美国海关与边境保护局 · 19 CFR § 113.62', 'https://www.ecfr.gov/current/title-19/chapter-I/part-113/section-113.62'),
-            ('滞期费与滞箱费账单', '只有 30 天争议窗口', '账单须在最后一次收费后 30 个日历日内开出，被收费方有至少 30 个日历日可以争议。往来记录就是证据。', '来源：美国联邦海事委员会 · 最终规则', 'https://www.fmc.gov/articles/fmc-publishes-final-rule-on-detention-and-demurrage-billing-practices/'),
+            ('ISF 申报', '装船前至少 24 小时', '对于适用的美国海运进口，ISF 中的 8 项数据通常须在装船前至少 24 小时申报。违规可能产生每次 $5,000（美元）的约定赔偿金。', '来源：美国海关与边境保护局 · ISF 申报时间', 'https://www.help.cbp.gov/s/article/Article-1868?language=en_US'),
+            ('滞期费与滞箱费账单', '至少 30 个日历日', '按美国联邦海事委员会的规定，被收费方至少有 30 个日历日提出减免或退款请求。请保留账单和往来记录。', '来源：美国联邦海事委员会 · 最终规则', 'https://www.fmc.gov/articles/fmc-publishes-final-rule-on-detention-and-demurrage-billing-practices/'),
             ('进口申报', '逾期按日计征滞报金', '自运输工具申报进境之日起第 15 日起按日征收，日征收金额为计税价格的 0.5‰，起征点为人民币 50 元。', '来源：海关总署令第 128 号（2024 年第 273 号令修正）', 'https://www.customs.gov.cn/customs/302249/302266/302267/356554/index.html'),
         ),
-        'deliver': '从接通系统，到把助手持续做好',
+        'deliver': '如何交付你的助手',
         'flow': (
-            ('描述一项任务', '说清现在怎么做、哪里最费时。不需要先共享业务数据。'),
-            ('接系统，跑通流程', '用约定的样例把输入、处理、交付和出错后的接手跑一遍，再安装到你的设备。'),
-            ('用真实反馈改进下一版', '每次纠正成为候选改进，经独立验证和你批准后进入下一版。'),
+            ('描述一项任务', '告诉我们哪一步最费时间，想得到什么结果。先不用发业务数据。'),
+            ('用样本试跑', '接入你授权的系统，用样本核对结果，确认出错时由谁接手。'),
+            ('安装到你的电脑', '团队在自己的电脑上使用助手。后续改动经过测试和你的批准才上线。'),
         ),
         'sector': '业务示例',
         'examples': '从货代跟单到文献复核',
@@ -30,13 +30,13 @@ COPY = {
         'improve_label': '它怎么变好',
         'improve_steps': ('你的纠正', '独立验证', '你批准', '下一版'),
         'cards': (
-            ('货代智能助手', '不用挨个系统查货代跟进。',
+            ('货代智能助手', '今天，哪一柜需要跟进？',
              '把货运台账和改期邮件归到同一票、同一柜。日期有冲突，交给负责人核对。',
              ('货运台账 / 业务邮箱', '归票 / 核对 / 汇总', '晨报与接手清单'),
              '免堆截止冲突 · 待负责人确认',
              '进口流程示例：专机运行；可评估内部投递，负责人查看依据'),
             ('医学文献及情报管理助手', '新文献来了，结论要不要改？',
-             '人工追来源、对简报、找原文，费时又难追溯。',
+             '助手把新文献和旧简报逐条对照，标出原文出处和需要复核的结论。',
              ('文献 / 指南 / 旧简报', '对照 / 标注 / 溯源', '证据提示'),
              '仅读到摘要 · 需核对全文',
              '研究员工作站：文献助手 + 简报模板 + 复核记录'),
@@ -51,8 +51,8 @@ COPY = {
         'video_play': '播放视频',
         'video_failed': '视频暂时无法加载。',
         'proof': '我们的工作方法',
-        'method': '用实际样本验收助手',
-        'method_detail': '助手背后是一套我们叫作 Harness 的系统：上下文、工具、流程和检查，让模型按你的标准可靠地干活。双方先选定样本，逐项核对来源、待确认事项和复核记录，再决定是否扩大使用范围。',
+        'method': '如何判断助手做对了？',
+        'method_detail': '先选一份你熟悉的样本，核对三件事。结果能追到原文吗？缺失的信息标出来了吗？谁复核过，能查到吗？确认这些都符合要求，再扩大使用范围。',
         'approach': '了解工作原理',
         'demo': '查看数据工厂演示',
         'show_demo': '展开一个合成示例',
@@ -62,7 +62,7 @@ COPY = {
         'contact_title': '从一件具体的业务任务开始。',
         'contact_lead': '告诉我们你希望助手做什么、哪一步最费时，以及仍需由谁判断。初次联系请只用不含敏感信息的描述。',
         'engagement': '来信之后怎么推进',
-        'brief_toggle': '整理一份本地需求简报',
+        'brief_toggle': '起草需求邮件',
         'contact_steps': (
             ('描述任务', '说清目前怎么做、问题在哪，以及希望得到什么输出。'),
             ('一起确认范围', '约定能用的资料、设备和权限，哪些步骤必须人工复核，以及如何验收。'),
@@ -72,18 +72,18 @@ COPY = {
     'en': {
         'cta': 'Tell us what you need' if ENABLED else 'Discuss your workflow',
         'brief_cta': 'Get a sample morning brief',
-        'pains_kicker': 'TAKE FREIGHT FORWARDING · EVERY NUMBER, CHECKABLE AT THE SOURCE',
-        'pains_title': 'A missed deadline has a known price.',
+        'pains_kicker': 'FREIGHT OPERATIONS · SOURCE DOCUMENTS',
+        'pains_title': 'Which deadlines need a second look?',
         'pains': (
-            ('ISF FILING', 'Miss the 24-hour deadline', 'ISF must be filed at least 24 hours before lading. Miss it, and liquidated damages of USD 5,000 apply per violation.', 'Source: U.S. CBP · 19 CFR § 113.62', 'https://www.ecfr.gov/current/title-19/chapter-I/part-113/section-113.62'),
-            ('D&D INVOICES', 'A 30-day window to dispute', 'Carriers must bill within 30 calendar days of the last charge, and you have at least 30 days to dispute. Your records are your evidence.', 'Source: U.S. FMC · final rule on D&D billing', 'https://www.fmc.gov/articles/fmc-publishes-final-rule-on-detention-and-demurrage-billing-practices/'),
-            ('ENTRY ERRORS', 'Up to 4× the unpaid duty', 'Gross negligence under 19 U.S.C. § 1592 means 4× the underpaid duty — or 40% of dutiable value where no revenue is lost.', 'Source: 19 U.S.C. § 1592', 'https://www.law.cornell.edu/uscode/text/19/1592'),
+            ('ISF FILING', 'At least 24 hours before loading', 'For covered U.S. ocean imports, eight ISF data elements are generally due at least 24 hours before lading. Violations may incur USD 5,000 in liquidated damages each.', 'Source: U.S. CBP · ISF filing deadlines', 'https://www.help.cbp.gov/s/article/Article-1868?language=en_US'),
+            ('D&D INVOICES', 'At least 30 calendar days', 'Under the U.S. FMC rule, the billed party has at least 30 calendar days to request a fee reduction, waiver or refund. Keep the invoice and related messages.', 'Source: U.S. FMC · final rule on D&D billing', 'https://www.fmc.gov/articles/fmc-publishes-final-rule-on-detention-and-demurrage-billing-practices/'),
+            ('ENTRY ERRORS', 'Review errors before filing', 'For gross negligence, the penalty cap is the lesser of domestic value or 4× the potential loss in duties, taxes and fees. If duty assessment is unaffected, the cap is 40% of dutiable value.', 'Source: 19 U.S.C. § 1592', 'https://www.law.cornell.edu/uscode/text/19/1592'),
         ),
-        'deliver': 'From connected systems to a better assistant',
+        'deliver': 'How we set up your assistant',
         'flow': (
-            ('Describe one task', 'How it is done today and where it costs the most time. No business data needed yet.'),
-            ('Connect your systems and run the workflow', 'We test the workflow, its outputs and its handoffs on agreed examples, then set it up on your device.'),
-            ('Improve it with feedback from real work', 'Each correction becomes a candidate change that reaches the next version only after independent validation and your approval.'),
+            ('Describe one task', 'Tell us what takes time and what a good result looks like. Keep your data private at this stage.'),
+            ('Test a sample', 'We connect the tools you approve, check the output together and agree on who handles exceptions.'),
+            ('Run it on your computer', 'We install the assistant on your workstation. You approve future changes after we test them.'),
         ),
         'sector': 'WORKFLOW EXAMPLES',
         'examples': 'From shipment follow-up to literature review',
@@ -93,20 +93,20 @@ COPY = {
         'improve_label': 'HOW IT IMPROVES',
         'improve_steps': ('Your correction', 'Independent validation', 'Your approval', 'Next version'),
         'cards': (
-            ('AI Assistant for Freight Forwarders', 'See which shipment follow-ups need attention.',
+            ('AI Assistant for Freight Forwarders', 'Which containers need attention today?',
              'Match freight records and rescheduling emails to the same shipment and container. Send conflicts to the operations lead.',
              ('Freight records / operations inbox', 'Match / cross-check / summarize', 'Morning brief & follow-ups'),
              'Last free day conflicts · Lead to verify',
              'Import workflow example: runs on a designated computer, with traceable evidence and optional internal delivery.'),
             ('Medical Literature & Intelligence Assistant', 'A new paper is out. Does the brief change?',
-             'Tracking sources, comparing briefs and finding passages by hand.',
+             'Compare new papers with an existing brief and flag the passages a researcher needs to check.',
              ('Papers / guidance / briefs', 'Compare / flag / cite', 'Evidence alert'),
              'Abstract only · Review full text',
              'On the workstation: assistant + brief templates + review records'),
         ),
         'synthetic': 'SYNTHETIC',
         'card_link': 'See the full example and output',
-        'tail': 'Your work is not on this list?',
+        'tail': 'Have a different workflow?',
         'tail_link': 'Start with one task',
         'video_label': 'From morning brief to customer reply (English, 54 seconds)',
         'video_note': 'English audio and captions · synthetic data',
@@ -114,8 +114,8 @@ COPY = {
         'video_play': 'Play video',
         'video_failed': 'The video could not be loaded.',
         'proof': 'HOW WE WORK',
-        'method': 'Test the assistant on agreed samples',
-        'method_detail': 'Behind the assistant sits what we call a harness: the context, tools, workflow and checks that make a model do reliable work to your standard. We first verify on agreed examples that outputs have sources, uncertainty is flagged and review handoffs work, then decide whether to expand.',
+        'method': 'How do you know it works?',
+        'method_detail': 'Start with a sample you know well. Can you trace each answer to a source? Are missing details flagged? Can you see who reviewed the work? Check all three before expanding to more tasks.',
         'approach': 'Explore the approach',
         'demo': 'See the data factory demo',
         'show_demo': 'Open a synthetic example',
@@ -125,7 +125,7 @@ COPY = {
         'contact_title': 'Start with one real task.',
         'contact_lead': 'Tell us what you need the assistant to do, what takes the most time and where a person needs to decide. Keep initial enquiries free of sensitive information.',
         'engagement': 'What happens after you write',
-        'brief_toggle': 'Prepare a local pilot brief',
+        'brief_toggle': 'Draft an inquiry',
         'contact_steps': (
             ('Describe the task', 'Tell us how it works today, where it breaks down and what output you need.'),
             ('Agree on scope', 'Define allowed sources, devices, permissions, review steps and acceptance criteria.'),
@@ -200,7 +200,8 @@ def home_body(lang):
         inquiry = assessment if asset == 'freight' else contact + '#contact-email'
         inquiry_label = assessment_label if asset == 'freight' else ('聊聊类似的业务流程' if lang == 'zh' else 'Discuss a similar workflow')
         case_id = 'hl-case-' + asset
-        choices.append(f'<button type="button" id="hl-switch-{asset}" data-case-open aria-controls="{case_id}" aria-pressed="false"><span aria-hidden="true">{len(choices)+1:02}</span>{escape(industry)}</button>')
+        short_label = ('货代跟单' if asset == 'freight' else '医学文献') if lang == 'zh' else ('Freight forwarding' if asset == 'freight' else 'Literature review')
+        choices.append(f'<button type="button" id="hl-switch-{asset}" data-case-open aria-controls="{case_id}" aria-pressed="false"><span aria-hidden="true">{len(choices)+1:02}</span>{short_label}</button>')
         steps = []
         for i, (label, value) in enumerate(zip(c['node_labels'], nodes)):
             icon = ('sources', 'assistant', 'output')[i]
@@ -224,7 +225,7 @@ def home_body(lang):
     video = f'{MEDIA_RELEASES}/download/{VIDEO_TAG}/freight-brief-{lang}.mp4'
     video_link = f'''<a href="{VIDEO_RELEASE}" target="_blank" rel="noopener noreferrer">{escape(c['video_link'])} <span aria-hidden="true">→</span></a>'''
     player = f'''<div class="hl-hero-media">
-          <div class="hl-video-frame"><video controls playsinline preload="none" width="1920" height="1080" poster="/assets/demo-poster-{lang}.webp" aria-label="{escape(c['video_label'])}" data-play="{escape(c['video_play'])}"><source src="{video}" type="video/mp4">{video_link}</video></div>
+          <div class="hl-video-frame"><video controls playsinline loading="lazy" preload="none" width="1920" height="1080" poster="/assets/demo-poster-{lang}.webp" aria-label="{escape(c['video_label'])}" data-play="{escape(c['video_play'])}"><source src="{video}" type="video/mp4">{video_link}</video></div>
           <p class="hl-video-failed hidden">{escape(c['video_failed'])} <a href="{prefix}demo/">{'体验交互演示' if lang == 'zh' else 'Try the interactive demo'}</a></p>
           <p class="hl-video-note">{escape(c['video_note'])} {video_link}</p>
         </div>
@@ -239,10 +240,16 @@ def home_body(lang):
           <div class="hl-case-selector" role="group" aria-label="{'切换演示场景' if lang == 'zh' else 'Choose a demo'}" data-case-selector hidden>{''.join(choices)}</div>
           <div class="hl-home-cards">{industries}</div>
         </div>
-        <p class="hl-case-more"><a class="hl-biz-text" href="{prefix}solutions/">{'查看全部业务示例' if lang == 'zh' else 'Explore all examples'} <span aria-hidden="true">→</span></a></p>
+        <p class="hl-case-more"><a class="hl-biz-text" href="#walkthrough">{'看 54 秒演示' if lang == 'zh' else 'Watch the 54-second demo'} <span aria-hidden="true">↓</span></a><a class="hl-biz-text" href="{prefix}solutions/">{'查看全部业务示例' if lang == 'zh' else 'Explore all examples'} <span aria-hidden="true">→</span></a></p>
         <div class="hl-home-improve"><span class="hl-home-improve-icon">{_example_icon('loop')}</span><div><p>{escape(c['improve_label'])}</p><ol>{improvements}</ol></div></div>
         <p class="hl-home-tail">{escape(c['tail'])} <a href="{contact}">{escape(c['tail_link'])} <span aria-hidden="true">→</span></a></p>
       </section>
+      <section class="hl-studio-video" id="walkthrough"><div class="wrap hl-video-layout">
+        <div><p class="hl-biz-kicker">{'产品演示 · 54 秒' if lang == 'zh' else 'PRODUCT DEMO · 54 SEC'}</p>
+          <h2>{'从货代晨报到客户回信' if lang == 'zh' else 'From morning brief to reply'}</h2>
+          <p>{'船期还没确认，该怎么回客户？看看助手如何标出未知信息，等你复核草稿。进口晨报标准版专注异常跟进，不会自动给客户发信。' if lang == 'zh' else 'A customer asks about a sailing date the carrier hasn’t confirmed. Watch how the assistant flags the gap and drafts a reply for review. The standard import brief tracks exceptions and sends no customer emails.'}</p>
+          <a class="hl-biz-text" href="{assessment}">{escape(assessment_label)} <span aria-hidden="true">→</span></a></div>{player}
+      </div></section>
       <section class="hl-home-method" id="hl-home-method" aria-labelledby="hl-home-method-title">
         <div class="wrap"><p class="hl-biz-kicker">{escape(c['proof'])}</p><h2 id="hl-home-method-title">{escape(c['method'])}</h2>
           <p>{escape(c['method_detail'])}</p>
@@ -253,12 +260,6 @@ def home_body(lang):
           <details class="hl-home-proof"><summary>{escape(c['show_demo'])}</summary>{demonstration}</details>
         </div>
       </section>
-      <section class="hl-studio-video" id="walkthrough"><div class="wrap hl-video-layout">
-        <div><p class="hl-biz-kicker">{'产品演示 · 54 秒' if lang == 'zh' else 'PRODUCT DEMO · 54 SEC'}</p>
-          <h2>{'从货代晨报到客户回信' if lang == 'zh' else 'From morning brief to reply'}</h2>
-          <p>{'此处演示如何复核回复草稿。标准版交付的是进口异常跟进，不含对外自动发信。' if lang == 'zh' else 'The video shows draft review. The standard package covers import exception follow-up, not automated customer emails.'}</p>
-          <a class="hl-biz-text" href="{assessment}">{escape(assessment_label)} <span aria-hidden="true">→</span></a></div>{player}
-      </div></section>
       <section class="hl-biz-final"><div class="wrap hl-biz-final-grid"><div><h2>{escape(c['next'])}</h2><p>{escape(c['final_copy'])}</p></div><a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a></div></section>
     </div>'''
 
@@ -284,21 +285,21 @@ def contact_body(prepared, lang):
     if lang == 'zh':
         freight = (
             '申请货代智能助手安装评估',
-            '用三句话告诉我们：哪项进口业务想先做、团队现在用哪些系统、什么结果算合格。',
-            '生成草稿不算提交。请发送邮件；双方确认部署和交付范围后再下单，无需预付。',
+            '请简述进口任务、现用系统和验收标准。不要填写客户资料。',
+            '评估免费。请在生成草稿后检查并发送邮件。',
             '货代智能助手｜安装评估申请',
-            '例如：每天汇总同一票货的改期和免堆截止冲突。',
-            '例如：3 人用货代台账与 Outlook 跟单，改期经常漏看。',
+            '例如：汇总免堆截止冲突',
+            '例如：3 人用台账和 Outlook 跟单，经常漏看改期。',
             '例如：每条异常同时显示台账日期、邮件日期和来源。'
         )
     else:
         freight = (
             'Request a Freight Assistant setup assessment',
-            'Tell us which import workflow you want to start with, what systems your team uses, and what a good result looks like.',
-            'Creating a draft does not submit your request. Send the email, then agree on setup and scope before ordering. No upfront payment.',
+            'Describe one import task, your systems and what a good result looks like. Omit customer details.',
+            'Assessment is free. Review and send the email after you create the draft.',
             'Freight Assistant | Setup assessment request',
-            'Example: Flag reschedules and conflicting last free dates for the same shipment.',
-            'Example: Three people work from a shipment register and Outlook; changes get missed.',
+            'Flag conflicting deadlines',
+            'Our team checks Outlook and a shipment register. We miss date changes.',
             'Example: Each exception shows both dates and their sources.'
         )
     head, prompt, boundary, subject, task, pain, criteria = map(escape, freight)

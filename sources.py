@@ -18,6 +18,12 @@ REVIEW_DAYS = 92  # a quarter
 
 SOURCES = (
     {
+        'key': 'isf_filing', 'label': 'ISF filing deadlines', 'issuer': {'zh': '美国海关与边境保护局', 'en': 'U.S. CBP'},
+        'url': 'https://www.help.cbp.gov/s/article/Article-1868?language=en_US', 'checked': date(2026, 12, 20),
+        'figure': {'zh': '适用进口的 8 项数据通常须在装船前至少 24 小时申报。违规可能产生每次 5,000 美元约定赔偿金。',
+                   'en': 'Eight elements generally due 24 hours before loading. CBP may assess USD 5,000 per violation.'},
+    },
+    {
         'key': 'isf', 'label': '19 CFR § 113.62', 'issuer': {'zh': '美国海关与边境保护局', 'en': 'U.S. CBP'},
         'url': ECFR_113_62, 'checked': date(2026, 11, 25),
         'figure': {'zh': '装船前至少 24 小时申报；逾期每次违规定额赔偿金 $5,000',
@@ -26,16 +32,16 @@ SOURCES = (
     },
     {
         'key': 'dd', 'label': 'FMC final rule on D&D billing', 'issuer': {'zh': '美国联邦海事委员会', 'en': 'U.S. FMC'},
-        'url': FMC_DD, 'checked': date(2026, 11, 26),
+        'url': FMC_DD, 'checked': date(2026, 12, 20),
         'figure': {'zh': '账单须在最后一次收费后 30 个日历日内开出；至少 30 个日历日争议窗口',
                    'en': 'Invoices within 30 calendar days from when charges were last incurred; at least 30 calendar days to dispute'},
         'quote': 'within 30 calendar days from when charges were last incurred / at least 30 calendar days to make fee mitigation, refund, or waiver requests',
     },
     {
         'key': 'usc1592', 'label': '19 U.S.C. § 1592', 'issuer': {'zh': '美国法典', 'en': 'U.S. Code'},
-        'url': USC_1592, 'checked': date(2026, 11, 26),
-        'figure': {'zh': '重大过失：少缴税款的 4 倍；未影响税款征收时为货值的 40%',
-                   'en': 'Gross negligence: four times the lawful duties, or 40 percent of dutiable value'},
+        'url': USC_1592, 'checked': date(2026, 12, 20),
+        'figure': {'zh': '重大过失上限取国内价值和潜在税费损失四倍的较低者。未影响关税核定时上限为应税价值的 40%',
+                   'en': 'Gross negligence cap: lower of domestic value and four times potential loss, or 40 percent of dutiable value if duty assessment is unaffected'},
         'quote': 'four times the lawful duties, taxes, and fees / 40 percent of the dutiable value of the merchandise',
         'note': 'uscode.house.gov 与 govinfo 的条目地址本轮返回 404，暂用 Cornell LII 的美国法典全文。',
     },
@@ -64,6 +70,10 @@ VIDEO_TAG = 'harnessloop-v2.0'
 VIDEO_RELEASE = f'{MEDIA_RELEASES}/tag/{VIDEO_TAG}'
 
 OTHER_EXTERNAL = {
+    'https://www.cloudcomex.com/zh': 'example of freight email processing, Chinese guide',
+    'https://www.cloudcomex.com/': 'example of freight email processing, English guide',
+    'https://losangeles.trapac.com/appointment-policy/': 'Los Angeles terminal appointment and extension process',
+    'https://help.terminal49.com/articles/8676150765-estimated-last-free-day': 'estimated versus published last free day',
     'https://vercel.com/legal/privacy-policy': 'hosting privacy notice linked from the privacy page',
     'https://github.com/rsi-gear/gear': 'research reference, labelled as not a partnership',
     VIDEO_RELEASE: 'HarnessLoop freight walkthroughs with synthetic shipment data',

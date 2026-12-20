@@ -1,55 +1,147 @@
-"""Visible, bilingual answers and matching machine-readable entities."""
+"""Visible bilingual answers and structured data drawn from the same content."""
 import json
 from html import escape
-from freight_page import STANDARD_PRICE
-ORIGIN='https://harnessloop.ai'
-FAQ={
-'zh':[
-('这个助手装在哪里运行？','安装在你自己选定的电脑或工作站上，本地台账保留在你指定的环境；如使用云模型或外部渠道，哪些信息可以传出须事先约定。需要我方远程支持时，先经你临时授权，操作记录保留。'),
-('AI 会不会自己发邮件、自己改单？','不会。对外动作默认只生成草稿，经你审批后才执行。不确定的信息会被标出，不会被猜成答案。'),
-('用哪个模型？账号由谁提供？','我们与主流桌面 Agent 运行时配合使用，模型账号由你自备，用量与费用你自己可见、可控。'),
-('ISF 与报关由你们代申报吗？','不代申报。ISF 与报关须经持牌报关行和 ABI/ACE 通道（美国海关与边境保护局要求）。我们做草拟、核对与期限看护。'),
-('需要什么设备？','一台普通办公电脑或工作站即可，不需要服务器机房。具体配置在评估任务后确认。'),
-('怎么收费？',f'进口货代晨报标准版一次性交付价为 {STANDARD_PRICE}，覆盖一处办公室的一台工作电脑。其他工作流程按任务和验收范围单独报价。我们提供年度维保，不按席位收费。'),
-('出错了怎么办？','每台部署保留运行日志与复核记录，问题优先修复；支持方式与响应约定在合作时写入范围。'),
-('和 SaaS 工具有什么不同？','运行位置由你选择，流程按你的作业规范配置。外部系统、数据权限和需要人确认的步骤先约定清楚。'),
-('多长时间能上线？','约定样本验证通过后，部署通常两周内完成（不含影子运行期）。具体时间以任务评估为准。'),
-('你们是谁？','HarnessLoop 以单人公司（OPC）的方式运作，你直接与运营它的人沟通。我们建议从一个具体任务开始合作：contact@harnessloop.ai。')],
-'en':[
-('Where does the assistant run?','On a computer or workstation you choose. Local run records stay in the environment you choose. Agree on what may be sent to any cloud model or external channel before setup. Remote support, if needed, happens only with your temporary authorization and is logged.'),
-('Will the AI send emails or change documents on its own?','No. External actions start as drafts and only go out after your approval. Missing or uncertain information is flagged, never guessed.'),
-('Which model do you use, and whose account?','We work with mainstream desktop agent runtimes. You bring your own model account, so usage and cost stay visible and under your control.'),
-('Do you file ISF or customs entries for us?','No. ISF and entry filing must go through licensed customs brokers and ABI/ACE (per U.S. CBP). We draft, check and watch deadlines.'),
-('What hardware do we need?','An ordinary office computer or workstation. No server room required. Exact requirements follow the task assessment.'),
-('How does pricing work?',f'The standard import freight morning brief costs {STANDARD_PRICE} for setup on one computer in one office. We quote other workflows after agreeing on the task and acceptance criteria. We offer annual maintenance, with no per-seat subscription.'),
-('What happens when something goes wrong?','Every deployment keeps run logs and review records, and issues are fixed as a priority. Support terms are agreed in scope.'),
-('How is this different from SaaS tools?','The workflow follows your operating procedures and runs in an environment you choose. Integrations, data permissions and human review are agreed up front.'),
-('How long does it take to go live?','After agreed sample verification, deployment typically takes about two weeks, excluding a shadow-running period. Final timing depends on the task assessment.'),
-('Who are you?','HarnessLoop is run as a one-person company (OPC), so you work directly with the person who runs it. We suggest starting with one concrete task: contact@harnessloop.ai.')]
-}
-def extend(pages,lang):
- en=lang=='en'
- title='Frequently asked questions' if en else '常见问题'
- body='<div class="wrap subhero"><span class="eyebrow">'+('Working with HarnessLoop' if en else '合作指南')+'</span><h1>'+title+'</h1><p class="lead">'+('Learn where the assistant runs, who reviews its work and what to expect from setup and pricing.' if en else '了解助手在哪里运行、谁来复核结果，以及部署和收费如何安排。')+'</p></div><section class="wrap hl-faq-list">'
- for i,(q,a) in enumerate(FAQ[lang]):
-  opened=' open' if i==0 else ''
-  body+=f'<details class="faq-question"{opened}><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
- base='/en/' if en else '/'
- body+='<p class="hl-faq-more"><a href="'+base+'how-it-works/">'+('See how it works' if en else '了解工作原理')+'</a> · <a href="'+base+'data-factory/">'+('See the synthetic data-factory demonstration' if en else '查看数据工厂合成演示')+'</a></p></section>'
- pages['faq']=(title,body)
- title,body=pages[''];pages['']=(('An AI Assistant of Your Own, Built Around Your Work' if en else '按你的业务定制的私有 AI 助手'),body)
- title,body=pages['how-it-works'];pages['how-it-works']=(('How an AI Agent Harness Works' if en else 'AI Agent Harness 工作原理与双闭环'),body)
 
-def structured(lang,slug,title,desc):
- base='/en/' if lang=='en' else '/';url=ORIGIN+('/zh/' if lang=='zh' and not slug else base+(slug+'/' if slug else ''))
- org={'@type':'Organization','@id':ORIGIN+'/#organization','name':'HarnessLoop','url':ORIGIN,'email':'contact@harnessloop.ai'}
- web={'@type':'WebSite','@id':ORIGIN+'/#website','url':ORIGIN,'name':'HarnessLoop','publisher':{'@id':org['@id']},'inLanguage':['zh-CN','en']}
- page={'@type':'FAQPage' if slug=='faq' else 'WebPage','@id':url+'#webpage','url':url,'name':title+' | HarnessLoop','description':desc,'inLanguage':'en' if lang=='en' else 'zh-CN','isPartOf':{'@id':web['@id']},'about':{'@id':org['@id']}}
- if slug=='freight-assistant':
-  from freight_page import PAGES
-  page['mainEntity']={'@type':'Service','@id':url+'#service','url':url,'name':PAGES[lang]['title'],
-    'description':desc,'provider':{'@id':org['@id']},
-    'offers':{'@type':'Offer','price':2500,'priceCurrency':'USD','url':url+'#freight-plan',
-      'name':'Import Morning Brief Standard' if lang=='en' else '进口晨报标准版'}}
- if slug=='faq':page['mainEntity']=[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ[lang]]
- return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':[org,web,page]},ensure_ascii=False).replace('<','\\u003c')+'</script>'
+from freight_guides import GUIDES, breadcrumb, guide_sources
+from freight_page import PAGES, STANDARD_PRICE, STANDARD_USD
+
+ORIGIN = 'https://harnessloop.ai'
+
+# Each topic has the same anchor in both languages. Links sit outside the answer.
+TOPICS = {
+    'service': (
+        ('HarnessLoop 能帮团队做什么？', 'HarnessLoop 为企业定制 AI 助手，接入你授权的系统，核对资料、标出异常并起草回复。比如货代团队可以每天收到一份按柜列出的待办晨报。关键操作仍由人批准。'),
+        ('What does HarnessLoop build?', 'HarnessLoop builds custom AI assistants that check records, flag exceptions and draft replies in the systems you approve. A freight team, for example, can start each day with a list of exceptions by container. People approve key actions.'),
+        ('solutions/', '查看业务示例', 'Explore workflow examples'),
+    ),
+    'pricing': (
+        ('怎么收费？', f'进口晨报标准版一次性收费 {STANDARD_PRICE}，包括一处办公室、一台电脑、一个进口晨报流程的安装、培训和五个当地工作日的并行核对。安装评估免费。第三方账号和订阅费用另计，其他流程单独报价。'),
+        ('How much does it cost?', f'The standard import morning brief costs {STANDARD_PRICE} once for one office, one workstation and one import workflow. Setup includes training and five local business days of parallel checks. Assessment is free. Third-party subscriptions are separate. Other workflows are quoted individually.'),
+        ('freight-assistant/#freight-plan', '查看标准版交付范围', 'See what the package includes'),
+    ),
+    'deployment': (
+        ('助手装在哪里？哪些数据会传到外部？', '助手安装在你选定的电脑或工作站，运行记录保存在指定环境。使用云模型或外部渠道前，双方先约定哪些信息可以传出。远程支持需要你的临时授权，并保留操作记录。'),
+        ('Where does it run and what data leaves my computer?', 'The assistant runs on a workstation you choose. Run records stay in the agreed environment. Before connecting any cloud model or external service, we agree on what data it may receive. Remote support requires your temporary permission and is logged.'),
+        ('solutions/#hl-local-run', '了解本地部署', 'Explore local setup'),
+    ),
+    'approval': (
+        ('AI 会自己发邮件或改单吗？', '对外操作默认停在草稿阶段，待你审批。缺失或不确定的信息会标出待核对。进口晨报标准版本身不含对外自动发信、放货或改单。'),
+        ('Will the assistant email customers or edit records on its own?', 'External actions start as drafts for your approval. Uncertain details are flagged for review. The standard import brief excludes outbound customer messaging, cargo release and changes to shipment records.'),
+        ('demo/#hl-demo-act-2', '试着复核一封草稿', 'Try reviewing a draft'),
+    ),
+    'model': (
+        ('用哪个模型？账号由谁提供？', '我们根据任务和桌面软件的兼容性选择模型。你使用自己的模型账号，可以查看用量和费用。'),
+        ('Which model do you use and who provides the account?', 'We select a model that fits the task and your desktop software. You use your own model account, so you can track usage and cost.'),
+        None,
+    ),
+    'filing': (
+        ('你们会代办 ISF 或报关申报吗？', '不代办。助手可以核对资料、准备草稿并提醒期限。具体申报方式请与你的报关专业人员确认。'),
+        ('Do you file ISF or customs entries for us?', 'No. The assistant can check information, prepare drafts and flag deadlines. Confirm filing arrangements with your customs specialist.'),
+        None,
+    ),
+    'equipment': (
+        ('需要什么设备？', '通常一台办公电脑或工作站即可。我们会在安装评估时确认具体配置、系统和权限要求。'),
+        ('What hardware do we need?', 'An office computer or workstation is usually enough. We confirm device requirements, software and permissions during the assessment.'),
+        None,
+    ),
+    'support': (
+        ('出错了怎么办？', '每次运行都留下日志和复核记录，方便追查来源。我们优先修复问题，并在合作时约定支持方式和响应时间。'),
+        ('What if something goes wrong?', 'Logs and review records help trace what happened. We prioritize fixes and agree on support and response times with you before setup.'),
+        ('how-it-works/', '了解如何验证和改进', 'See how we test changes'),
+    ),
+    'software': (
+        ('和 SaaS 工具有什么不同？', '你可以选择运行环境。我们按你的作业规范配置助手，事先约定系统连接、数据权限和人工复核步骤。我们提供年度维保，不按席位收费。'),
+        ('How does it differ from a SaaS subscription?', 'You choose the environment. We configure a workflow around your procedures, agree on integrations, access and human review, and offer annual maintenance without per-seat fees.'),
+        None,
+    ),
+    'timeline': (
+        ('多长时间能上线？', '约定样本验证通过后，部署通常在两周内完成，不含与原流程并行核对的时间。具体安排以任务评估为准。'),
+        ('How long does setup take?', 'Once we verify the agreed examples, installation typically takes about two weeks, excluding parallel testing with your existing process. Timing depends on the assessment.'),
+        ('freight-assistant/#freight-pilot', '查看进口晨报验收步骤', 'See how we verify the import brief'),
+    ),
+    'contact': (
+        ('我会和谁合作？', 'HarnessLoop 由一人运营，你直接与负责人合作。初次联系只需描述具体任务，无需发送客户资料、账号或真实单据。'),
+        ('Who will I work with?', 'HarnessLoop is a one-person business. You work directly with the owner. Start with a description of one task and leave out customer data, credentials and live documents.'),
+        ('contact/#contact-email', '联系 HarnessLoop', 'Contact HarnessLoop'),
+    ),
+}
+
+FAQ = {lang: [topic[i] for topic in TOPICS.values()] for i, lang in enumerate(('zh', 'en'))}
+
+
+def extend(pages, lang):
+    en = lang == 'en'
+    base = '/en/' if en else '/'
+    title = 'Frequently asked questions' if en else '常见问题'
+    label = 'Working with HarnessLoop' if en else '合作指南'
+    lead = ('Find out what the assistant does, how much setup costs and who controls your data.'
+            if en else '了解助手能做什么、如何收费，以及谁能访问你的数据。')
+    jump = ''.join(
+        f'<a href="#faq-{key}">{labels[en]}</a>'
+        for key, labels in (
+            ('pricing', ('报价', 'Pricing')), ('deployment', ('数据与部署', 'Data and setup')),
+            ('approval', ('审批', 'Approvals')), ('timeline', ('交付时间', 'Timeline'))
+        )
+    )
+    answers = []
+    for key, (zh_answer, en_answer, link) in TOPICS.items():
+        question, answer = en_answer if en else zh_answer
+        opened = ' open' if key == 'service' else ''
+        more = (f'<a class="answer-link" href="{base}{link[0]}">{link[1 + en]} <span aria-hidden="true">→</span></a>'
+                if link else '')
+        answers.append(f'<details class="faq-question" id="faq-{key}"{opened}>'
+                       f'<summary>{escape(question)}</summary><p>{escape(answer)}</p>{more}</details>')
+    pages['faq'] = (title, f'''<div class="wrap subhero">
+      <span class="eyebrow">{label}</span><h1>{title}</h1><p class="lead">{lead}</p>
+      <nav class="answer-nav" aria-label="{'Jump to a topic' if en else '按主题查看'}">{jump}</nav>
+    </div><section class="wrap hl-faq-list">{''.join(answers)}</section>''')
+
+
+def structured(lang, slug, title, desc, image):
+    en = lang == 'en'
+    path = ('/en/' if en else '/') + slug + '/' if slug else f'/{lang}/'
+    url = ORIGIN + path
+    org = {'@type': 'Organization', '@id': ORIGIN + '/#organization',
+           'name': 'HarnessLoop', 'url': ORIGIN, 'email': 'contact@harnessloop.ai'}
+    if not en:
+        org['alternateName'] = '哈洛智能'
+    provider = {'@id': org['@id']}
+    web = {'@type': 'WebSite', '@id': ORIGIN + '/#website', 'url': ORIGIN, 'name': 'HarnessLoop',
+           'publisher': provider, 'inLanguage': ['zh-CN', 'en']}
+    page = {
+        '@type': 'FAQPage' if slug == 'faq' else 'WebPage',
+        '@id': url + '#webpage', 'url': url, 'name': title + ' | HarnessLoop',
+        'description': desc, 'inLanguage': 'en' if en else 'zh-CN',
+        'isPartOf': {'@id': web['@id']}, 'about': provider, 'image': image,
+    }
+    if slug in ('', 'freight-assistant'):
+        service = {'@type': 'Service', '@id': url + '#service', 'url': url,
+                   'name': PAGES[lang]['title'] if slug else title,
+                   'description': desc, 'provider': provider}
+        if slug:
+            service['offers'] = {'@type': 'Offer', 'price': STANDARD_USD, 'priceCurrency': 'USD',
+                                 'url': url + '#freight-plan',
+                                 'name': 'Import Morning Brief Standard' if en else '进口晨报标准版'}
+        page['mainEntity'] = service
+    elif slug in GUIDES:
+        headline, direct = GUIDES[slug][lang][:2]
+        page['mainEntity'] = {
+            '@type': 'Article', '@id': url + '#article', 'headline': headline, 'description': direct,
+            'mainEntityOfPage': {'@id': page['@id']}, 'inLanguage': page['inLanguage'],
+            'author': provider, 'publisher': provider, 'image': image,
+            'citation': [href for _, href in guide_sources(slug, lang)],
+        }
+        page['breadcrumb'] = {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': ORIGIN + href, 'name': label}
+                                for i, (label, href) in enumerate(breadcrumb(slug, lang), start=1)],
+        }
+    elif slug == 'faq':
+        page['mainEntity'] = [
+            {'@type': 'Question', 'url': url + '#faq-' + key, 'name': q,
+             'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+            for key, (q, a) in zip(TOPICS, FAQ[lang])
+        ]
+    graph = {'@context': 'https://schema.org', '@graph': [org, web, page]}
+    data = json.dumps(graph, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    return f'<script type="application/ld+json">{data}</script>'

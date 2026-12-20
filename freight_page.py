@@ -2,13 +2,14 @@
 from html import escape
 from freight_workflow import walkthrough
 
-STANDARD_PRICE = 'US$2,500'
+STANDARD_USD = 2500
+STANDARD_PRICE = f'US${STANDARD_USD:,}'
 
 PAGES = {
     'zh': {
         'title': '货代智能助手',
-        'hero': '哪一柜有变动，哪些还没确认，下一步谁来跟？',
-        'lead': '面向国际货代操作和客服团队的货代流程自动化。把业务邮箱里的变更与货运台账按票、按柜对照，标出免堆截止冲突和需要人工确认的事项。',
+        'hero': '每天一份晨报，看清哪一柜需要跟进。',
+        'lead': '助手把业务邮件与货运台账逐柜核对，列出有冲突的日期、原始凭据和下一步负责人。派车和放货由你的团队决定。',
         'cta': '查看标准版与价格',
         'short_price': '标准版 · 一次性',
         'sample': '查看晨报样例（PDF）',
@@ -25,9 +26,9 @@ PAGES = {
             ('报告可回查、可交接','保留来源和报告版本。正式配置后可投递到约定的 Outlook 或 Teams，负责人不用翻回所有邮件。'),
         ),
         'offer_label': '进口晨报标准版',
-        'offer_title': '把进口晨报交付给一支团队',
+        'offer_title': '标准版包含哪些服务？',
         'offer_payment': '一次性项目价',
-        'offer_intro': '这是安装和交付套餐，不是一次性的样本报告。适合一支仍要每天对照货运台账和改期邮件的进口操作组。',
+        'offer_intro': '我们为一支进口操作团队安装助手，配置每天的晨报流程，再和人工清单逐项核对。',
         'included': (
             '一处办公室 · 一台工作电脑 · 一个进口晨报流程',
             '在客户电脑安装助手，配置一份标准台账导出、一处授权业务邮箱或邮件导出。',
@@ -50,8 +51,8 @@ PAGES = {
     },
     'en': {
         'title': 'AI Assistant for Freight Forwarders',
-        'hero': 'See which container changed, what is unconfirmed, and who checks next.',
-        'lead': 'Freight forwarding workflow automation for operations and customer service teams. Match updates from your business inbox to existing shipments, flag conflicting deadlines, and show who needs to check them.',
+        'hero': 'Start each day with the containers that need attention.',
+        'lead': 'Your morning brief matches emails to shipment records. For each container, see conflicting dates, the evidence and who needs to act. Your team decides when to dispatch.',
         'cta': 'See package & price',
         'short_price': 'Standard package · one-time',
         'sample': 'View a full sample brief (PDF)',
@@ -68,9 +69,9 @@ PAGES = {
             ('Trace the report and hand it off','Keep sources and report versions. Once configured, deliver to the agreed Outlook or Teams channel without asking the lead to dig through every thread.'),
         ),
         'offer_label': 'IMPORT MORNING BRIEF · STANDARD',
-        'offer_title': 'One import desk, set up and verified',
+        'offer_title': 'What’s included in the standard package?',
         'offer_payment': 'one-time package price',
-        'offer_intro': 'A working installation, not a one-off sample report. For an import team that still checks shipment records against change emails every morning.',
+        'offer_intro': 'We install the assistant for one import team, configure the daily brief and compare it with your manual checklist.',
         'included': (
             'One office, one workstation, and one import morning-brief workflow.',
             'Local assistant setup using one standard shipment export and one approved mailbox or mail export.',
@@ -99,13 +100,13 @@ FREIGHT_FAQ = {
         ('它是新的货代软件吗？', '不是新的货代管理系统。助手使用你授权的台账导出和业务邮箱处理待办，原系统继续保留正式记录。'),
         ('只做进口吗？', '现有标准版先交付一条进口操作流程。出口跟单、报价、订舱或客服自动回复可以讨论，但不属于现成套餐。'),
         ('能和 Outlook 或 Teams 一起用吗？', '可评估经授权的 Outlook 邮箱或邮件导出；管理员授权并测试通过后，可配置一处 Outlook 或 Teams 内部投递。未接通的系统不会假装已读取。'),
-        ('US$2,500 包括什么？', '一次性安装交付：一处办公室、一台工作电脑、一条进口晨报工作流，包含操作交接及五个当地工作日并行核对。评估不收费，外部账户和订阅不包含。'),
+        (f'{STANDARD_PRICE} 包括什么？', '一次性安装交付：一处办公室、一台工作电脑、一条进口晨报工作流，包含操作交接及五个当地工作日并行核对。评估不收费，外部账户和订阅不包含。'),
     ),
     'en': (
         ('Does it replace our freight forwarding software?', 'No. It works from approved shipment exports and business email. Your current freight software remains the system of record.'),
         ('Is it for imports only?', 'The current standard package covers one import operations workflow. Export follow-up, quoting, booking and automated customer replies may be discussed, but are not included.'),
         ('Can we use Outlook or Teams?', 'We assess access to one approved Outlook inbox or a mail export. One internal Outlook or Teams destination can be set up after permission and delivery checks. Unconnected sources are never represented as read.'),
-        ('What does US$2,500 cover?', 'One-time setup for one office, one workstation and one import morning brief, plus handover and five local business days of parallel checks. Assessment is free. Third-party accounts and subscriptions are not included.'),
+        (f'What does {STANDARD_PRICE} cover?', 'One-time setup for one office, one workstation and one import morning brief, plus handover and five local business days of parallel checks. Assessment is free. Third-party accounts and subscriptions are not included.'),
     ),
 }
 
@@ -133,7 +134,7 @@ def add_freight(pages, lang):
     en = lang == 'en'
     faq_title = 'Questions freight teams ask' if en else '货代团队常问的问题'
     faq = ''.join(f'<details class="hl-freight-faq-item"><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in FREIGHT_FAQ[lang])
-    scope = ('The demonstrable standard package covers import operations. Export, quoting and other workflows are assessed separately.' if en else '当前标准版可演示、可评估的是进口操作流程。出口、询报价及其他流程另行评估。')
+    scope = ('The standard package covers imports. Exports and quotes are assessed separately.' if en else '标准版适用于进口操作。出口、询报价等流程另行评估。')
     guides = _guides(base, lang)
     included = ''.join(f'<li>{escape(item)}</li>' for item in c['included'])
     pages['freight-assistant'] = (c['title'], f'''<div class="hl-solutions hl-freight-product">

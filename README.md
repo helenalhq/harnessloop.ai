@@ -12,7 +12,7 @@ npm test                  # routes, demo, motion, release policy, SEO and source
 npm run build:production  # explicit local production build
 ```
 
-`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). There are 9 pages per language: home, demo, solutions, how-it-works, data-factory, research, contact, privacy and FAQ. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
+`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). Each language has 12 canonical pages including the freight assistant and two operations guides. The freight offer lives in `freight_page.py` and the guide copy, heading anchors and references in `freight_guides.py`. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
 
 ### Indexing boundaries
 
@@ -53,6 +53,12 @@ Vercel's build environment must provide Python 3. Verify the actual build log an
 - Motion has pause, manual steps, reduced-motion support and visibility suspension. Cards fade in once on scroll (`motion.js`), only when the visitor has not asked for reduced motion; everything is visible without JavaScript and in print. The mobile menu closes with Escape or an outside click.
 - Typography is self-hosted: Instrument Sans and Instrument Serif (SIL Open Font License, see `dist/assets/fonts/`).
 - A static explanatory fallback is supplied when JavaScript is unavailable.
+
+## Search and downloadable assets
+
+The visible questions and JSON-LD use the same topics in `seo.py`. Keep the topic keys stable to preserve links across locales. Changing the package price starts in `freight_page.py`. Update the visible scope wherever the package is mentioned. Run `npm test` to check reciprocal language links, in-page destinations, title and description parity, external sources and examples.
+
+The site serves prebuilt images and two sample PDFs. When editing page titles in `release.py` or the sample in `tools/render-media.cjs`, regenerate them with `node tools/render-media.cjs` from a developer environment with Playwright, Chrome and PingFang SC or Noto Sans CJK SC available. Inspect both A4 samples and the 1200 × 630 share images under `dist/assets/share`. Rendering needs no external service and adds no dependencies to deployment.
 
 ## Release verification (2026-11-26)
 

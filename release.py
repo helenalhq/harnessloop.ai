@@ -2,36 +2,38 @@
 from html import escape
 import os
 from intake import ENABLED as INTAKE_ENABLED
+from freight_page import STANDARD_PRICE
+from freight_guides import GUIDES
 ORIGIN='https://harnessloop.ai'
 # Vercel context is authoritative: a Preview must never inherit a production override.
 PRODUCTION=(os.environ.get('VERCEL_ENV')=='production') if 'VERCEL_ENV' in os.environ else os.environ.get('SITE_ENV')=='production'
 DESCRIPTIONS={
- '':['哈洛智能为企业定制 AI 助手，对接现有系统、跑通业务流程并部署到约定环境。人工复核关键操作，版本改进先验证再上线。','Custom AI assistant development and workflow automation. Connect existing systems, test one workflow, and deploy with human review and verified updates.'],
- 'how-it-works':['了解 HarnessLoop 的运行环与改进环：明确权限、保留证据、验证候选版本，再决定发布。','Explore execution and improvement loops: scoped permissions, traceable evidence, independent validation and controlled releases.'],
- 'data-factory':['通过合成采购示例，了解资料抽取、来源定位、质量检查和候选改进如何组成数据与知识工厂。','A synthetic procurement example shows how extraction, source evidence, quality checks and candidate improvements form a data factory.'],
+ '':['哈洛智能为企业定制 AI 助手，在现有系统中核对资料、标出异常、起草回信。查看货代晨报和医学文献复核示例，了解本地部署和人工审批。','HarnessLoop builds custom AI assistants for your existing tools. See how teams check shipment records, review research and approve draft replies.'],
+ 'how-it-works':['了解 AI 助手如何按授权使用工具、引用来源和请求复核，以及为什么每次改动都要经过独立测试和人工批准。','Learn how an AI assistant uses approved tools, records evidence and asks for review. See why changes are tested separately before release.'],
+ 'data-factory':['采购单上的“15 个工作日”被读成了“15 天”。切换提取、检查和修正三个步骤，看助手如何根据原文发现错误。','See why a purchase order due in 15 business days was read as 15 days. Try the extraction, evidence check and correction steps in this interactive example.'],
  'demo':['用合成晨报找出待跟进的货物，编辑或审批回信，再查看复核记录。所有操作仅在当前页面生效。','Find the shipment that needs attention, review its draft reply and inspect the review history. This synthetic demo runs in your browser.'],
  'solutions':['了解企业 AI 助手如何对接系统、设置人工复核并通过样例验收。货代与医学文献是两种应用示例。','See how HarnessLoop scopes, integrates, tests, and deploys a custom AI assistant. Freight and medical literature illustrate two different workflows.'],
- 'freight-assistant':['哈洛智能为国际货代团队提供 AI 智能助手。连接已授权的货运台账和业务邮箱，按票归集邮件、提示异常与待核对事项。进口流程标准版 US$2,500。','AI assistant for freight forwarders. Match shipment emails to records, flag exceptions, and prepare handoffs. One import workflow installed for US$2,500.'],
+ 'freight-assistant':[f'货代智能助手逐柜核对邮件和台账，标出免堆截止冲突与放行状态。进口晨报标准版一次性 {STANDARD_PRICE}，含一台电脑的安装、培训与五个工作日的并行核对。',f'Match freight emails to shipment records and flag conflicting deadlines by container. The {STANDARD_PRICE} import brief includes setup on one workstation and training.'],
  'freight-email-automation':['货代邮件怎么归票？用 Outlook 邮件和货运台账核对票号、提单号与箱号，保留邮件来源，歧义交人工。','A freight email automation checklist: match Outlook messages to shipment, bill of lading and container IDs while keeping uncertain matches for review.'],
  'shipment-exception-management':['货代异常跟进指南：台账和邮件的免堆截止不同，先核对同柜同节点，再保留两条证据、派给负责人。','Shipment exception management for ocean freight: verify the last free day (LFD), carrier hold and pickup appointment before dispatch.'],
- 'research':['HarnessLoop 实践笔记：双闭环设计、失败分类、独立评测与可追溯的版本改进。','HarnessLoop design notes on dual loops, failure classification, independent evaluation and traceable version improvement.'],
+ 'research':['如何判断 AI 助手有没有进步？阅读 HarnessLoop 关于版本管理、错误定位和独立测试的设计笔记，以及货代邮件和异常跟进指南。','Read HarnessLoop field notes on testing AI assistants, diagnosing errors and approving changes. Explore practical guides to freight email and exception handling.'],
  'contact':['联系 HarnessLoop，讨论业务任务与验收标准。使用本地简报工具整理需求，再由你选择是否发送邮件。','Discuss your business task and acceptance criteria with HarnessLoop. Prepare a brief locally and choose whether to email it.'],
- 'faq':['关于本地运行、数据边界、申报合规、收费与交付的常见问题。','Local operation, data boundaries, filing compliance, pricing and delivery: questions and answers.'],
- 'privacy':['了解 HarnessLoop 网站的本地简报、语言偏好、托管访问日志与邮件联系的数据处理范围。','Learn about local briefs, language preferences, hosting access logs and email contact on the HarnessLoop website.']}
+ 'faq':['企业 AI 助手怎么收费，需要哪些设备，数据是否传到外部？查看进口晨报标准版的价格、交付时间、人工审批和支持方式。','Find answers about custom AI assistant pricing, installation, data access and human review, including what the import morning brief package covers.'],
+ 'privacy':['了解 HarnessLoop 网站如何处理本地简报、托管日志、视频播放请求和联系邮件。','Learn about local drafts, hosting logs, video playback and email contact on the HarnessLoop website.']}
 # Search-result titles, [Chinese, English]. They name the page's subject, not only its nav label.
 TITLES={
- '':['企业 AI 智能助手定制与工作流自动化','Custom AI Assistant Development & Workflow Automation'],
- 'demo':['货代交互演示：晨报、回复草稿与复核记录','Interactive Freight Demo: Morning Brief, Reply Draft and Review History'],
+ '':['企业 AI 助手定制与工作流自动化','Custom AI Assistants for Business Workflows'],
+ 'demo':['货代交互演示：晨报、回复草稿与复核记录','Interactive Freight Demo – Review a Draft Reply'],
  'solutions':['企业 AI 助手如何落地：对接、验证与部署','How We Build and Deploy Custom AI Assistants'],
- 'how-it-works':['工作原理：运行环与改进环','How It Works: Run Loop and Improvement Loop'],
- 'data-factory':['数据与知识工厂：合成示例演示','Data & Knowledge Factory: Synthetic Demo'],
- 'freight-assistant':['货代智能助手｜货代流程自动化与异常跟进','AI Assistant for Freight Forwarders: Email & Deadline Checks'],
+ 'how-it-works':['AI 助手的工作原理与人工审批','How AI Assistants Work and Who Approves Changes'],
+ 'data-factory':['采购单数据提取与原文核对演示','Purchase Order Data Extraction Demo'],
+ 'freight-assistant':['货代智能助手与进口异常跟进','AI Assistant for Freight Forwarders'],
  'freight-email-automation':['货代邮件自动化：Outlook 邮件归票','Freight Email Automation: Match Outlook to Shipments'],
  'shipment-exception-management':['海运异常跟进：免堆截止（LFD）与放行核对','Shipment Exception Management: Last Free Day (LFD) Conflicts'],
- 'research':['实践笔记：设计方法与证据','Field Notes: Design Methods and Evidence'],
- 'contact':['联系合作','Contact HarnessLoop'],
+ 'research':['AI 助手评测与改进实践笔记','Field Notes on Testing AI Assistants'],
+ 'contact':['联系合作，讨论企业 AI 助手需求','Contact Us About a Custom AI Assistant'],
  'privacy':['隐私说明','Privacy Notice'],
- 'faq':['常见问题：本地运行、收费与交付','FAQ: Local Operation, Pricing and Delivery']}
+ 'faq':['常见问题：本地运行、收费与交付','AI Assistant FAQ – Pricing, Setup and Data Access']}
 def privacy(en):
  if en:return '''<div class="wrap subhero"><span class="eyebrow">PRIVACY</span><h1>How we handle your information</h1><p class="micro">Updated 15 December 2026</p><h2>What this website does</h2><p class="lead">HarnessLoop is an informational website with synthetic demonstrations. It has no user accounts, payment processing or file uploads. Service scope and data handling for a client project are agreed separately before any project data is provided.</p><h2>A brief stays in your browser</h2><p>The brief tool generates text in the current page. It does not submit your input to a server, save it in cookies or local storage, or retain it after refresh or a language switch. Copying uses your browser clipboard. The email link opens your mail application with a draft; you decide whether to send it.</p><h2>Local storage and hosting</h2><p>This website stores nothing in your browser: no cookies and no local storage. Chinese and English pages have stable URLs; use the language link in the header to switch, and in-site links keep your language. This website does not include analytics trackers, advertising scripts, third-party fonts or an external form service. Hosting providers may process network and request information to serve and secure the website. For Vercel’s practices, see <a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">Vercel’s privacy notice</a>.</p><h2>The demo video</h2><p>The home page loads the cover image from this site. When you play the video or follow the GitHub link, your browser connects to GitHub, which receives your IP address as part of the request.</p><h2>When you email</h2><p>Messages you choose to send to contact@harnessloop.ai pass through email providers and are available to the recipient to review and respond to your enquiry. Email is separate from the local brief tool. Please do not send medical records, personal sensitive information, credentials or confidential client data. Agree a suitable data-sharing process before supplying project materials.</p><h2>Questions and requests</h2><p>For questions about this website or information you have sent, contact <a href="mailto:contact@harnessloop.ai">contact@harnessloop.ai</a>. Include only the information needed to identify your enquiry.</p></div>'''
  return '''<div class="wrap subhero"><span class="eyebrow">隐私说明</span><h1>我们如何处理你的信息</h1><p class="micro">更新于 2026 年 12 月 15 日</p><h2>本站的范围</h2><p class="lead">HarnessLoop 是业务介绍与合成演示网站，不提供用户账号、支付或文件上传。客户项目的服务范围与数据处理方式，应在提供项目数据前另行约定。</p><h2>简报只在浏览器中生成</h2><p>简报工具在当前页面中生成文字，不向服务器提交输入，不写入 Cookie 或本地存储，刷新或切换语言后不保留。复制功能使用浏览器剪贴板。邮件链接会在邮件客户端中打开草稿，是否发送由你决定。</p><h2>本地存储与托管</h2><p>本站不在你的浏览器中保存任何数据：没有 Cookie，也没有本地存储。中英文页面各有固定网址，通过页首语言链接切换，站内链接会保持你的语言。本站没有接入分析追踪、广告脚本、第三方字体或外部表单服务。托管服务商可能为提供网站和保障安全处理网络及访问请求信息。Vercel 的处理方式见其<a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">隐私说明</a>。</p><h2>关于演示视频</h2><p>首页只从本站加载视频封面。点击播放或打开下方的 GitHub 链接时，浏览器会向 GitHub 发起请求，GitHub 会接收到你的 IP 地址。</p><h2>当你主动发送邮件</h2><p>主动发送到 contact@harnessloop.ai 的邮件会经过邮件服务商处理，收件方可阅读并用于了解和回复你的咨询。这与本地简报工具是不同的处理过程。请勿发送病历、个人敏感信息、密码或客户机密；提供项目资料前，请先约定适当的数据交换方式。</p><h2>问题与请求</h2><p>如对本站或已发送的信息有疑问，请联系 <a href="mailto:contact@harnessloop.ai">contact@harnessloop.ai</a>，仅提供定位咨询所需的信息。</p></div>'''
@@ -49,7 +51,7 @@ def prepare(body,slug,en):
   intro_start=body.index('<div class="box"><h3>')
   form_start=body.index('<form class="form" id="brief-form">',intro_start)
   body=body[:intro_start]+f'<div class="box"><p class="brief-intro">{limit}</p>'+body[form_start:]
-  body=body.replace('<form class="form" id="brief-form">','<div class="form" id="brief-form" role="group" aria-label="'+('Local brief tool' if en else '本地简报工具')+'">').replace('</form>','</div>')
+  body=body.replace('<form class="form" id="brief-form">','<div class="form" id="brief-form" hidden role="group" aria-label="'+('Local brief tool' if en else '本地简报工具')+'">').replace('</form>','</div>')
   body=body.replace('type="submit"','type="button" id="generate-brief"')
   body=body.replace('name="task"','name="task" autocomplete="off"').replace('name="pain"','name="pain" autocomplete="off"').replace('name="criteria"','name="criteria" autocomplete="off"')
   body+='<noscript><p class="wrap notice">'+('JavaScript is unavailable. The brief tool is disabled; use the email address above to contact us. Nothing entered here is submitted.' if en else 'JavaScript 不可用，简报工具无法运行。请使用上方邮箱联系；这里填写的内容不会提交。')+'</p></noscript>'
@@ -61,6 +63,8 @@ def metadata(lang,slug,title):
  path='/zh/' if lang=='zh' and not slug else ('/en/' if lang=='en' else '/')+(slug+'/' if slug else '')
  zh=ORIGIN+'/'+(slug+'/' if slug else 'zh/');en=ORIGIN+'/en/'+(slug+'/' if slug else '')
  desc=DESCRIPTIONS[slug][lang=='en'];url=ORIGIN+path
- share=ORIGIN+('/assets/social-zh.png' if lang=='zh' else '/assets/social.png');alt='HarnessLoop 私有 AI 助手。AI 写初稿，你做决定。' if lang=='zh' else 'HarnessLoop private AI assistants. AI drafts. You decide.'
+ share=f"{ORIGIN}/assets/share/{slug or 'home'}-{lang}.jpg"
+ alt=escape('HarnessLoop · '+title)
+ kind='article' if slug in GUIDES else 'website'
  from seo import structured
- return desc, structured(lang,slug,title,desc)+f'''<link rel="canonical" href="{url}"><link rel="alternate" hreflang="zh-CN" href="{zh}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="x-default" href="{en}"><meta property="og:type" content="website"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="{escape(title)} | HarnessLoop"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{'en_US' if lang=='en' else 'zh_CN'}"><meta property="og:image" content="{share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}"><meta name="twitter:image" content="{share}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)} | HarnessLoop"><meta name="twitter:description" content="{escape(desc)}">'''
+ return desc, structured(lang,slug,title,desc,share)+f'''<link rel="canonical" href="{url}"><link rel="alternate" hreflang="zh-CN" href="{zh}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="x-default" href="{en}"><meta property="og:type" content="{kind}"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="{escape(title)} | HarnessLoop"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{'en_US' if lang=='en' else 'zh_CN'}"><meta property="og:image" content="{share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}"><meta name="twitter:image" content="{share}"><meta name="twitter:image:alt" content="{alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)} | HarnessLoop"><meta name="twitter:description" content="{escape(desc)}">'''
