@@ -13,7 +13,7 @@ document.addEventListener('focusin',event=>{
 // Preserve the destination section across languages without copying query data or input.
 const switcher=document.querySelector('a.language');
 if(switcher){
-  const shared=/^#(?:freight-(?:assessment|plan|preview|pilot)|contact-email|walkthrough|hl-home-(?:solutions|method)|hl-freight-workflow|hl-demo-act-[123]|hl-sample-(?:medical|freight)|faq-[a-z-]+|guide-[a-z-]+|note-[a-z-]+)$/;
+  const shared=/^#(?:architecture|freight-(?:assessment|plan|preview|pilot)|contact-email|walkthrough|hl-home-(?:solutions|method)|hl-freight-workflow|hl-demo-act-[123]|hl-sample-(?:medical|freight)|faq-[a-z-]+|guide-[a-z-]+|note-[a-z-]+)$/;
   const updateSwitch=()=>{
     const hash=location.hash;
     const anchor=shared.test(hash) && document.getElementById(hash.slice(1));

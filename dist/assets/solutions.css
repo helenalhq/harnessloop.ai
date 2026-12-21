@@ -36,7 +36,6 @@ html[lang^="zh"] .hl-solutions-hero h1,[lang^="zh"] .hl-solutions-hero h1 {lette
 .hl-workflow {padding:23px;border:1px solid #a07b6a;border-radius:16px;background:#30201cea;box-shadow:0 22px 80px #1d100b80}
 .hl-workflow figcaption {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px 17px;padding:0 0 17px;color:#fff4e9;border-bottom:1px solid #6c5044}
 .hl-workflow figcaption strong {font-size:1.04rem}
-.hl-workflow figcaption span {font-size:.72rem;color:#f4cdb9;border:1px solid #9f7667;border-radius:99px;padding:4px 8px}
 .hl-workflow ol {display:grid;gap:16px;margin-top:16px}
 .hl-workflow-step {display:grid;grid-template-columns:41px minmax(0,1fr);gap:13px;align-items:center;isolation:isolate;position:relative;background:#3c2a24;border:1px solid #7e5e50;border-radius:9px;padding:11px 13px;min-height:70px;color:#fff8f0}
 .hl-workflow-step:not(:last-child):after {content:"";position:absolute;width:1px;background:#d69e83;height:17px;bottom:-17px;left:34px}

@@ -1,4 +1,7 @@
 """Revision 3: a focused systems-engineering identity, bilingual by design."""
+from architecture import architecture
+
+
 def system(en=False):
  t = ['ILLUSTRATIVE RUN / NOT LIVE','A system that learns from the work.','Source document','Delivery: 15 business days','Current harness','Candidate harness','Extract','Evaluate','Propose','Validate','Promote','Pause animation','Next step','A controlled loop. Not unchecked change.','Synthetic example · Release requires approval.'] if en else ['流程演示 / 非实时运行','让下一次执行，有据可改。','原始资料','交货时间：15 个工作日','当前 Harness','候选 Harness','执行','评测','提议','验证','晋级','暂停演示','下一步','形成改进闭环，而不是放任修改。','合成示例 · 正式发布需要批准。']
  steps=''.join(f'<button type="button" class="cycle-step" data-cycle-step="{i}" aria-pressed="{str(i==0).lower()}"><span>0{i+1}</span>{t[6+i]}</button>' for i in range(5))
@@ -42,7 +45,7 @@ def dual_loop(en=False):
 
 def enhance(pages, en=False):
  title,body=pages['how-it-works']
- pages['how-it-works']=(title,body.replace('<div data-dual-loop></div>',dual_loop(en)))
+ pages['how-it-works']=(title,architecture('en' if en else 'zh', primary=True)+dual_loop(en)+body)
  if '' not in pages:  # the home body is built by business.home_body; keep the home route first
   rest=dict(pages);pages.clear();pages['']=('', '');pages.update(rest)
  title,body=pages['contact']

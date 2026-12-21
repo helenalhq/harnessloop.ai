@@ -9,8 +9,28 @@ for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, me
 ]) {
   const local = path => readFileSync(`dist${path}index.html`, 'utf8');
   const home = local(homePath);
+  const lang = homePath === '/en/' ? 'en' : 'zh';
+  const how = (lang === 'en' ? '/en/' : '/') + 'how-it-works/';
+  const download = '/assets/harnessloop-architecture-' + lang + '.png';
+  for (const [page, titleTag] of [[home, 'h2'], [local(how), 'h1']]) {
+    assert.equal((page.match(/<h1\b/g) || []).length, 1);
+    assert.equal((page.match(/id="architecture"/g) || []).length, 1);
+    assert.ok(page.includes(`<${titleTag} id="arch-title">`));
+    assert.ok(page.includes('href="/assets/architecture.css"'));
+    const diagram = page.split('id="architecture"')[1].split('</section>')[0];
+    for (const side of ['inputs', 'outputs']) {
+      const list = diagram.split('class="arch-ports arch-' + side + '"')[1].split('</ul>')[0];
+      assert.equal((list.match(/<li\b/g) || []).length, 3);
+    }
+    assert.ok(diagram.includes('DeepSeek Harness <span>' + (lang === 'en' ? 'or' : '或') + '</span> Codex'));
+    assert.ok(diagram.includes(`href="${download}" download`));
+  }
+  const image = readFileSync('dist' + download);
+  assert.equal(image.toString('hex', 0, 8), '89504e470d0a1a0a');
+  assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [2880, 1620]);
   assert.ok(home.includes(`href="${solutionPath}"`), `Missing Solutions navigation from ${homePath}`);
   const html = local(solutionPath);
+  assert.ok(html.includes(`href="${how}#architecture"`));
   assert.ok(html.includes(homePath === '/en/' ? 'Show us the work. We connect approved systems and deliver an assistant that runs and improves with feedback.' : '你描述业务，我们接通获准的系统，交付能运行、能持续改进的助手。'));
   assert.ok(html.includes(`<h1 id="hl-solutions-title">${heading}</h1>`));
   assert.ok(html.includes(`<h3>${freight}</h3>`));
@@ -145,6 +165,32 @@ for(const lang of ['', 'en/']) {
 assert.match(app,/encodeURIComponent/);assert.ok(!app.includes("state:'good'"));console.log('PASS: bilingual mailto, local email draft, tab relationships, no unverified success status.');
 
 const config=JSON.parse(readFileSync('vercel.json','utf8'));assert.ok(config.redirects.some(r=>r.source==='/'&&r.destination==='/en/'));
+assert.equal(config.headers[0].headers.find(h=>h.key==='Referrer-Policy').value, 'strict-origin');
+// A local production build must not count test visits. Only canonical pages may report.
+const analytics = readFileSync('dist/assets/analytics.js','utf8');
+for (const origin of ['http://127.0.0.1:4186', 'https://test.vercel.app', 'https://harnessloop.ai']) {
+  const canonical = 'https://harnessloop.ai/en/contact/';
+  const requests = [];
+  const window = {};
+  const document = {
+    querySelector: selector => selector === 'link[rel="canonical"]' ? {href:canonical} : null,
+    createElement: tag => ({tag}),
+    head: {appendChild: script => requests.push(script.src)}
+  };
+  const location = {origin, href:origin+'/en/contact/?email=private#brief'};
+  vm.runInNewContext(analytics,{window,document,location,URL});
+  if(origin !== 'https://harnessloop.ai') {
+    assert.deepEqual(requests, []);
+    assert.equal(window.va, undefined);
+    continue;
+  }
+  assert.deepEqual(requests, ['/_vercel/insights/script.js']);
+  const [[hook, filter]] = window.vaq;
+  assert.equal(hook, 'beforeSend');
+  assert.equal(filter({type:'pageview',url:location.href}).url, canonical);
+  assert.equal(filter({type:'event',url:location.href,payload:{name:'brief'}}), null);
+}
+console.log('PASS: Web Analytics on the canonical origin only, clean page URLs and no custom events.');
 assert.ok(config.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value.includes('media-src https://github.com https://*.githubusercontent.com;'),'Allow GitHub releases and their download redirects');
 assert.match(readFileSync('dist/zh/index.html','utf8'),/canonical" href="https:\/\/harnessloop.ai\/zh\/"/);
 assert.match(readFileSync('dist/en/contact/index.html','utf8'),/The email link opens a draft in your mail app; you review and send it\./);

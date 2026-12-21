@@ -16,7 +16,7 @@ COPY = {
         'anchors': ('货代智能助手', '医学文献简报'),
         'industries': ('货运代理', '医学研究与情报'),
         'alts': ('集装箱与起重机组成的港口作业场景', '桌面上的研究资料与阅读笔记'),
-        'diagram': ('本地工作流', '方案示意', (
+        'diagram': ('本地工作流', '看架构图', (
             ('授权资料', '你允许访问的信息和工具'),
             ('你的助手', '在你配置的电脑或工作站运行'),
             ('待复核结果', '简报或草稿，并附来源依据'),
@@ -71,7 +71,7 @@ COPY = {
         'anchors': ('Freight Forwarding Assistant', 'Medical literature brief'),
         'industries': ('FREIGHT FORWARDING', 'MEDICAL RESEARCH & INTELLIGENCE'),
         'alts': ('Container terminal with cranes and cargo containers', 'Research papers and reading notes laid out on a desk'),
-        'diagram': ('Local workflow', 'Illustrated workflow', (
+        'diagram': ('Local workflow', 'View architecture', (
             ('Authorized sources', 'Information and tools you approve'),
             ('Your assistant', 'Runs on your configured computer or workstation'),
             ('Output for review', 'A brief or draft with source evidence'),
@@ -201,7 +201,7 @@ def add_solutions(pages, lang):
             </div>
           </div>
           <figure class="hl-workflow" id="hl-workflow-diagram" aria-labelledby="hl-workflow-title">
-            <figcaption><strong id="hl-workflow-title">{escape(diagram_title)}</strong><span>{escape(diagram_label)}</span></figcaption>
+            <figcaption><strong id="hl-workflow-title">{escape(diagram_title)}</strong><a href="{'/en/' if lang == 'en' else '/'}how-it-works/#architecture">{escape(diagram_label)} →</a></figcaption>
             <ol>{diagram}</ol>
           </figure>
         </div>

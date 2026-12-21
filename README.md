@@ -46,8 +46,10 @@ Vercel's build environment must provide Python 3. Verify the actual build log an
 
 - The brief tool is a non-submitting control group, not an HTML form. With JavaScript disabled, its input cannot become a native GET submission or URL query.
 - JavaScript validates inputs and generates plain text locally; copy and mailto are user actions. Mailto opens a draft, never automatically sends it.
-- CSP additionally disallows form submissions and network connections from scripts. There are no analytics, remote fonts, third-party browser scripts or uploads.
-- The site stores nothing in browser storage: no cookies, no local storage. Language is chosen through stable URLs and the header link; in-site links keep the chosen language.
+- CSP blocks native form submissions and restricts script loading and fetch requests to this origin. The referrer policy limits the Referer header to the origin.
+- [Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart) counts visits only in production on the canonical site. The static template loads `dist/assets/analytics.js`, which registers a pageview filter before loading `/_vercel/insights/script.js`. The reported page URL is the public canonical URL. Query strings (including UTM parameters), fragments, form fields and brief text are excluded. There are no custom events, visitor IDs or tracking cookies configured by the site.
+- To verify an enabled Vercel project after deployment, visit `https://harnessloop.ai/en/` in a regular browser. Check for a successful POST to `/_vercel/insights/view` and a page view in the project's Web Analytics dashboard. Previews and locally served production builds should issue no analytics requests.
+- Language is chosen through stable URLs and the header link. In-site links keep the chosen language without cookies or local storage.
 - The localized 54-second walkthroughs are [GitHub release assets](https://github.com/helenalhq/media/releases/tag/harnessloop-v2.0) named `freight-brief-{en,zh}.mp4`. Keep this release public. The site serves the posters and requests the selected video from GitHub on play. Native controls work without JavaScript. On failure, the player offers the interactive demo in the same language. For the next release, upload both files to `helenalhq/media`, then update `VIDEO_TAG` in `sources.py`, the link here and the expected tag in `tests.mjs`.
 - The freight solution walkthrough uses public-facing, synthetic labels and examples inspired by the plugin. It makes no network calls, renders all five steps without JavaScript and respects reduced motion. It shows an agreed-channel morning brief, not a live customer deployment or guaranteed integration.
 - Motion has pause, manual steps, reduced-motion support and visibility suspension. Cards fade in once on scroll (`motion.js`), only when the visitor has not asked for reduced motion; everything is visible without JavaScript and in print. The mobile menu closes with Escape or an outside click.
@@ -59,6 +61,8 @@ Vercel's build environment must provide Python 3. Verify the actual build log an
 The visible questions and JSON-LD use the same topics in `seo.py`. Keep the topic keys stable to preserve links across locales. Changing the package price starts in `freight_page.py`. Update the visible scope wherever the package is mentioned. Run `npm test` to check reciprocal language links, in-page destinations, title and description parity, external sources and examples.
 
 The site serves prebuilt images and two sample PDFs. When editing page titles in `release.py` or the sample in `tools/render-media.cjs`, regenerate them with `node tools/render-media.cjs` from a developer environment with Playwright, Chrome and PingFang SC or Noto Sans CJK SC available. Inspect both A4 samples and the 1200 × 630 share images under `dist/assets/share`. Rendering needs no external service and adds no dependencies to deployment.
+
+The homepage and How it works pages share the diagram in `architecture.py` and `dist/assets/architecture.css`. After changing the diagram, run `node tools/render-architecture.cjs` in the same environment to export both 2880 × 1620 handouts to `dist/assets/harnessloop-architecture-{zh,en}.png`. The pages load the smaller `workstation.webp` and display the labels as HTML. Users can download the PNGs separately.
 
 ## Release verification (2026-11-26)
 

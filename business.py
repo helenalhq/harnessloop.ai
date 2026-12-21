@@ -2,6 +2,7 @@
 from html import escape
 from refine import system
 from landing import home_hero
+from architecture import architecture
 from intake import intake_form, ENABLED
 from sources import MEDIA_RELEASES, VIDEO_RELEASE, VIDEO_TAG
 
@@ -232,6 +233,7 @@ def home_body(lang):
 '''
     return f'''<div class="hl-business hl-home">
       {home_hero(lang)}
+      {architecture(lang)}
       <section class="wrap hl-home-flow" aria-labelledby="hl-home-flow-title"><p class="hl-biz-kicker" id="hl-home-flow-title">{escape(c['deliver'])}</p><ol>{flow}</ol></section>
       <section class="wrap hl-home-solutions" id="hl-home-solutions" aria-labelledby="hl-home-examples-title">
         <p class="hl-biz-kicker">{escape(c['sector'])}</p><h2 id="hl-home-examples-title">{escape(c['examples'])}</h2>

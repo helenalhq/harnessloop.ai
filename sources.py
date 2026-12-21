@@ -75,6 +75,7 @@ OTHER_EXTERNAL = {
     'https://losangeles.trapac.com/appointment-policy/': 'Los Angeles terminal appointment and extension process',
     'https://help.terminal49.com/articles/8676150765-estimated-last-free-day': 'estimated versus published last free day',
     'https://vercel.com/legal/privacy-policy': 'hosting privacy notice linked from the privacy page',
+    'https://vercel.com/docs/analytics/privacy-policy': 'Vercel Web Analytics data practices',
     'https://github.com/rsi-gear/gear': 'research reference, labelled as not a partnership',
     VIDEO_RELEASE: 'HarnessLoop freight walkthroughs with synthetic shipment data',
 }

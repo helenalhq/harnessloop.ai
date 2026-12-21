@@ -38,7 +38,7 @@ html[lang^=zh] .hl-video-layout h2 {max-width:14em}
 /* Shared components on example, contact, and informational pages. */
 .hl-studio .hl-workflow {background:var(--forest);border-color:var(--forest-line);box-shadow:0 8px 28px #25352c12}
 .hl-studio .hl-workflow figcaption {color:var(--on-forest);border-color:var(--forest-line)}
-.hl-studio .hl-workflow figcaption span {border-color:var(--forest-line);color:var(--on-forest-muted)}
+.hl-studio .hl-workflow figcaption a {display:inline-flex;align-items:center;min-height:44px;color:var(--on-forest-accent);font-size:.93rem;text-decoration:underline;text-underline-offset:4px}
 .hl-studio .hl-workflow-step {background:var(--forest-raised);border-color:var(--forest-line)}
 .hl-studio .hl-workflow-step:nth-child(2) {background:var(--forest-raised);border-color:var(--forest-line)}
 .hl-studio .hl-workflow-step::after {background:var(--on-forest-accent)}

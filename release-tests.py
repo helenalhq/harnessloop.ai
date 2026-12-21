@@ -4,7 +4,7 @@ from xml.etree import ElementTree as ET
 source=Path(__file__).parent
 with tempfile.TemporaryDirectory() as tmp:
  p=Path(tmp)/'site'; shutil.copytree(source,p,ignore=shutil.ignore_patterns('.git','node_modules','__pycache__'))
- for env,expected in [({},False),({'SITE_ENV':'production'},True),({'SITE_ENV':'production','VERCEL_ENV':'preview'},False),({'VERCEL_ENV':'production'},True)]:
+ for env,expected in [({},False),({'SITE_ENV':'production'},True),({'SITE_ENV':'production','VERCEL_ENV':'preview'},False),({'VERCEL_ENV':'development'},False),({'VERCEL_ENV':'production'},True)]:
   clean={k:v for k,v in os.environ.items() if k not in ('SITE_ENV','VERCEL_ENV','LEAD_INTAKE_ENABLED')};clean.update(env)
   subprocess.run(['python3','build.py'],cwd=p,env=clean,check=True)
   contact=(p/'dist/contact/index.html').read_text()
@@ -14,11 +14,18 @@ with tempfile.TemporaryDirectory() as tmp:
   else:
    assert '<form' not in contact
   for lang,privacy_path in [('en','en/privacy'),('zh','privacy')]:
-   assert 'GitHub' in (p/f'dist/{privacy_path}/index.html').read_text()
+   privacy=(p/f'dist/{privacy_path}/index.html').read_text()
+   assert 'GitHub' in privacy and 'Vercel Web Analytics' in privacy
+   assert 'does not include analytics' not in privacy and '没有接入分析追踪' not in privacy
    landing=(p/f'dist/{lang}/index.html').read_text()
    assert 'https://github.com/helenalhq/media/releases/download/' in landing
    assert f'/freight-brief-{lang}.mp4' in landing
   home=(p/'dist/index.html').read_text()
+  for page in (p/'dist').rglob('*.html'):
+   html=page.read_text()
+   count=html.count('src="/assets/analytics.js"')
+   assert count == int(expected and page.name == 'index.html'), (env, page, count)
+   assert '/_vercel/insights/' not in html, 'Only the analytics loader should load the provider script'
   assert ('name="robots" content="index,follow"' in home)==expected, f'Wrong indexing policy: {env}'
   assert ('Disallow: /' in (p/'dist/robots.txt').read_text()) != expected
   for prefix in ('','en/'):
@@ -43,4 +50,4 @@ with tempfile.TemporaryDirectory() as tmp:
   contact=(p/f'dist/{prefix}contact/index.html').read_text()
   for marker in ('data-enabled="1"', 'src="/assets/intake.js"', 'id="brief-form"', 'id="contact-email"'):
    assert marker in contact, f'{prefix}contact is missing {marker} with inquiry intake enabled'
-print('PASS release: safe no-JS contact, four environment modes, 24 SEO routes, sitemap and 404')
+print('PASS release: safe no-JS contact, five environment modes, production-only analytics, 24 SEO routes, sitemap and 404')
