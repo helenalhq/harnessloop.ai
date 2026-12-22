@@ -45,6 +45,7 @@
     notice.textContent = message;
     for (const button of [buttons.approve, buttons.edit, buttons.reject]) button.disabled = true;
     buttons.reset.focus();
+    document.dispatchEvent(new Event('hl-review-complete'));
   }
   function edit(open) {
     editor.hidden = !open;

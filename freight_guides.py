@@ -117,8 +117,9 @@ def add_guides(pages, lang):
                 <h2>{'The import morning brief' if en else '进口晨报中的应用'}</h2>
                 <p>{escape(scope)}</p>
                 <a href="{product}">{next_label}</a>
-                <a href="{product}#freight-plan">{offer_label}</a>
                 <p><a href="{product}#freight-preview">{'See the synthetic two-container example' if en else '查看双柜合成例子'}</a></p>
+                <a href="{prefix}demo/">{'Review a draft shipment reply' if en else '试着复核一封货代回信'}</a>
+                <a href="{product}#freight-plan">{offer_label}</a>
                 <p><a href="{prefix}{other_slug}/">{escape(other_title)}</a></p>
               </aside>
             </div>

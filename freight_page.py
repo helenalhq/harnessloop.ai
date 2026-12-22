@@ -167,6 +167,7 @@ def add_freight(pages, lang):
       <section class="wrap hl-showcases" aria-labelledby="freight-features-title">
         <h2 id="freight-features-title">{escape(c['features_title'])}</h2>
         <ol class="hl-run-steps hl-freight-page-cards">{_cards(c['features'])}</ol>
+        <p><a class="hl-biz-text" href="{base}freight-email-automation/">{'How to match Outlook emails to shipments' if en else 'Outlook 邮件如何按票、按柜匹配'} <span aria-hidden="true">→</span></a></p>
         {walkthrough(lang)}
       </section>
       <section class="wrap hl-showcases hl-freight-offer-wrap" id="freight-plan" aria-labelledby="freight-offer-title">
@@ -195,5 +196,6 @@ def add_freight(pages, lang):
         <h2 id="freight-faq-title">{faq_title}</h2>
         {faq}
         <div class="hl-approach-links" aria-label="{'Freight operations guides' if en else '货代操作指南'}">{guides}</div>
+        <p><a class="hl-biz-text" href="{base}solutions/">{'How we set up other workflows' if en else '其他业务流程如何部署'} <span aria-hidden="true">→</span></a></p>
       </section>
     </div>''')

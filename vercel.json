@@ -43,6 +43,16 @@
       "source": "/",
       "destination": "/en/",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/index.html",
+      "destination": "/:path*/",
+      "permanent": true
     }
   ]
 }

@@ -32,7 +32,7 @@ COPY = {
         'improve_steps': ('你的纠正', '独立验证', '你批准', '下一版'),
         'cards': (
             ('货代智能助手', '今天，哪一柜需要跟进？',
-             '把货运台账和改期邮件归到同一票、同一柜。日期有冲突，交给负责人核对。',
+             '助手把{mail}，再按柜号{check}。有冲突时交给负责人确认。',
              ('货运台账 / 业务邮箱', '归票 / 核对 / 汇总', '晨报与接手清单'),
              '免堆截止冲突 · 待负责人确认',
              '进口流程示例：专机运行；可评估内部投递，负责人查看依据'),
@@ -95,7 +95,7 @@ COPY = {
         'improve_steps': ('Your correction', 'Independent validation', 'Your approval', 'Next version'),
         'cards': (
             ('AI Assistant for Freight Forwarders', 'Which containers need attention today?',
-             'Match freight records and rescheduling emails to the same shipment and container. Send conflicts to the operations lead.',
+             'The assistant {mail} and {check} for each container. The operations lead reviews any conflicts.',
              ('Freight records / operations inbox', 'Match / cross-check / summarize', 'Morning brief & follow-ups'),
              'Last free day conflicts · Lead to verify',
              'Import workflow example: runs on a designated computer, with traceable evidence and optional internal delivery.'),
@@ -202,6 +202,13 @@ def home_body(lang):
         inquiry_label = assessment_label if asset == 'freight' else ('聊聊类似的业务流程' if lang == 'zh' else 'Discuss a similar workflow')
         case_id = 'hl-case-' + asset
         short_label = ('货代跟单' if asset == 'freight' else '医学文献') if lang == 'zh' else ('Freight forwarding' if asset == 'freight' else 'Literature review')
+        summary = escape(pain)
+        if asset == 'freight':
+            mail = 'Outlook 邮件归到对应货票' if lang == 'zh' else 'matches Outlook emails to shipments'
+            check = '核对免堆截止和放行状态' if lang == 'zh' else 'checks free time and carrier holds'
+            summary = summary.format(
+                mail=f'<a href="{prefix}freight-email-automation/">{mail}</a>',
+                check=f'<a href="{prefix}shipment-exception-management/">{check}</a>')
         choices.append(f'<button type="button" id="hl-switch-{asset}" data-case-open aria-controls="{case_id}" aria-pressed="false"><span aria-hidden="true">{len(choices)+1:02}</span>{short_label}</button>')
         steps = []
         for i, (label, value) in enumerate(zip(c['node_labels'], nodes)):
@@ -213,7 +220,7 @@ def home_body(lang):
         cards.append(f'''<article class="hl-home-card hl-home-card--{asset}" id="{case_id}" data-case-panel aria-labelledby="hl-home-example-{lang}-{asset}">
           <div class="hl-home-card-content">
             <div class="hl-home-card-heading"><span class="hl-home-card-icon">{_example_icon(asset)}</span><p class="hl-biz-kicker">{escape(industry)}</p></div>
-            <h3 id="hl-home-example-{lang}-{asset}">{escape(headline)}</h3><p class="hl-home-card-pain">{escape(pain)}</p>
+            <h3 id="hl-home-example-{lang}-{asset}">{escape(headline)}</h3><p class="hl-home-card-pain">{summary}</p>
             <ol class="hl-example-flow">{''.join(steps)}</ol>
             <p class="hl-home-delivery">{_example_icon('device')}<span><small>{escape(c['delivery_label'])}</small><strong>{escape(delivery)}</strong></span></p>
             <a class="hl-biz-text" href="{target}">{escape(c['card_link'])} <span aria-hidden="true">→</span></a>

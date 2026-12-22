@@ -21,6 +21,7 @@ npm run build:production  # explicit local production build
 - Outside Vercel, default is private-preview indexing policy. `SITE_ENV=production` is an explicit local override.
 - Committed `dist` is the preview build. Vercel must execute the configured build command; do not skip it and serve committed HTML directly.
 - Production has canonical URLs, reciprocal Chinese/English hreflang, sitemap, Open Graph and Twitter summary metadata. A sitemap does not guarantee indexing.
+- The root and `/index.html` redirect permanently to `/en/`. Nested `index.html` URLs redirect to the corresponding directory. When significantly updating both translations of a page, set its actual revision date in `build.py` (`modified`). Omit dates for unknown revisions and avoid stamping every build.
 
 ### Figures and sources
 
@@ -47,9 +48,28 @@ Vercel's build environment must provide Python 3. Verify the actual build log an
 - The brief tool is a non-submitting control group, not an HTML form. With JavaScript disabled, its input cannot become a native GET submission or URL query.
 - JavaScript validates inputs and generates plain text locally; copy and mailto are user actions. Mailto opens a draft, never automatically sends it.
 - CSP blocks native form submissions and restricts script loading and fetch requests to this origin. The referrer policy limits the Referer header to the origin.
-- [Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart) counts visits only in production on the canonical site. The static template loads `dist/assets/analytics.js`, which registers a pageview filter before loading `/_vercel/insights/script.js`. The reported page URL is the public canonical URL. Query strings (including UTM parameters), fragments, form fields and brief text are excluded. There are no custom events, visitor IDs or tracking cookies configured by the site.
+- [Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart) counts visits on the production origin only. The template loads `dist/assets/analytics.js` before `/_vercel/insights/script.js`. Only predefined campaign codes can be attached to canonical landing URLs. Fragments, other query values, form fields, draft contents and review decisions are excluded. No tracking cookies or visitor IDs are configured.
 - To verify an enabled Vercel project after deployment, visit `https://harnessloop.ai/en/` in a regular browser. Check for a successful POST to `/_vercel/insights/view` and a page view in the project's Web Analytics dashboard. Previews and locally served production builds should issue no analytics requests.
 - Language is chosen through stable URLs and the header link. In-site links keep the chosen language without cookies or local storage.
+
+### Campaign links and actions
+
+Use one of these public links or a combination of the codes below. Do not include customer names, emails, shipment identifiers or free text in URLs.
+
+- `https://harnessloop.ai/en/freight-email-automation/?utm_source=linkedin&utm_medium=social&utm_campaign=freight_email`
+- `https://harnessloop.ai/freight-email-automation/?utm_source=wechat&utm_medium=community&utm_campaign=freight_email`
+
+| Parameter | Accepted codes |
+| --- | --- |
+| utm_source (required) | linkedin, reddit, wechat, partner, newsletter |
+| utm_medium | social, community, referral, email |
+| utm_campaign | freight_email, freight_exceptions, freight_brief, freight_demo |
+
+The current tab may cache approved codes and an expiry time in session storage. Internal navigation carries these codes to action events for up to 30 minutes. A new tagged visit replaces the codes. An untagged external entry clears them. If storage is disabled, only events on the tagged page have those codes.
+
+In Web Analytics, review [custom events](https://vercel.com/docs/analytics/custom-events) by language and campaign. `demo_complete` counts the first completed review per page load. `sample_click`, `assessment_click` and `email_click` count clicks on the sample brief, assessment link or contact email respectively. Count actual enquiries separately from messages received in the inbox.
+
+### Media and examples
 - The localized 54-second walkthroughs are [GitHub release assets](https://github.com/helenalhq/media/releases/tag/harnessloop-v2.0) named `freight-brief-{en,zh}.mp4`. Keep this release public. The site serves the posters and requests the selected video from GitHub on play. Native controls work without JavaScript. On failure, the player offers the interactive demo in the same language. For the next release, upload both files to `helenalhq/media`, then update `VIDEO_TAG` in `sources.py`, the link here and the expected tag in `tests.mjs`.
 - The freight solution walkthrough uses public-facing, synthetic labels and examples inspired by the plugin. It makes no network calls, renders all five steps without JavaScript and respects reduced motion. It shows an agreed-channel morning brief, not a live customer deployment or guaranteed integration.
 - Motion has pause, manual steps, reduced-motion support and visibility suspension. Cards fade in once on scroll (`motion.js`), only when the visitor has not asked for reduced motion; everything is visible without JavaScript and in print. The mobile menu closes with Escape or an outside click.

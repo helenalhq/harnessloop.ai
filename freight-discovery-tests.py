@@ -52,6 +52,13 @@ for prefix, home in [('/', 'zh'), ('/en/', 'en')]:
     offer = prefix + 'freight-assistant/#freight-plan'
     guide_paths = [prefix + slug + '/' for slug in guides]
     home_page = Parsed(Path('dist') / home / 'index.html')
+    case = home_page.text.split('id="hl-case-freight"', 1)[1].split('</article>', 1)[0]
+    assert all(f'href="{path}"' in case for path in guide_paths), prefix
+    assert '{mail}' not in case and '{check}' not in case
+    assert all(prefix + 'demo/' in load_page(slug).links for slug in guides)
+    product = load_page('freight-assistant')
+    assert prefix + 'solutions/' in product.links
+    assert guide_paths[0] in product.text.split('id="hl-freight-workflow"', 1)[0]
     walkthrough = home_page.text.split('id="walkthrough"', 1)[1].split('</section>', 1)[0]
     assert f'href="{assess}"' in walkthrough, (prefix, 'home video lost freight enquiry route')
     assert prefix + 'contact/' in home_page.links, (prefix, 'generic contact must still work')

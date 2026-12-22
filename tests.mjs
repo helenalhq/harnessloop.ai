@@ -165,32 +165,11 @@ for(const lang of ['', 'en/']) {
 assert.match(app,/encodeURIComponent/);assert.ok(!app.includes("state:'good'"));console.log('PASS: bilingual mailto, local email draft, tab relationships, no unverified success status.');
 
 const config=JSON.parse(readFileSync('vercel.json','utf8'));assert.ok(config.redirects.some(r=>r.source==='/'&&r.destination==='/en/'));
-assert.equal(config.headers[0].headers.find(h=>h.key==='Referrer-Policy').value, 'strict-origin');
-// A local production build must not count test visits. Only canonical pages may report.
-const analytics = readFileSync('dist/assets/analytics.js','utf8');
-for (const origin of ['http://127.0.0.1:4186', 'https://test.vercel.app', 'https://harnessloop.ai']) {
-  const canonical = 'https://harnessloop.ai/en/contact/';
-  const requests = [];
-  const window = {};
-  const document = {
-    querySelector: selector => selector === 'link[rel="canonical"]' ? {href:canonical} : null,
-    createElement: tag => ({tag}),
-    head: {appendChild: script => requests.push(script.src)}
-  };
-  const location = {origin, href:origin+'/en/contact/?email=private#brief'};
-  vm.runInNewContext(analytics,{window,document,location,URL});
-  if(origin !== 'https://harnessloop.ai') {
-    assert.deepEqual(requests, []);
-    assert.equal(window.va, undefined);
-    continue;
-  }
-  assert.deepEqual(requests, ['/_vercel/insights/script.js']);
-  const [[hook, filter]] = window.vaq;
-  assert.equal(hook, 'beforeSend');
-  assert.equal(filter({type:'pageview',url:location.href}).url, canonical);
-  assert.equal(filter({type:'event',url:location.href,payload:{name:'brief'}}), null);
+for(const [source, destination] of [['/index.html','/en/'], ['/:path*/index.html','/:path*/']]) {
+  assert.ok(config.redirects.some(r => r.source === source && r.destination === destination && r.permanent));
 }
-console.log('PASS: Web Analytics on the canonical origin only, clean page URLs and no custom events.');
+assert.equal(config.headers[0].headers.find(h=>h.key==='Referrer-Policy').value, 'strict-origin');
+import './analytics-tests.mjs';
 assert.ok(config.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value.includes('media-src https://github.com https://*.githubusercontent.com;'),'Allow GitHub releases and their download redirects');
 assert.match(readFileSync('dist/zh/index.html','utf8'),/canonical" href="https:\/\/harnessloop.ai\/zh\/"/);
 assert.match(readFileSync('dist/en/contact/index.html','utf8'),/The email link opens a draft in your mail app; you review and send it\./);
@@ -238,8 +217,10 @@ for(const lang of ['zh-CN','en']){
   els['draft-text'].textContent='Original draft';
   const buttons=Object.fromEntries(['approve','edit','reject','reset'].map(action=>[action,{...element(),dataset:{demoAction:action}}]));
   els['draft-actions'].querySelectorAll=()=>Object.values(buttons);
-  const document={documentElement:{lang},getElementById:id=>els[id],querySelector:()=>element()};
-  vm.runInNewContext(demoJs,{document,Date});
+  const completed=[];
+  const document={documentElement:{lang},getElementById:id=>els[id],querySelector:()=>element(),
+    dispatchEvent:event=>completed.push(event.type)};
+  vm.runInNewContext(demoJs,{document,Date,Event});
   buttons.edit.click();
   assert.equal(els['draft-input'].value,'Original draft');
   els['draft-input'].value='Discard this change';
@@ -254,7 +235,9 @@ for(const lang of ['zh-CN','en']){
   els['save-draft'].click();
   assert.equal(els['draft-text'].textContent,'<sample> revised reply');
   assert.equal(log.rows.length,3);
+  assert.deepEqual(completed,[]);
   buttons.approve.click();
+  assert.deepEqual(completed,['hl-review-complete']);
   assert.equal(log.rows.length,4);
   assert.match(els['hl-demo-notice'].textContent,lang==='en'?/Approval simulated/:/已模拟批准/);
   buttons.reject.click();
@@ -264,6 +247,7 @@ for(const lang of ['zh-CN','en']){
   assert.equal(els['draft-text'].textContent,'Original draft');
   buttons.reject.click();
   assert.equal(log.rows.length,3);
+  assert.deepEqual(completed,['hl-review-complete','hl-review-complete']);
 }
 console.log('PASS: three-act demo page, synthetic labelling, client-side audit trail, language parity.');
 

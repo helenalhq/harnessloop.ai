@@ -1,5 +1,6 @@
 import os, subprocess, tempfile, shutil
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 source=Path(__file__).parent
 with tempfile.TemporaryDirectory() as tmp:
@@ -16,6 +17,8 @@ with tempfile.TemporaryDirectory() as tmp:
   for lang,privacy_path in [('en','en/privacy'),('zh','privacy')]:
    privacy=(p/f'dist/{privacy_path}/index.html').read_text()
    assert 'GitHub' in privacy and 'Vercel Web Analytics' in privacy
+   assert ('session storage' if lang=='en' else '会话存储') in privacy
+   assert ('30 minutes' if lang=='en' else '30 分钟') in privacy
    assert 'does not include analytics' not in privacy and '没有接入分析追踪' not in privacy
    landing=(p/f'dist/{lang}/index.html').read_text()
    assert 'https://github.com/helenalhq/media/releases/download/' in landing
@@ -36,6 +39,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert '开发预览' not in html and 'Development preview' not in html
   locations = [element.text for element in ET.parse(p/'dist/sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
   assert len(locations) == (24 if expected else 22) and len(set(locations)) == len(locations)
+  assert 'https://harnessloop.ai/' not in locations
+  for loc in locations:
+   path = urlsplit(loc).path.strip('/')
+   html = (p/'dist'/path/'index.html').read_text()
+   assert f'rel="canonical" href="{loc}"' in html
+   assert ('name="robots" content="index,follow"' in html) == expected
   for slug, other in [('solutions/', 'en/solutions/'), ('en/solutions/', 'solutions/')]:
    html=(p/f'dist/{slug}index.html').read_text()
    assert f'<link rel="canonical" href="https://harnessloop.ai/{slug}">' in html

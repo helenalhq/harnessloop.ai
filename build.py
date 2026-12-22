@@ -33,6 +33,13 @@ add_freight(pages,'zh')
 add_freight(en_pages,'en')
 add_guides(pages,'zh')
 add_guides(en_pages,'en')
+# Only date substantial edits. A rebuild or a new deployment isn't a page change.
+modified = {
+    '': '2026-12-22', 'freight-assistant': '2026-12-22',
+    'freight-email-automation': '2026-12-22', 'shipment-exception-management': '2026-12-22',
+    'privacy': '2026-12-22',
+}
+sitemap_entries = []
 for lang, content in [('zh',pages),('en',en_pages)]:
  for slug,(title,body) in content.items():
   if not slug: body=home_body(lang)
@@ -41,6 +48,9 @@ for lang, content in [('zh',pages),('en',en_pages)]:
   if slug=='contact': body=contact_body(body,lang)
   base='/' if lang=='zh' else '/en/'
   def url(s):return '/zh/' if lang=='zh' and not s else base+(s+'/' if s else '')
+  if PRODUCTION or slug!='solutions':
+   lastmod = f'<lastmod>{modified[slug]}</lastmod>' if slug in modified else ''
+   sitemap_entries.append(f'<url><loc>{ORIGIN}{url(slug)}</loc>{lastmod}</url>')
   en_labels={'':'Home','freight-assistant':'Freight assistant','demo':'Demo','how-it-works':'How it works','solutions':'Examples','data-factory':'Data factory','research':'Field notes','faq':'FAQ','contact':'Inquire' if INTAKE_ENABLED else 'Contact'}
   def nav_link(s,label):
    style=' class="hl-nav-contact"' if s=='contact' else ''
@@ -75,6 +85,5 @@ for lang, content in [('zh',pages),('en',en_pages)]:
   path=root/('en' if lang=='en' else ('zh' if not slug else ''))/slug/'index.html';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(html)
 (root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n' if PRODUCTION else 'User-agent: *\nDisallow: /\n')
 (root/'index.html').write_text((root/'en/index.html').read_text())
-urls=[ORIGIN+('/zh/' if lang=='zh' and not slug else ('/en/' if lang=='en' else '/')+(slug+'/' if slug else '')) for lang in ('zh','en') for slug in pages if PRODUCTION or slug!='solutions']
-(root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+url+'</loc></url>' for url in urls)+'</urlset>')
+(root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(sitemap_entries)+'</urlset>')
 (root/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | HarnessLoop</title><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap subhero"><p>404</p><h1>Page not found / 页面不存在</h1><p>This page may have moved. / 页面可能已移动。</p><a class="btn" href="/zh/">中文首页</a> <a class="btn secondary" href="/en/">English home</a></main></body></html>')
