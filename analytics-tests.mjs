@@ -38,7 +38,8 @@ function visit(path, referrer = '', sessionStorage = tab) {
     listeners.dispatchEvent(new Event('click'));
   }
   const complete = () => listeners.dispatchEvent(new Event('hl-review-complete'));
-  return {view: report('pageview'), report, follow, complete, events: () =>
+  const exercise = () => listeners.dispatchEvent(new Event('hl-exercise-complete'));
+  return {view: report('pageview'), report, follow, complete, exercise, events: () =>
     Array.from(window.vaq).slice(1).map(([kind, payload]) => report(kind, payload.name))};
 }
 
@@ -54,10 +55,17 @@ entry.complete();
 entry.follow('https://example.org/assets/sample-brief.pdf');
 entry.follow('/en/contact/');
 assert.equal(entry.events().length, 0);
+entry.exercise();
+entry.exercise();
+entry.follow('/assets/import-morning-brief-en.csv');
+assert.deepEqual(entry.events().map(e => e.payload.name), ['exercise_complete','template_click']);
+assert.equal(entry.events()[0].payload.data.utm_campaign, 'freight_email');
+assert.ok(!JSON.stringify(entry.events()).includes('private'));
 const demo = visit('/en/demo/?email=private#draft', origin + '/');
 assert.equal(demo.view.url, origin + '/en/demo/');
 demo.complete();
 demo.complete();
+demo.exercise();
 demo.follow('/assets/sample-brief.pdf');
 demo.follow('/en/contact/#freight-assessment');
 demo.follow('mailto:contact@harnessloop.ai?body=private');
@@ -76,6 +84,11 @@ zh.follow('/contact/#freight-assessment');
 assert.deepEqual(zh.events().map(e => e.payload.name), ['sample_click','assessment_click']);
 assert.deepEqual({...zh.events()[0].payload.data}, {language: 'zh'});
 assert.equal(storage.size, 0);
+const practice = visit('/freight-email-automation/');
+practice.exercise();
+practice.follow('/assets/import-morning-brief-zh.csv');
+assert.deepEqual(practice.events().map(e => e.payload.name), ['exercise_complete','template_click']);
+assert.deepEqual({...practice.events()[0].payload.data}, {language:'zh'});
 for (const bad of ['utm_source=private', 'utm_source=wechat&utm_source=partner','utm_medium=email',tags.replace('linkedin','private')]) {
   assert.equal(visit('/zh/?' + bad).view.url, origin + '/zh/');
 }

@@ -1,0 +1,5 @@
+﻿Example,Booking,Bill of lading,Container,Original storage LFD,Reported storage LFD,Carrier status,Pickup appointment,Evidence,Next check,Owner,Review by (terminal local time),Status
+Synthetic,BK-20431,BL-031,BOX-A,06 May,08 May,Carrier hold,Unverified,Terminal notice 02 + carrier record,"Verify release, date and appointment",Import lead,05 May 10:00,To verify
+Synthetic,BK-20431,BL-031,BOX-B,06 May,,Unverified,Unverified,Original ledger BL-031,Recheck the original deadline separately,Import lead,05 May 10:00,To verify
+Synthetic,BK-20432,BL-032,BOX-C,,,Unverified,Unverified,Email 01,Confirm ETA with the carrier before replying,Import lead,05 May 10:00,To verify
+Synthetic,,,,,,Unknown,,Email 03,"Ask for a booking, bill of lading or container ID",Import lead,05 May 10:00,Unmatched

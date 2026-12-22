@@ -1,4 +1,5 @@
 from html.parser import HTMLParser
+import csv
 from pathlib import Path
 import json
 import re
@@ -23,7 +24,8 @@ for lang, prefix, title in [('zh', '/', '货代智能助手'), ('en', '/en/', 'A
     paths = [prefix + slug + '/' for slug in ('freight-assistant', *guides)]
     product, *pages = [Parsed(Path('dist')/p.lstrip('/')/'index.html') for p in paths]
     assert re.search(r'<h1[^>]*>\s*' + re.escape(title) + r'\s*</h1>', product.text), lang
-    assert title in product.text.split('</title>', 1)[0], lang
+    seo_title = 'AI Logistics Operations Assistant for Freight Forwarders' if lang == 'en' else title
+    assert seo_title in product.text.split('</title>', 1)[0], lang
     assert ('另行评估' if lang == 'zh' else 'assessed separately') in product.text, lang
     assert len(re.findall(r'<details class="hl-freight-faq-item"', product.text)) == 4, lang
     assert all(p in product.links for p in paths[1:]), lang
@@ -35,6 +37,7 @@ for lang, prefix, title in [('zh', '/', '货代智能助手'), ('en', '/en/', 'A
     assert 'checkout' not in json.dumps(service)
     home_path = Path('dist/zh/index.html' if lang == 'zh' else 'dist/en/index.html')
     assert paths[0] in Parsed(home_path).links
+    filename = f'/assets/import-morning-brief-{lang}.csv'
     for page, path, slug in zip(pages, paths[1:], guides):
         assert page.attrs['canonical'] == site + path
         assert page.attrs['zh-CN'] == site + '/' + slug + '/'
@@ -42,6 +45,25 @@ for lang, prefix, title in [('zh', '/', '货代智能助手'), ('en', '/en/', 'A
         assert paths[0] in page.links and paths[0] + '#freight-plan' in page.links
         assert any(h.startswith('https://') for h in page.links)
         assert page.text.count('<h1') == 1
+        assert filename in page.links and f'href="{filename}" download' in page.text
+        assert prefix + 'contact/#freight-assessment' in page.links
+        assert ('src="/assets/freight-practice.js"' in page.text) == (slug == guides[0])
+        article = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page.text).group(1))['@graph'][-1]['mainEntity']
+        assert f'<time datetime="{article["dateModified"]}">' in page.text
+    matching, exceptions = pages
+    assert matching.text.count('<details class="mail-key">') == 3
+    assert matching.text.count('class="mail-answer"') == 3
+    assert re.findall(r'data-answer="(\d)"', matching.text) == ['1', '2', '0']
+    assert paths[2] + '#dispatch-check' in matching.links
+    assert paths[1] + '#practice' in product.links
+    with (Path('dist') / filename.lstrip('/')).open(encoding='utf-8-sig', newline='') as file:
+        header, *rows = csv.reader(file)
+    assert len(rows) == 4 and all(len(row) == len(header) == 13 for row in rows)
+    assert [row[3] for row in rows] == ['BOX-A', 'BOX-B', 'BOX-C', '']
+    assert rows[0][1:3] == rows[1][1:3] and rows[0][4] == rows[1][4]
+    assert rows[0][5] and not rows[1][5] and not any(rows[-1][1:4])
+    assert all(rows[0][i] in exceptions.text for i in (2, 3, 4, 5))
+    assert not any(cell.startswith(('=', '+', '-', '@')) for row in rows for cell in row)
     assert all(site+p in Path('dist/sitemap.xml').read_text() for p in paths)
 print('PASS freight discovery: bilingual positioning, scope, two linked guides, business offer and discovery metadata')
 

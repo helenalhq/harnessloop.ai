@@ -70,8 +70,7 @@ VIDEO_TAG = 'harnessloop-v2.0'
 VIDEO_RELEASE = f'{MEDIA_RELEASES}/tag/{VIDEO_TAG}'
 
 OTHER_EXTERNAL = {
-    'https://www.cloudcomex.com/zh': 'example of freight email processing, Chinese guide',
-    'https://www.cloudcomex.com/': 'example of freight email processing, English guide',
+    'https://www.maersk.com/support/faqs/how-to-track-shipments': 'Maersk shipment tracking identifiers',
     'https://losangeles.trapac.com/appointment-policy/': 'Los Angeles terminal appointment and extension process',
     'https://help.terminal49.com/articles/8676150765-estimated-last-free-day': 'estimated versus published last free day',
     'https://vercel.com/legal/privacy-policy': 'hosting privacy notice linked from the privacy page',

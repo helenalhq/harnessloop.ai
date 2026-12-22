@@ -51,8 +51,8 @@ PAGES = {
     },
     'en': {
         'title': 'AI Assistant for Freight Forwarders',
-        'hero': 'Start each day with the containers that need attention.',
-        'lead': 'Your morning brief matches emails to shipment records. For each container, see conflicting dates, the evidence and who needs to act. Your team decides when to dispatch.',
+        'hero': 'See which imports need attention this morning.',
+        'lead': 'The assistant matches Outlook emails to your shipment records. Your morning brief shows conflicting dates, source messages and the next check for each container. Your team decides when to dispatch.',
         'cta': 'See package & price',
         'short_price': 'Standard package · one-time',
         'sample': 'View a full sample brief (PDF)',
@@ -167,7 +167,7 @@ def add_freight(pages, lang):
       <section class="wrap hl-showcases" aria-labelledby="freight-features-title">
         <h2 id="freight-features-title">{escape(c['features_title'])}</h2>
         <ol class="hl-run-steps hl-freight-page-cards">{_cards(c['features'])}</ol>
-        <p><a class="hl-biz-text" href="{base}freight-email-automation/">{'How to match Outlook emails to shipments' if en else 'Outlook 邮件如何按票、按柜匹配'} <span aria-hidden="true">→</span></a></p>
+        <p><a class="hl-biz-text" href="{base}freight-email-automation/#practice">{'Try matching three Outlook emails to shipments' if en else '动手试试三封 Outlook 邮件如何归票、归柜'} <span aria-hidden="true">→</span></a></p>
         {walkthrough(lang)}
       </section>
       <section class="wrap hl-showcases hl-freight-offer-wrap" id="freight-plan" aria-labelledby="freight-offer-title">

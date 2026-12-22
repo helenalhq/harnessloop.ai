@@ -23,7 +23,8 @@ extend(en_pages,'en')
 from solutions import add_solutions
 from demo import add_demo
 from freight_page import add_freight
-from freight_guides import add_guides, guide_links
+from freight_guides import GUIDE_DATE, GUIDES, add_guides, guide_links
+from freight_practice import write_brief
 from business import home_body, contact_body
 add_solutions(pages,'zh')
 add_solutions(en_pages,'en')
@@ -36,11 +37,12 @@ add_guides(en_pages,'en')
 # Only date substantial edits. A rebuild or a new deployment isn't a page change.
 modified = {
     '': '2026-12-22', 'freight-assistant': '2026-12-22',
-    'freight-email-automation': '2026-12-22', 'shipment-exception-management': '2026-12-22',
+    **dict.fromkeys(GUIDES, GUIDE_DATE),
     'privacy': '2026-12-22',
 }
 sitemap_entries = []
 for lang, content in [('zh',pages),('en',en_pages)]:
+ write_brief(root/'assets',lang)
  for slug,(title,body) in content.items():
   if not slug: body=home_body(lang)
   if slug=='research': body+=guide_links(lang)
@@ -72,10 +74,13 @@ for lang, content in [('zh',pages),('en',en_pages)]:
   demo_style='<link rel="stylesheet" href="/assets/demo.css">' if slug=='demo' else ''
   showroom_script='<script defer src="/assets/showroom.js"></script>' if not slug else ''
   demo_script='<script defer src="/assets/demo.js"></script>' if slug=='demo' else ''
+  guide_assets='<link rel="stylesheet" href="/assets/freight-practice.css">' if slug in GUIDES else ''
+  if slug=='freight-email-automation':
+   guide_assets+='<script defer src="/assets/freight-practice.js"></script>'
   home_style='<link rel="stylesheet" href="/assets/landing.css">' if not slug else ''
   architecture_style='<link rel="stylesheet" href="/assets/architecture.css">' if slug in ('','how-it-works') else ''
   home_scripts='<script defer src="/assets/evolution.js"></script><script defer src="/assets/video.js"></script>' if not slug else ''
-  html=f'''<!doctype html><html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page_title)} | HarnessLoop</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}">{seo}<meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#f8f7f2"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css">{solution_style}<link rel="stylesheet" href="/assets/business.css">{demo_style}<link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/site.css">{home_style}{architecture_style}{demo_script}{intake_script}<script defer src="/assets/app.js"></script>{home_scripts}<script defer src="/assets/motion.js"></script>{freight_script}{showroom_script}</head><body class="hl-studio"><a class="skip" href="#main">{'跳转到主要内容' if lang=='zh' else 'Skip to content'}</a><header><div class="wrap nav"><a class="brand" href="{url('')}" aria-label="HarnessLoop {'首页' if lang=='zh' else 'home'}"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{links}</nav><div class="navtools">{switch}{contact_link}<button class="menu" aria-label="{'切换导航' if lang=='zh' else 'Toggle navigation'}" aria-expanded="false" aria-controls="navigation"><span aria-hidden="true"></span></button></div></div></header><main id="main">{body}{(cta() if lang=='zh' else en_cta().replace('href="/contact/"','href="/en/contact/"')) if slug not in ['','contact','privacy','solutions','demo','freight-assistant','freight-email-automation','shipment-exception-management'] else ''}</main><footer class="site-foot"><div class="wrap footer-grid">
+  html=f'''<!doctype html><html lang="{'zh-CN' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page_title)} | HarnessLoop</title><meta name="description" content="{desc}"><meta name="robots" content="{robots}">{seo}<meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#f8f7f2"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css">{solution_style}<link rel="stylesheet" href="/assets/business.css">{demo_style}<link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/site.css">{home_style}{guide_assets}{architecture_style}{demo_script}{intake_script}<script defer src="/assets/app.js"></script>{home_scripts}<script defer src="/assets/motion.js"></script>{freight_script}{showroom_script}</head><body class="hl-studio"><a class="skip" href="#main">{'跳转到主要内容' if lang=='zh' else 'Skip to content'}</a><header><div class="wrap nav"><a class="brand" href="{url('')}" aria-label="HarnessLoop {'首页' if lang=='zh' else 'home'}"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="{'主导航' if lang=='zh' else 'Main navigation'}">{links}</nav><div class="navtools">{switch}{contact_link}<button class="menu" aria-label="{'切换导航' if lang=='zh' else 'Toggle navigation'}" aria-expanded="false" aria-controls="navigation"><span aria-hidden="true"></span></button></div></div></header><main id="main">{body}{(cta() if lang=='zh' else en_cta().replace('href="/contact/"','href="/en/contact/"')) if slug not in ['','contact','privacy','solutions','demo','freight-assistant','freight-email-automation','shipment-exception-management'] else ''}</main><footer class="site-foot"><div class="wrap footer-grid">
     <div><a class="brand" href="{url('')}"><span class="logo" aria-hidden="true"></span>HarnessLoop</a>
     <p>{'按业务定制的私有 AI 助手' if lang=='zh' else 'Private AI assistants built around your work.'}</p></div>
     <div class="footer-links"><a href="{url('research')}">{'实践笔记' if lang=='zh' else 'Field notes'}</a><a href="{url('data-factory')}">{'数据工厂' if lang=='zh' else 'Data factory'}</a><a href="{url('faq')}">{'常见问题' if lang=='zh' else 'FAQ'}</a><a href="{url('privacy')}">{'隐私说明' if lang=='zh' else 'Privacy'}</a></div>

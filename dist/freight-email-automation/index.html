@@ -1,24 +1,106 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>货代邮件自动化：Outlook 邮件归票 | HarnessLoop</title><meta name="description" content="货代邮件怎么归票？用 Outlook 邮件和货运台账核对票号、提单号与箱号，保留邮件来源，歧义交人工。"><meta name="robots" content="noindex,nofollow"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://harnessloop.ai/#organization","name":"HarnessLoop","url":"https://harnessloop.ai","email":"contact@harnessloop.ai","alternateName":"哈洛智能"},{"@type":"WebSite","@id":"https://harnessloop.ai/#website","url":"https://harnessloop.ai","name":"HarnessLoop","publisher":{"@id":"https://harnessloop.ai/#organization"},"inLanguage":["zh-CN","en"]},{"@type":"WebPage","@id":"https://harnessloop.ai/freight-email-automation/#webpage","url":"https://harnessloop.ai/freight-email-automation/","name":"货代邮件自动化：Outlook 邮件归票 | HarnessLoop","description":"货代邮件怎么归票？用 Outlook 邮件和货运台账核对票号、提单号与箱号，保留邮件来源，歧义交人工。","inLanguage":"zh-CN","isPartOf":{"@id":"https://harnessloop.ai/#website"},"about":{"@id":"https://harnessloop.ai/#organization"},"image":"https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg","mainEntity":{"@type":"Article","@id":"https://harnessloop.ai/freight-email-automation/#article","headline":"货代邮件自动化：Outlook 邮件怎么归票、归柜？","description":"货代邮件归票可以从一个授权 Outlook 邮箱开始：用运单号、提单号和箱号匹配邮件与台账，归不准的交给操作员核对。","mainEntityOfPage":{"@id":"https://harnessloop.ai/freight-email-automation/#webpage"},"inLanguage":"zh-CN","author":{"@id":"https://harnessloop.ai/#organization"},"publisher":{"@id":"https://harnessloop.ai/#organization"},"image":"https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg","citation":["https://www.cloudcomex.com/zh"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://harnessloop.ai/zh/","name":"首页"},{"@type":"ListItem","position":2,"item":"https://harnessloop.ai/freight-assistant/","name":"货代智能助手"},{"@type":"ListItem","position":3,"item":"https://harnessloop.ai/freight-email-automation/","name":"邮件归票"}]}}]}</script><link rel="canonical" href="https://harnessloop.ai/freight-email-automation/"><link rel="alternate" hreflang="zh-CN" href="https://harnessloop.ai/freight-email-automation/"><link rel="alternate" hreflang="en" href="https://harnessloop.ai/en/freight-email-automation/"><link rel="alternate" hreflang="x-default" href="https://harnessloop.ai/en/freight-email-automation/"><meta property="og:type" content="article"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="货代邮件自动化：Outlook 邮件归票 | HarnessLoop"><meta property="og:description" content="货代邮件怎么归票？用 Outlook 邮件和货运台账核对票号、提单号与箱号，保留邮件来源，歧义交人工。"><meta property="og:url" content="https://harnessloop.ai/freight-email-automation/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HarnessLoop · 货代邮件自动化：Outlook 邮件归票"><meta name="twitter:image" content="https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg"><meta name="twitter:image:alt" content="HarnessLoop · 货代邮件自动化：Outlook 邮件归票"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="货代邮件自动化：Outlook 邮件归票 | HarnessLoop"><meta name="twitter:description" content="货代邮件怎么归票？用 Outlook 邮件和货运台账核对票号、提单号与箱号，保留邮件来源，歧义交人工。"><meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#f8f7f2"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/business.css"><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/app.js"></script><script defer src="/assets/motion.js"></script></head><body class="hl-studio"><a class="skip" href="#main">跳转到主要内容</a><header><div class="wrap nav"><a class="brand" href="/zh/" aria-label="HarnessLoop 首页"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="主导航"><a href="/freight-assistant/">货代助手</a><a href="/demo/">交互演示</a><a href="/solutions/">业务示例</a><a href="/how-it-works/">工作原理</a><a href="/faq/">常见问题</a></nav><div class="navtools"><a class="language" href="/en/freight-email-automation/" data-language="en" lang="en" aria-label="EN · Switch to English">EN</a><a class="hl-nav-contact" href="/contact/">联系合作</a><button class="menu" aria-label="切换导航" aria-expanded="false" aria-controls="navigation"><span aria-hidden="true"></span></button></div></div></header><main id="main">
-          <article>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>货代邮件自动化：三封 Outlook 邮件归票练习 | HarnessLoop</title><meta name="description" content="用三封模拟 Outlook 邮件练习货代归票，核对订舱号、提单号与柜号，处理一票多柜和缺少编号的来信。免费下载进口晨报 CSV 模板。"><meta name="robots" content="noindex,nofollow"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://harnessloop.ai/#organization","name":"HarnessLoop","url":"https://harnessloop.ai","email":"contact@harnessloop.ai","alternateName":"哈洛智能"},{"@type":"WebSite","@id":"https://harnessloop.ai/#website","url":"https://harnessloop.ai","name":"HarnessLoop","publisher":{"@id":"https://harnessloop.ai/#organization"},"inLanguage":["zh-CN","en"]},{"@type":"WebPage","@id":"https://harnessloop.ai/freight-email-automation/#webpage","url":"https://harnessloop.ai/freight-email-automation/","name":"货代邮件自动化：三封 Outlook 邮件归票练习 | HarnessLoop","description":"用三封模拟 Outlook 邮件练习货代归票，核对订舱号、提单号与柜号，处理一票多柜和缺少编号的来信。免费下载进口晨报 CSV 模板。","inLanguage":"zh-CN","isPartOf":{"@id":"https://harnessloop.ai/#website"},"about":{"@id":"https://harnessloop.ai/#organization"},"image":"https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg","mainEntity":{"@type":"Article","@id":"https://harnessloop.ai/freight-email-automation/#article","headline":"货代邮件怎么自动归票？","description":"先用 Outlook 邮件中的订舱号或提单号找到货票，再按柜号核对变更范围。只有客户名称、没有可靠编号时，先请对方补充信息。","dateModified":"2026-12-22","mainEntityOfPage":{"@id":"https://harnessloop.ai/freight-email-automation/#webpage"},"inLanguage":"zh-CN","author":{"@id":"https://harnessloop.ai/#organization"},"publisher":{"@id":"https://harnessloop.ai/#organization"},"image":"https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg","citation":["https://www.maersk.com/support/faqs/how-to-track-shipments"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":"https://harnessloop.ai/zh/","name":"首页"},{"@type":"ListItem","position":2,"item":"https://harnessloop.ai/freight-assistant/","name":"货代智能助手"},{"@type":"ListItem","position":3,"item":"https://harnessloop.ai/freight-email-automation/","name":"邮件归票"}]}}]}</script><link rel="canonical" href="https://harnessloop.ai/freight-email-automation/"><link rel="alternate" hreflang="zh-CN" href="https://harnessloop.ai/freight-email-automation/"><link rel="alternate" hreflang="en" href="https://harnessloop.ai/en/freight-email-automation/"><link rel="alternate" hreflang="x-default" href="https://harnessloop.ai/en/freight-email-automation/"><meta property="og:type" content="article"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="货代邮件自动化：三封 Outlook 邮件归票练习 | HarnessLoop"><meta property="og:description" content="用三封模拟 Outlook 邮件练习货代归票，核对订舱号、提单号与柜号，处理一票多柜和缺少编号的来信。免费下载进口晨报 CSV 模板。"><meta property="og:url" content="https://harnessloop.ai/freight-email-automation/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HarnessLoop · 货代邮件自动化：三封 Outlook 邮件归票练习"><meta name="twitter:image" content="https://harnessloop.ai/assets/share/freight-email-automation-zh.jpg"><meta name="twitter:image:alt" content="HarnessLoop · 货代邮件自动化：三封 Outlook 邮件归票练习"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="货代邮件自动化：三封 Outlook 邮件归票练习 | HarnessLoop"><meta name="twitter:description" content="用三封模拟 Outlook 邮件练习货代归票，核对订舱号、提单号与柜号，处理一票多柜和缺少编号的来信。免费下载进口晨报 CSV 模板。"><meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#f8f7f2"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/business.css"><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/freight-practice.css"><script defer src="/assets/freight-practice.js"></script><script defer src="/assets/app.js"></script><script defer src="/assets/motion.js"></script></head><body class="hl-studio"><a class="skip" href="#main">跳转到主要内容</a><header><div class="wrap nav"><a class="brand" href="/zh/" aria-label="HarnessLoop 首页"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="主导航"><a href="/freight-assistant/">货代助手</a><a href="/demo/">交互演示</a><a href="/solutions/">业务示例</a><a href="/how-it-works/">工作原理</a><a href="/faq/">常见问题</a></nav><div class="navtools"><a class="language" href="/en/freight-email-automation/" data-language="en" lang="en" aria-label="EN · Switch to English">EN</a><a class="hl-nav-contact" href="/contact/">联系合作</a><button class="menu" aria-label="切换导航" aria-expanded="false" aria-controls="navigation"><span aria-hidden="true"></span></button></div></div></header><main id="main">
+          <article class="operations">
             <div class="wrap subhero">
               <nav class="guide-crumbs" aria-label="面包屑导航"><a href="/zh/">首页</a><span aria-hidden="true">/</span><a href="/freight-assistant/">货代智能助手</a><span aria-hidden="true">/</span><span aria-current="page">邮件归票</span></nav>
               <p class="eyebrow">货代操作指南</p>
-              <h1>货代邮件自动化：Outlook 邮件怎么归票、归柜？</h1>
-              <p class="lead">货代邮件归票可以从一个授权 Outlook 邮箱开始：用运单号、提单号和箱号匹配邮件与台账，归不准的交给操作员核对。</p>
-              <p class="guide-credit">HarnessLoop <span aria-hidden="true">·</span> <a href="#guide-sources">查看参考资料 ↓</a></p>
+              <h1>货代邮件怎么自动归票？</h1>
+              <p class="lead">先用 Outlook 邮件中的订舱号或提单号找到货票，再按柜号核对变更范围。只有客户名称、没有可靠编号时，先请对方补充信息。</p>
+              <p class="guide-credit">HarnessLoop <span aria-hidden="true">·</span> <time datetime="2026-12-22">2026.12.22</time></p>
+              <div class="guide-jumps">
+                <a href="#practice">开始练习 ↓</a>
+                <a href="#morning-brief">晨报模板 ↓</a>
+                <a href="#guide-sources">参考资料 ↓</a>
+              </div>
             </div>
+            <div class="wrap"><section class="freight-tool" id="practice" aria-labelledby="practice-title">
+      <div class="practice-grid">
+        <div class="record-pane">
+          <p class="tool-label">约 3 分钟 · 合成示例</p>
+          <h2 id="practice-title">三封邮件，分别归哪一票？</h2>
+          <p>每封邮件都对照同一份初始台账。无需连接邮箱。</p>
+          <table><caption>Northwind · 货运台账</caption>
+          <thead><tr><th scope="col">订舱号</th><th scope="col">提单号</th><th scope="col">柜号</th></tr></thead>
+          <tbody><tr><td>BK-20431</td><td>BL-031</td><td>BOX-A</td></tr><tr><td>BK-20431</td><td>BL-031</td><td>BOX-B</td></tr><tr><td>BK-20432</td><td>BL-032</td><td>BOX-C</td></tr></tbody></table>
+          <p class="record-note">BOX-A 和 BOX-B 原免堆截止均为 5 月 6 日。船司仍未放行 BOX-A。</p>
+        </div>
+        <div class="inbox"><div class="mail-case" data-answer="1">
+          <div class="mail-count"><span>第 1 封，共 3 封</span>
+          <span aria-hidden="true"><i class="active"></i><i></i><i></i></span></div>
+          <h3 tabindex="-1" id="case-0">到港时间确认 · BK-20432</h3>
+          <p class="mail-body">能否帮忙确认 BOX-C 的预计到港时间？我们还没收到新的日期。</p>
+          <div hidden class="mail-choices" role="group" aria-labelledby="case-0 choice-0">
+            <p id="choice-0">你会怎么处理？</p><button type="button"><span aria-hidden="true">A</span>沿用 BK-20431 的到港时间</button><button type="button"><span aria-hidden="true">B</span>归到 BOX-C，标记到港时间待核实</button><button type="button"><span aria-hidden="true">C</span>新建一票货</button>
+          </div>
+          <details class="mail-key">
+            <summary>查看参考做法</summary>
+            <div tabindex="-1" class="mail-answer">
+              <strong>归到 BOX-C，标记到港时间待核实</strong>
+              <p>订舱号和柜号都指向 BK-20432。来信只是在询问时间，没有提供新日期。先向船司核实，再回复客户。</p>
+            </div>
+          </details>
+          <button hidden type="button" class="mail-next">下一封 →</button>
+        </div><div class="mail-case" data-answer="2">
+          <div class="mail-count"><span>第 2 封，共 3 封</span>
+          <span aria-hidden="true"><i class="active"></i><i class="active"></i><i></i></span></div>
+          <h3 tabindex="-1" id="case-1">码头免堆延期 · BL-031</h3>
+          <p class="mail-body">码头已将 BOX-A 的免堆截止延至 5 月 8 日。本次变更仅适用于 BOX-A。</p>
+          <div hidden class="mail-choices" role="group" aria-labelledby="case-1 choice-1">
+            <p id="choice-1">你会怎么处理？</p><button type="button"><span aria-hidden="true">A</span>把 BL-031 下的两柜都改期</button><button type="button"><span aria-hidden="true">B</span>把 BOX-A 标为可提柜</button><button type="button"><span aria-hidden="true">C</span>仅给 BOX-A 记录新日期，保留船司未放行状态</button>
+          </div>
+          <details class="mail-key">
+            <summary>查看参考做法</summary>
+            <div tabindex="-1" class="mail-answer">
+              <strong>仅给 BOX-A 记录新日期，保留船司未放行状态</strong>
+              <p>通知只提到 BOX-A，原日期和延期通知要一起保留。BOX-B 仍按 5 月 6 日跟进。船司放行与提柜预约要分别核实。</p>
+            </div>
+          </details>
+          <button hidden type="button" class="mail-next">下一封 →</button>
+        </div><div class="mail-case" data-answer="0">
+          <div class="mail-count"><span>第 3 封，共 3 封</span>
+          <span aria-hidden="true"><i class="active"></i><i class="active"></i><i class="active"></i></span></div>
+          <h3 tabindex="-1" id="case-2">Northwind · 下周到港</h3>
+          <p class="mail-body">我们下周到港的那票货，新到港时间定了吗？</p>
+          <div hidden class="mail-choices" role="group" aria-labelledby="case-2 choice-2">
+            <p id="choice-2">你会怎么处理？</p><button type="button"><span aria-hidden="true">A</span>请发件人补充货运编号</button><button type="button"><span aria-hidden="true">B</span>归到 Northwind 的第一票</button><button type="button"><span aria-hidden="true">C</span>同时归到两票</button>
+          </div>
+          <details class="mail-key">
+            <summary>查看参考做法</summary>
+            <div tabindex="-1" class="mail-answer">
+              <strong>请发件人补充货运编号</strong>
+              <p>两票的客户都是 Northwind。先保留为待归票邮件，请对方补充订舱号、提单号或柜号。</p>
+            </div>
+          </details>
+          <button hidden type="button" class="mail-next">查看结果 →</button>
+        </div>
+          <div class="mail-result" hidden>
+            <p class="tool-label">三封邮件已复核</p>
+            <h3 tabindex="-1"></h3>
+            <ol></ol>
+            <a class="mail-next" href="/shipment-exception-management/#dispatch-check">对照两柜的跟进结果 →</a>
+            <button type="button">重新练习</button>
+          </div>
+        </div>
+      </div>
+      <div class="brief-download" id="morning-brief">
+      <div><strong>进口异常晨报模板</strong>
+      <p>含三个柜和一封待归票邮件。用 Excel 或在线表格打开，替换这四行示例即可。</p></div>
+      <a href="/assets/import-morning-brief-zh.csv" download>下载 CSV 模板 <span aria-hidden="true">↓</span></a>
+    </div>
+    </section></div>
             <div class="wrap guide-layout">
-              <div><section class="guide-section" id="guide-matching"><h2><a href="#guide-matching">先定匹配依据，再让 AI 读邮件</a></h2><p>用台账中已登记的票号、提单号和箱号匹配来信。正文与主题都没有可靠编号，只有客户名或航线时，先放入待确认，不新建或猜测一票。</p></section><section class="guide-section" id="guide-containers"><h2><a href="#guide-containers">同票多柜，变更不能一键覆盖</a></h2><p>一票三柜，改期邮件只提到一个箱号时，只将它列为该柜的候选变更。票级信息和柜级截止分别保留；转发邮件里出现两个不同的箱号时也按歧义处理。</p></section><section class="guide-section" id="guide-evidence"><h2><a href="#guide-evidence">保留能复核的邮件证据</a></h2><p>操作员需要看到原邮件日期、发件人、可访问的来源和匹配理由。拿旧邮件和新邮件并排看，不把转发时间误当生效时间；重新导入时也不应把同一封邮件算两次。</p></section><section class="guide-section" id="guide-testing"><h2><a href="#guide-testing">用这三类邮件试装</a></h2><p>选一封明确对应一个柜的改期邮件、一封同票但涉及多个柜的邮件，再选一封没有可靠编号的来信。验收时应看到：一条清楚归票、一条逐柜分开、一条待人工。</p></section>
-                <section class="guide-section" id="guide-sources"><h2>参考资料</h2><p class="guide-reference"><a href="https://www.cloudcomex.com/zh">CloudComex：货代邮件与资料处理</a></p></section>
+              <div><section class="guide-section" id="guide-matching"><h2><a href="#guide-matching">先定匹配依据，再让 AI 读邮件</a></h2><p>用台账中已登记的票号、提单号和箱号匹配来信。正文与主题都没有可靠编号，只有客户名或航线时，先放入待确认，不新建或猜测一票。</p><p><a href="https://www.maersk.com/support/faqs/how-to-track-shipments">Maersk</a> 支持用提单号或柜号追踪货物。这里的邮件归票流程是我们建议的核对方法。</p></section><section class="guide-section" id="guide-containers"><h2><a href="#guide-containers">一票多柜，哪一柜需要改？</a></h2><p>邮件明确只改一个柜时，保留其他柜的记录。如果转发链的标题和正文指向不同的柜，先把两处原文交给操作员核实。</p></section><section class="guide-section" id="guide-evidence"><h2><a href="#guide-evidence">保留能复核的邮件证据</a></h2><p>保留原邮件日期、发件人、来源和匹配理由。转发时间可能晚于生效时间。用同一批邮件再跑一次，确认没有重复生成待办。</p></section><section class="guide-section" id="guide-testing"><h2><a href="#guide-testing">怎样验收归票结果？</a></h2><p>先用三封样例建立人工答案，再让助手处理经授权、已脱敏的历史邮件。逐条比对漏配、串柜和误改日期的情况，记下需要人工介入的原因。</p></section>
+                <section class="guide-section" id="guide-sources"><h2>参考资料</h2><p class="guide-reference"><a href="https://www.maersk.com/support/faqs/how-to-track-shipments">Maersk 用提单号或柜号追踪货物</a></p></section>
               </div>
               <aside class="guide-related">
                 <h2>进口晨报中的应用</h2>
                 <p>标准版把这些检查用在一条进口操作流程里。出口、报价或其他流程另行评估。</p>
                 <a href="/freight-assistant/">了解货代助手</a>
+                <a href="/assets/sample-brief-zh.pdf">阅读晨报样例（PDF）</a>
                 <p><a href="/freight-assistant/#freight-preview">查看双柜合成例子</a></p>
                 <a href="/demo/">试着复核一封货代回信</a>
                 <a href="/freight-assistant/#freight-plan">查看 US$2,500 标准版交付范围</a>
-                <p><a href="/shipment-exception-management/">海运异常跟进：免堆截止与船司放行怎么核对？</a></p>
+                <a href="/shipment-exception-management/">核对延期后的放行状态</a>
+                <a href="/contact/#freight-assessment">申请免费安装评估 →</a>
               </aside>
             </div>
           </article></main><footer class="site-foot"><div class="wrap footer-grid">

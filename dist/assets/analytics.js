@@ -53,7 +53,8 @@
     return current;
   }
   const campaign = attribution();
-  const actions = new Set(['demo_complete', 'sample_click', 'assessment_click', 'email_click']);
+  const actions = new Set(['demo_complete', 'exercise_complete', 'template_click',
+    'sample_click', 'assessment_click', 'email_click']);
 
   window.va = window.va || function () {
     (window.vaq = window.vaq || []).push(arguments);
@@ -78,7 +79,9 @@
     if (link.protocol === 'mailto:' && link.pathname === 'contact@harnessloop.ai') {
       track('email_click');
     } else if (link.origin === url.origin) {
-      if (['/assets/sample-brief.pdf', '/assets/sample-brief-zh.pdf'].includes(link.pathname)) {
+      if (['/assets/import-morning-brief-en.csv', '/assets/import-morning-brief-zh.csv'].includes(link.pathname)) {
+        track('template_click');
+      } else if (['/assets/sample-brief.pdf', '/assets/sample-brief-zh.pdf'].includes(link.pathname)) {
         track('sample_click');
       } else if (['/contact/', '/en/contact/'].includes(link.pathname) && link.hash === '#freight-assessment') {
         track('assessment_click');
@@ -87,6 +90,9 @@
   });
   if (['/demo/', '/en/demo/'].includes(url.pathname)) {
     document.addEventListener('hl-review-complete', () => track('demo_complete'), {once: true});
+  }
+  if (['/freight-email-automation/', '/en/freight-email-automation/'].includes(url.pathname)) {
+    document.addEventListener('hl-exercise-complete', () => track('exercise_complete'), {once: true});
   }
 
   const script = document.createElement('script');

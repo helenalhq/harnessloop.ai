@@ -2,7 +2,7 @@
 import json
 from html import escape
 
-from freight_guides import GUIDES, breadcrumb, guide_sources
+from freight_guides import GUIDE_DATE, GUIDES, breadcrumb, guide_sources
 from freight_page import PAGES, STANDARD_PRICE, STANDARD_USD
 
 ORIGIN = 'https://harnessloop.ai'
@@ -127,7 +127,7 @@ def structured(lang, slug, title, desc, image):
         headline, direct = GUIDES[slug][lang][:2]
         page['mainEntity'] = {
             '@type': 'Article', '@id': url + '#article', 'headline': headline, 'description': direct,
-            'mainEntityOfPage': {'@id': page['@id']}, 'inLanguage': page['inLanguage'],
+            'dateModified': GUIDE_DATE, 'mainEntityOfPage': {'@id': page['@id']}, 'inLanguage': page['inLanguage'],
             'author': provider, 'publisher': provider, 'image': image,
             'citation': [href for _, href in guide_sources(slug, lang)],
         }
