@@ -40,7 +40,11 @@ function visit(path, referrer = '', sessionStorage = tab) {
   const complete = () => listeners.dispatchEvent(new Event('hl-review-complete'));
   const exercise = () => listeners.dispatchEvent(new Event('hl-exercise-complete'));
   const copy = () => listeners.dispatchEvent(new Event('hl-lfd-copy'));
-  return {copy, view: report('pageview'), report, follow, complete, exercise, events: () =>
+  const triage = () => {
+    listeners.dispatchEvent(new Event('hl-triage-run'));
+    listeners.dispatchEvent(new Event('hl-triage-export'));
+  };
+  return {copy, triage, view: report('pageview'), report, follow, complete, exercise, events: () =>
     Array.from(window.vaq).slice(1).map(([kind, payload]) => report(kind, payload.name))};
 }
 
@@ -99,6 +103,14 @@ for (const [prefix,language] of [['/', 'zh'],['/en/','en']]) {
   page.copy();
   assert.deepEqual(page.events().map(e => e.payload.name), ['lfd_copy']);
   assert.deepEqual({...page.events()[0].payload.data}, {language, utm_source:'partner',utm_medium:'referral',utm_campaign:'lfd_checker'});
+  assert.ok(!JSON.stringify([page.view,...page.events()]).includes('private'));
+}
+for (const [prefix,language] of [['/', 'zh'],['/en/','en']]) {
+  const page = visit(prefix+'freight-email-triage/?utm_source=linkedin&utm_medium=social&utm_campaign=freight_triage&body=private#private');
+  page.triage();
+  page.triage();
+  assert.deepEqual(page.events().map(e => e.payload.name), ['triage_run','triage_export']);
+  for (const e of page.events()) assert.deepEqual({...e.payload.data}, {language, utm_source:'linkedin',utm_medium:'social',utm_campaign:'freight_triage'});
   assert.ok(!JSON.stringify([page.view,...page.events()]).includes('private'));
 }
 const blocked = {setItem() {throw Error('disabled')}};

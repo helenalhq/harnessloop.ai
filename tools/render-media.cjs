@@ -44,7 +44,7 @@ async function shareCards(page, lang) {
     const labelText = labels[Number(en)];
     const first = !en && zhBreaks[slug||'home'];
     const title = first && labelText.startsWith(first) ? first+'\n'+labelText.slice(first.length) : labelText;
-    const freight = ['demo','freight-assistant','freight-email-automation','shipment-exception-management','last-free-day-checker'].includes(slug);
+    const freight = ['demo','freight-assistant','freight-email-automation','shipment-exception-management','last-free-day-checker','freight-email-triage'].includes(slug);
     const img = data(freight?'freight-at-sea.webp':'hl-loop-sculpture.webp','image/webp');
     const label = freight ? (en?'Freight operations':'国际货代') : (en?'Workflow automation':'企业流程自动化');
     const name = `${slug||'home'}-${lang}.jpg`;

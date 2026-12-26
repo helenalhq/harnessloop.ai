@@ -10,7 +10,7 @@ from pathlib import Path
 from sources import SOURCES, audit, next_review
 
 documents = sorted(set(Path('dist').rglob('index.html')) - {Path('dist/index.html')})
-assert len(documents) == 26, 'Check all canonical pages in both languages'
+assert len(documents) == 28, 'Check all canonical pages in both languages'
 
 problems = []
 for path in documents:

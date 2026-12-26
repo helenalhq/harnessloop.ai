@@ -119,6 +119,7 @@ def checker(lang):
     </section>
     <div class="lfd-links">
       <a href="{base}shipment-exception-management/#dispatch-check">{t('查看双柜对照案例','Compare two containers')} →</a>
+      <a href="{base}freight-email-triage/">{t('免费邮件分类与归票','Free email triage tool')} →</a>
       <a href="{base}freight-email-automation/#practice">{t('练习邮件归票','Try the email exercise')} →</a>
       <a href="{base}freight-assistant/">{t('了解进口晨报自动化','Automate your import brief')} →</a>
       <a href="{base}contact/#freight-assessment">{t('申请免费安装评估','Request a setup assessment')} →</a>

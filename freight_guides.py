@@ -127,6 +127,7 @@ def add_guides(pages, lang):
               <p class="lead">{escape(direct)}</p>
               <p class="guide-credit">HarnessLoop <span aria-hidden="true">·</span> <time datetime="{GUIDE_DATE}">{'22 Dec 2026' if en else '2026.12.22'}</time></p>
               <div class="guide-jumps">
+                <a href="{prefix}freight-email-triage/">{'Free email triage tool' if en else '免费邮件分类与归票'} →</a>
                 <a href="{prefix}last-free-day-checker/">{'Free LFD checker' if en else '免费核对免堆日与放行'} →</a>
                 <a href="{'#practice' if matching else '#dispatch-check'}">{('Try the exercise' if en else '开始练习') if matching else ('Compare containers' if en else '对照两柜')} ↓</a>
                 <a href="#morning-brief">{'CSV template' if en else '晨报模板'} ↓</a>

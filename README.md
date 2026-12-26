@@ -12,7 +12,7 @@ npm test                  # routes, demo, motion, release policy, SEO and source
 npm run build:production  # explicit local production build
 ```
 
-`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). Each language has 13 canonical pages including the freight assistant, two operations guides and a free LFD checker. The freight offer lives in `freight_page.py` and the guide copy, heading anchors and references in `freight_guides.py`. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
+`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). Each language has 14 canonical pages including the freight assistant, two operations guides and two free freight tools. The freight offer lives in `freight_page.py` and the guide copy, heading anchors and references in `freight_guides.py`. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
 
 ### Indexing boundaries
 
@@ -63,11 +63,17 @@ Use one of these public links or a combination of the codes below. Do not includ
 | --- | --- |
 | utm_source (required) | linkedin, reddit, wechat, partner, newsletter |
 | utm_medium | social, community, referral, email |
-| utm_campaign | freight_email, freight_exceptions, freight_brief, freight_demo, lfd_checker |
+| utm_campaign | freight_email, freight_exceptions, freight_brief, freight_demo, lfd_checker, freight_triage |
 
 The current tab may cache approved codes and an expiry time in session storage. Internal navigation carries these codes to action events for up to 30 minutes. A new tagged visit replaces the codes. An untagged external entry clears them. If storage is disabled, only events on the tagged page have those codes.
 
 In Web Analytics, review [custom events](https://vercel.com/docs/analytics/custom-events) by language and campaign. `demo_complete` counts the first completed review per page load. `sample_click`, `assessment_click` and `email_click` count clicks on the sample brief, assessment link or contact email respectively. Count actual enquiries separately from messages received in the inbox.
+
+### Freight email triage
+
+The free worksheets at `/freight-email-triage/` and `/en/freight-email-triage/` accept up to 20 redacted messages separated by a line containing `---`. A CSV or tab-separated ledger of up to 500 rows is optional. Use booking, B/L, container and optionally job ID in that order, or label the columns. Preserve leading zeros. See `freight_triage.py` for examples and `dist/assets/triage-rules.mjs` for keyword detection and exact ID matching. Run `node triage-tests.mjs` after building and `node tools/render-media.cjs freight-email-triage` to regenerate share cards.
+
+The page uses local rules. It does not read mailboxes, persist messages or write matches back. Verify candidates against the original message and source records. CSV output contains identifiers and matched keywords, excluding the original subject and body. The first successful run and first copy or CSV download outside sample mode emit `triage_run` and `triage_export` once each per page load. No input or result values are sent. A run does not establish a correct match.
 
 ### Last Free Day checker
 

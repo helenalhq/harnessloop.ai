@@ -1,0 +1,84 @@
+.hl-studio .triage {max-width:1140px;padding:clamp(26px,3vw,42px) 0 52px}
+.triage [hidden] {display:none!important}
+.triage :is(h1,h2,p,dl,dd) {margin:0;max-width:none;color:inherit;font-family:var(--sans)}
+.triage .tr-kicker {font:600 .8rem/1.4 var(--mono);color:var(--accent);letter-spacing:.055em;text-transform:uppercase}
+.tr-intro .tr-kicker:before {content:"";width:28px;height:2px;background:currentColor;display:inline-block;margin:0 10px 4px 0}
+.hl-studio main .triage h1 {font-size:clamp(2rem,4.3vw,3.7rem);font-weight:600;letter-spacing:-.045em;line-height:1.12;text-wrap:balance;margin:12px 0}
+.hl-studio main .triage h1:lang(zh) {line-height:1.26;font-size:clamp(1.88rem,4vw,3.3rem);letter-spacing:-.025em}
+.tr-intro p:last-child {font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.55;color:var(--muted)}
+.triage :is(button,textarea) {font:inherit;min-width:0;margin:0}
+.triage :is(button,summary) {cursor:pointer}
+.triage button {border:0;color:var(--accent);background:transparent;padding:6px 0;min-height:42px}
+.triage :is(a,button) {color:var(--accent);font-weight:600;font-size:.95rem}
+.triage :is(a,button):hover {text-decoration:underline;text-underline-offset:.2em}
+.tr-toolbar,.tr-line,.tr-actions,.tr-footer,#tr-picker {display:flex;align-items:center;gap:6px 14px;justify-content:space-between;flex-wrap:wrap}
+.tr-toolbar {margin:24px 0 12px;gap:0 10px}
+.tr-toolbar span {display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem}
+.triage #tr-sample-note {background:var(--accent-soft);color:#76381f;padding:10px 16px;border-left:3px solid var(--accent);margin:0 0 14px}
+.tr-grid {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:18px;box-shadow:0 10px 28px #172a2010}
+.triage :is(.tr-input,.tr-review) {padding:clamp(20px,2.6vw,36px);min-width:0}
+.tr-input {background:var(--white);border-radius:18px 0 0 18px;border:1px solid var(--line);border-right:0}
+.tr-line label {font-weight:600;font-size:1.21rem;letter-spacing:-.018em}
+.tr-line small {color:var(--muted);font-size:.88rem;font-weight:500;margin-left:4px}
+.tr-line :is(a,button) {font-size:.9rem;min-height:32px;line-height:32px;padding:0}
+#tr-clear {color:var(--muted)}
+.tr-input p,.triage .tr-small {color:var(--muted);line-height:1.48;font-size:.92rem}
+.tr-input .tr-line+p {margin:5px 0 11px}
+.triage textarea {display:block;width:100%;max-width:100%;min-height:7rem;resize:vertical;border:1px solid #abb5a8;border-radius:9px;background:white;font:1rem/1.5 var(--sans);padding:12px 14px;color:var(--ink);margin-bottom:18px}
+.triage textarea::placeholder {color:#687269;opacity:1}
+.triage textarea[readonly] {background:#f6f7f1}
+.triage #tr-ledger {font-family:var(--mono);font-size:.94rem;tab-size:4}
+.triage #tr-error {font-size:1rem;color:#8c331b;border-left:3px solid currentColor;padding-left:12px;margin-bottom:14px}
+.triage #tr-run {display:flex;align-items:center;gap:20px;justify-content:space-between;color:var(--white);background:var(--ink);padding:10px 18px;border-radius:9px;font-size:1rem;width:100%;margin-bottom:14px}
+.triage #tr-run:hover {background:var(--forest-raised);text-decoration:none}
+#tr-run span {font-size:1.2rem;line-height:1.25}
+.tr-review {display:flex;flex-direction:column;color:var(--on-forest);background:var(--forest);border-radius:0 18px 18px 0;scroll-margin-top:15px;overflow-wrap:anywhere}
+.tr-review .tr-kicker,.tr-review #tr-count {color:var(--on-forest-accent);font-weight:600}
+.tr-review #tr-count {font-size:.88rem}
+.triage h2 {font-size:clamp(1.55rem,2.5vw,2rem);line-height:1.25;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.triage h2:lang(zh) {letter-spacing:0}
+.tr-review :is(h2+p,.tr-small) {color:var(--on-forest-muted);line-height:1.55;margin-top:10px}
+.tr-review .tr-small {margin-top:auto;border-top:1px solid var(--forest-line);padding-top:16px}
+.tr-review button {color:var(--on-forest)}
+.tr-review #tr-try {margin-top:18px;color:var(--on-forest-accent);text-align:left}
+.tr-review #tr-empty {margin:auto 0;padding:42px 0 22px}
+#tr-empty svg {display:block;margin-bottom:34px;color:var(--on-forest-accent);max-width:100%}
+.tr-review :focus-visible,.tr-review:focus-visible {outline:2px solid var(--on-forest-accent);outline-offset:3px}
+#tr-picker {justify-content:flex-start;gap:6px;margin:18px 0}
+#tr-picker button {min-height:38px;border:1px solid var(--forest-line);border-radius:7px;font-size:.87rem;font-weight:550;padding:6px 10px}
+#tr-picker button[aria-pressed=true] {color:var(--forest);background:var(--on-forest)}
+.triage #tr-preview:not(:empty) {color:var(--on-forest-muted);font-size:.94rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-bottom:8px}
+.triage #tr-facts {margin:18px 0;padding:18px 0;border-block:1px solid var(--forest-line);display:grid;gap:6px;line-height:1.5}
+#tr-facts dt,#tr-next strong {color:var(--on-forest-accent);font-size:.87rem;font-weight:600}
+#tr-facts dt:not(:first-child) {margin-top:8px}
+#tr-facts dd {white-space:pre-line;max-height:12rem;overflow:auto;scrollbar-color:#a4b6a2 var(--forest-raised)}
+#tr-next p {line-height:1.55;margin-top:4px}
+#tr-next details {margin-top:14px}
+#tr-next summary {font-size:.94rem;color:var(--on-forest-accent);font-weight:600}
+.tr-actions {margin:20px 0;justify-content:flex-start}
+.tr-actions button:first-child {border-radius:8px;background:var(--on-forest);color:var(--forest);padding:9px 14px}
+.tr-review #tr-feedback:not(:empty) {font-size:.94rem;margin-bottom:15px;color:var(--on-forest-accent)}
+.tr-back {display:none}
+.triage .tr-help {display:grid;grid-template-columns:.85fr 1.45fr;gap:24px 52px;padding:clamp(38px,5vw,62px) 0 32px;scroll-margin-top:12px}
+.tr-help a {display:block;margin-top:10px}
+.tr-help p {color:var(--muted);margin:10px 0 14px}
+.tr-help details {border-top:1px solid var(--line);padding:16px 0}
+.tr-help summary {font-size:1.1rem;font-weight:600;line-height:1.4}
+.tr-footer {border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:900px){
+  .tr-grid,.triage .tr-help {grid-template-columns:minmax(0,1fr)}
+  .tr-input {border-radius:16px 16px 0 0;border-right:1px solid var(--line)}
+  .tr-review {border-radius:0 0 16px 16px}
+  .tr-review .tr-back {display:inline-block;color:var(--on-forest-accent);margin-top:12px}
+  .triage #tr-ledger {font-size:1rem}
+}
+@media(max-width:550px){
+  .tr-toolbar {margin:14px 0 5px}
+  .triage :is(.tr-input,.tr-review) {padding:20px 16px}
+  .tr-line label {font-size:1.08rem}
+  .triage textarea {padding:10px}
+  .tr-line :is(a,button) {font-size:.87rem}
+  #tr-empty svg {width:190px;margin-bottom:18px}
+  .tr-review #tr-empty {padding:20px 0}
+  .triage #tr-run {padding:12px 16px}
+}

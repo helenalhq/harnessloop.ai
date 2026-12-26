@@ -1,7 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo','freight-assistant','freight-email-automation','shipment-exception-management','last-free-day-checker'];
+const routes=['','how-it-works','data-factory','research','contact','privacy','faq','solutions','demo','freight-assistant','freight-email-automation','shipment-exception-management','last-free-day-checker','freight-email-triage'];
 for(const lang of ['zh','en'])for(const route of routes){const prefix=lang==='en'?'en/':(route?'':'zh/');const html=readFileSync(`dist/${prefix}${route?route+'/':''}index.html`,'utf8');assert.match(html,new RegExp(`lang="${lang==='zh'?'zh-CN':'en'}"`));assert.match(html,/name="viewport"/);assert.match(html,/name="robots" content="(?:noindex,nofollow|index,follow)"/);assert.match(html,/data-language=/);for(const m of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)){const p=m[1];assert.ok(existsSync(`dist${p}${p.endsWith('/')?'index.html':''}`),`Broken link: ${p}`);} if(lang==='en'){const body=html.replace(/<a class="language".*?<\/a>/,'');assert.ok(!/[\u4e00-\u9fff]/.test(body),`Chinese in English ${route}`);}}
 for (const [homePath, solutionPath, otherPath, contactPath, heading, freight, medical] of [
   ['/zh/', '/solutions/', '/en/solutions/', '/contact/', '如何设计与部署企业 AI 助手', '货代智能助手', '医学文献及情报管理助手'],

@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>免费货代邮件分类与归票工具 | HarnessLoop</title><meta name="description" content="在浏览器中批量分类中英文货代邮件，提取订舱号、提单号和柜号，对照 Excel 台账识别一票多柜、缺号和冲突。免费导出 CSV，无需登录。"><meta name="robots" content="noindex,nofollow"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://harnessloop.ai/#organization","name":"HarnessLoop","url":"https://harnessloop.ai","email":"contact@harnessloop.ai","alternateName":"哈洛智能"},{"@type":"WebSite","@id":"https://harnessloop.ai/#website","url":"https://harnessloop.ai","name":"HarnessLoop","publisher":{"@id":"https://harnessloop.ai/#organization"},"inLanguage":["zh-CN","en"]},{"@type":"WebPage","@id":"https://harnessloop.ai/freight-email-triage/#webpage","url":"https://harnessloop.ai/freight-email-triage/","name":"免费货代邮件分类与归票工具 | HarnessLoop","description":"在浏览器中批量分类中英文货代邮件，提取订舱号、提单号和柜号，对照 Excel 台账识别一票多柜、缺号和冲突。免费导出 CSV，无需登录。","inLanguage":"zh-CN","isPartOf":{"@id":"https://harnessloop.ai/#website"},"about":{"@id":"https://harnessloop.ai/#organization"},"image":"https://harnessloop.ai/assets/share/freight-email-triage-zh.jpg","mainEntity":{"@type":"WebApplication","name":"免费货代邮件分类与归票工具","url":"https://harnessloop.ai/freight-email-triage/","description":"在浏览器中批量分类中英文货代邮件，提取订舱号、提单号和柜号，对照 Excel 台账识别一票多柜、缺号和冲突。免费导出 CSV，无需登录。","inLanguage":"zh-CN","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@id":"https://harnessloop.ai/#organization"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}}]}</script><link rel="canonical" href="https://harnessloop.ai/freight-email-triage/"><link rel="alternate" hreflang="zh-CN" href="https://harnessloop.ai/freight-email-triage/"><link rel="alternate" hreflang="en" href="https://harnessloop.ai/en/freight-email-triage/"><link rel="alternate" hreflang="x-default" href="https://harnessloop.ai/en/freight-email-triage/"><meta property="og:type" content="website"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="免费货代邮件分类与归票工具 | HarnessLoop"><meta property="og:description" content="在浏览器中批量分类中英文货代邮件，提取订舱号、提单号和柜号，对照 Excel 台账识别一票多柜、缺号和冲突。免费导出 CSV，无需登录。"><meta property="og:url" content="https://harnessloop.ai/freight-email-triage/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://harnessloop.ai/assets/share/freight-email-triage-zh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HarnessLoop · 免费货代邮件分类与归票工具"><meta name="twitter:image" content="https://harnessloop.ai/assets/share/freight-email-triage-zh.jpg"><meta name="twitter:image:alt" content="HarnessLoop · 免费货代邮件分类与归票工具"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="免费货代邮件分类与归票工具 | HarnessLoop"><meta name="twitter:description" content="在浏览器中批量分类中英文货代邮件，提取订舱号、提单号和柜号，对照 Excel 台账识别一票多柜、缺号和冲突。免费导出 CSV，无需登录。"><meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#f8f7f2"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/business.css"><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/freight-triage.css"><script type="module" src="/assets/freight-triage.js"></script><script defer src="/assets/app.js"></script><script defer src="/assets/motion.js"></script></head><body class="hl-studio"><a class="skip" href="#main">跳转到主要内容</a><header><div class="wrap nav"><a class="brand" href="/zh/" aria-label="HarnessLoop 首页"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="主导航"><a href="/freight-assistant/">货代助手</a><a href="/demo/">交互演示</a><a href="/solutions/">业务示例</a><a href="/how-it-works/">工作原理</a><a href="/faq/">常见问题</a></nav><div class="navtools"><a class="language" href="/en/freight-email-triage/" data-language="en" lang="en" aria-label="EN · Switch to English">EN</a><a class="hl-nav-contact" href="/contact/">联系合作</a><button class="menu" aria-label="切换导航" aria-expanded="false" aria-controls="navigation"><span aria-hidden="true"></span></button></div></div></header><main id="main"><div class="triage wrap">
+      <div class="tr-intro">
+        <p class="tr-kicker">免费货代工具</p>
+        <h1>货代邮件分类与归票</h1>
+        <p>粘贴中英文来信，识别业务类型，再按订舱号、提单号和柜号核对台账。</p>
+      </div>
+      <div id="tr-app" hidden>
+        <div class="tr-toolbar">
+          <span><svg width="16" height="18" viewBox="0 0 18 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6a4 4 0 0 1 8 0v2m-4 4v3"/></svg>本页处理 · 无需登录</span>
+          <button type="button" id="tr-demo" aria-pressed="false">试用四封示例邮件 →</button>
+        </div>
+        <p id="tr-sample-note" hidden>正在试用虚构邮件和台账。返回自己的记录即可恢复原先的输入。</p>
+        <template id="tr-example-mail">到港时间确认 · BK-20432
+请核实 BOX-C 的预计到港时间。
+---
+免堆期变更 · BL-031
+这份延期通知涉及哪只柜？请确认最新免堆截止日。
+---
+船司放行 · BK-20431
+请确认 BOX-C 的扣留是否已解除。
+---
+进口询价
+请报下月上海到长滩的整柜运价。</template>
+        <template id="tr-example-rows">订舱号,提单号,柜号
+BK-20431,BL-031,BOX-A
+BK-20431,BL-031,BOX-B
+BK-20432,BL-032,BOX-C</template>
+        <div class="tr-grid">
+          <div class="tr-input">
+            <div class="tr-line">
+              <label for="tr-mail">邮件内容</label>
+              <button type="button" id="tr-clear">清空</button>
+            </div>
+            <p id="tr-mail-hint">粘贴脱敏后的主题和正文。多封邮件用单独一行 --- 分隔，最多 20 封。</p>
+            <textarea id="tr-mail" rows="5" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="tr-mail-hint" placeholder="到港时间确认 · BK-20432
+请核实 BOX-C 的预计到港时间。"></textarea>
+            <div class="tr-line">
+              <label for="tr-ledger">货运台账 <small>选填</small></label>
+              <a href="#tr-format">格式说明 ↓</a>
+            </div>
+            <p id="tr-ledger-hint">从 Excel 复制订舱号、提单号、柜号三列。每柜一行。</p>
+            <textarea id="tr-ledger" rows="4" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="tr-ledger-hint" placeholder="订舱号,提单号,柜号
+BK-20431,BL-031,BOX-A
+BK-20431,BL-031,BOX-B
+BK-20432,BL-032,BOX-C"></textarea>
+            <p id="tr-error" role="alert" hidden></p>
+            <button type="button" id="tr-run">分类并归票 <span aria-hidden="true">→</span></button>
+            <p class="tr-small">仅用本地规则。邮件、编号和台账不会上传或保存到网站。</p>
+          </div>
+          <section class="tr-review" id="tr-output" tabindex="-1" aria-labelledby="tr-heading">
+            <div class="tr-line">
+              <p class="tr-kicker" id="tr-heading">归票结果</p>
+              <span id="tr-count"></span>
+            </div>
+            <div id="tr-empty">
+              <svg viewBox="0 0 262 81" width="262" height="81" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 25V15h57v9m-49-9V7h57v29h-7" opacity=".55"/>
+                <rect x="1" y="25" width="62" height="43" rx="5"/><path d="m4 28 28 21 28-21M4 65l19-23m37 23L41 42"/>
+                <path d="M77 45h68" stroke-dasharray="4 6"/><path d="m141 40 6 5-6 5"/>
+                <path d="M162 23 232 8l26 11v43l-26 11-70-7zM162 23l70 10 26-14M232 33v40m13-48v42m-7-30v26m14-33v28"/>
+                <path d="M170 30v30m8-29v29m8-28v29m8-28v29m8-28v28m8-27v28m8-27v28m8-27v27" stroke-width="3"/>
+              </svg>
+              <h2>先从一封邮件开始</h2>
+              <p>只贴邮件，就能查看类别、识别出的编号和跟进建议。加上台账，还能核对候选货票和冲突行。</p>
+              <button id="tr-try" type="button">看一票多柜怎么处理 →</button>
+            </div>
+            <div id="tr-results" hidden>
+              <div id="tr-picker" role="group" aria-label="选择邮件"></div>
+              <div role="status" aria-atomic="true">
+                <p id="tr-preview"></p>
+                <h2 id="tr-state"></h2>
+                <p id="tr-reason"></p>
+              </div>
+              <dl id="tr-facts"></dl>
+              <div id="tr-next"></div>
+              <div class="tr-actions">
+                <button type="button" id="tr-copy">复制本封摘要</button>
+                <button type="button" id="tr-ask">复制追问</button>
+                <button type="button" id="tr-save">导出全部 CSV ↓</button>
+              </div>
+              <p id="tr-feedback" role="status"></p>
+              <textarea id="tr-fallback" readonly hidden rows="5" aria-label="手动复制"></textarea>
+            </div>
+            <p class="tr-small">归票建议需人工确认。不会发送邮件或改写台账。</p>
+            <a id="tr-back" class="tr-back" href="#tr-mail">返回修改 ↑</a>
+          </section>
+        </div>
+      </div>
+      <noscript><p>自动分类需要 JavaScript。也可以使用下方的手动核对步骤。</p></noscript>
+      <section class="tr-help" id="tr-format">
+        <div><h2>归票方法与限制</h2>
+          <p>不用台账也能分类。加上台账才能核对具体货票。</p>
+          <a href="/freight-email-automation/#practice">练习三封 Outlook 邮件归票 →</a>
+          <a href="/last-free-day-checker/">免费核对免堆截止日与放行 →</a>
+        </div>
+        <div><details open><summary>如何粘贴台账？</summary><p>从 Excel 复制三列，依次为订舱号、提单号、柜号。可加第四列业务编号，每柜一行，空列保留分隔符。带表头时，可调整列顺序或只提供其中几列。支持制表符和单行 CSV，最多 500 行。编号用 3 至 48 个英文字母、数字或分隔符，至少含一位数字。请保留前导零。</p></details><details><summary>怎样判断邮件属于哪一票？</summary><p>用完整编号逐项核对，忽略大小写。所有识别出的编号只共同指向一行时，才列为唯一候选。同一提单关联多柜时可补充柜号。编号分属多票或有编号查不到时，请先核对来源。不会用客户名、相似号码或日期猜测货票。</p></details><details><summary>分类结果能直接用来回复吗？</summary><p>分类使用中英文关键词，可同时标出多类事务。比如“是否已放行”会进入放行类，实际放行状态仍需核实。只粘贴最新来信，删除旧线程、签名和无关编号。不会读取附件、发送回信或修改台账。</p></details></div>
+      </section>
+      <div class="tr-footer">
+        <a href="/freight-assistant/">了解如何从邮件生成进口晨报 →</a>
+        <a href="/contact/#freight-assessment">申请免费安装评估 →</a>
+      </div>
+    </div></main><footer class="site-foot"><div class="wrap footer-grid">
+    <div><a class="brand" href="/zh/"><span class="logo" aria-hidden="true"></span>HarnessLoop</a>
+    <p>按业务定制的私有 AI 助手</p></div>
+    <div class="footer-links"><a href="/research/">实践笔记</a><a href="/data-factory/">数据工厂</a><a href="/faq/">常见问题</a><a href="/privacy/">隐私说明</a></div>
+    <a class="footer-mail" href="mailto:contact@harnessloop.ai">contact@harnessloop.ai</a></div>
+    <div class="wrap footer-base"><span>© 2026 HarnessLoop</span><span>一次性部署 · 年度维保 · 无按坐席订阅</span></div></footer></body></html>

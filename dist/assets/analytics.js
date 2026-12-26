@@ -12,7 +12,7 @@
   const allowed = {
     utm_source: ['linkedin', 'wechat', 'reddit', 'partner', 'newsletter'],
     utm_medium: ['social', 'community', 'referral', 'email'],
-    utm_campaign: ['freight_email', 'freight_exceptions', 'freight_brief', 'freight_demo', 'lfd_checker']
+    utm_campaign: ['freight_email', 'freight_exceptions', 'freight_brief', 'freight_demo', 'lfd_checker', 'freight_triage']
   };
   function campaignCodes(params) {
     const codes = {};
@@ -53,7 +53,7 @@
     return current;
   }
   const campaign = attribution();
-  const actions = new Set(['demo_complete', 'exercise_complete', 'template_click', 'lfd_copy',
+  const actions = new Set(['demo_complete', 'exercise_complete', 'template_click', 'lfd_copy', 'triage_run', 'triage_export',
     'sample_click', 'assessment_click', 'email_click']);
 
   window.va = window.va || function () {
@@ -97,6 +97,11 @@
 
   if (['/last-free-day-checker/', '/en/last-free-day-checker/'].includes(url.pathname)) {
     document.addEventListener('hl-lfd-copy', () => track('lfd_copy'), {once: true});
+  }
+
+  if (['/freight-email-triage/', '/en/freight-email-triage/'].includes(url.pathname)) {
+    document.addEventListener('hl-triage-run', () => track('triage_run'), {once: true});
+    document.addEventListener('hl-triage-export', () => track('triage_export'), {once: true});
   }
 
   const script = document.createElement('script');

@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Freight Email Triage &amp; Shipment Matching Tool | HarnessLoop</title><meta name="description" content="Classify freight emails and match booking, bill of lading and container numbers to pasted spreadsheet rows. Flag conflicts and export a CSV. Free, no login."><meta name="robots" content="noindex,nofollow"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://harnessloop.ai/#organization","name":"HarnessLoop","url":"https://harnessloop.ai","email":"contact@harnessloop.ai"},{"@type":"WebSite","@id":"https://harnessloop.ai/#website","url":"https://harnessloop.ai","name":"HarnessLoop","publisher":{"@id":"https://harnessloop.ai/#organization"},"inLanguage":["zh-CN","en"]},{"@type":"WebPage","@id":"https://harnessloop.ai/en/freight-email-triage/#webpage","url":"https://harnessloop.ai/en/freight-email-triage/","name":"Free Freight Email Triage & Shipment Matching Tool | HarnessLoop","description":"Classify freight emails and match booking, bill of lading and container numbers to pasted spreadsheet rows. Flag conflicts and export a CSV. Free, no login.","inLanguage":"en","isPartOf":{"@id":"https://harnessloop.ai/#website"},"about":{"@id":"https://harnessloop.ai/#organization"},"image":"https://harnessloop.ai/assets/share/freight-email-triage-en.jpg","mainEntity":{"@type":"WebApplication","name":"Free Freight Email Triage & Shipment Matching Tool","url":"https://harnessloop.ai/en/freight-email-triage/","description":"Classify freight emails and match booking, bill of lading and container numbers to pasted spreadsheet rows. Flag conflicts and export a CSV. Free, no login.","inLanguage":"en","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@id":"https://harnessloop.ai/#organization"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}}]}</script><link rel="canonical" href="https://harnessloop.ai/en/freight-email-triage/"><link rel="alternate" hreflang="zh-CN" href="https://harnessloop.ai/freight-email-triage/"><link rel="alternate" hreflang="en" href="https://harnessloop.ai/en/freight-email-triage/"><link rel="alternate" hreflang="x-default" href="https://harnessloop.ai/en/freight-email-triage/"><meta property="og:type" content="website"><meta property="og:site_name" content="HarnessLoop"><meta property="og:title" content="Free Freight Email Triage &amp; Shipment Matching Tool | HarnessLoop"><meta property="og:description" content="Classify freight emails and match booking, bill of lading and container numbers to pasted spreadsheet rows. Flag conflicts and export a CSV. Free, no login."><meta property="og:url" content="https://harnessloop.ai/en/freight-email-triage/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://harnessloop.ai/assets/share/freight-email-triage-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HarnessLoop · Free Freight Email Triage &amp; Shipment Matching Tool"><meta name="twitter:image" content="https://harnessloop.ai/assets/share/freight-email-triage-en.jpg"><meta name="twitter:image:alt" content="HarnessLoop · Free Freight Email Triage &amp; Shipment Matching Tool"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free Freight Email Triage &amp; Shipment Matching Tool | HarnessLoop"><meta name="twitter:description" content="Classify freight emails and match booking, bill of lading and container numbers to pasted spreadsheet rows. Flag conflicts and export a CSV. Free, no login."><meta name="generator" content="HarnessLoop static site"><meta name="theme-color" content="#f8f7f2"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/business.css"><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/freight-triage.css"><script type="module" src="/assets/freight-triage.js"></script><script defer src="/assets/app.js"></script><script defer src="/assets/motion.js"></script></head><body class="hl-studio"><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="/en/" aria-label="HarnessLoop home"><span class="logo" aria-hidden="true"></span>HarnessLoop</a><nav class="navlinks" id="navigation" aria-label="Main navigation"><a href="/en/freight-assistant/">Freight assistant</a><a href="/en/demo/">Demo</a><a href="/en/solutions/">Examples</a><a href="/en/how-it-works/">How it works</a><a href="/en/faq/">FAQ</a></nav><div class="navtools"><a class="language" href="/freight-email-triage/" data-language="zh" lang="zh-CN" aria-label="切换到中文">中文</a><a class="hl-nav-contact" href="/en/contact/">Contact</a><button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><span aria-hidden="true"></span></button></div></div></header><main id="main"><div class="triage wrap">
+      <div class="tr-intro">
+        <p class="tr-kicker">Free freight tool</p>
+        <h1>Freight email triage &amp; matching</h1>
+        <p>Sort freight emails by topic and match them to shipments by booking, B/L or container number.</p>
+      </div>
+      <div id="tr-app" hidden>
+        <div class="tr-toolbar">
+          <span><svg width="16" height="18" viewBox="0 0 18 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6a4 4 0 0 1 8 0v2m-4 4v3"/></svg>In your browser · No login</span>
+          <button type="button" id="tr-demo" aria-pressed="false">Try four sample emails →</button>
+        </div>
+        <p id="tr-sample-note" hidden>Fictional inbox and ledger. Return to your entries to restore your own work.</p>
+        <template id="tr-example-mail">Arrival update · BK-20432
+Could you confirm the ETA for BOX-C?
+---
+Storage extension · BL-031
+Which container does the new last free day apply to?
+---
+Carrier release · BK-20431
+Has the hold on BOX-C been lifted?
+---
+Rate request
+Please quote a full container from Shanghai to Long Beach next month.</template>
+        <template id="tr-example-rows">Booking,B/L,Container
+BK-20431,BL-031,BOX-A
+BK-20431,BL-031,BOX-B
+BK-20432,BL-032,BOX-C</template>
+        <div class="tr-grid">
+          <div class="tr-input">
+            <div class="tr-line">
+              <label for="tr-mail">Email text</label>
+              <button type="button" id="tr-clear">Clear all</button>
+            </div>
+            <p id="tr-mail-hint">Paste a redacted subject and body. Separate up to 20 emails with --- on its own line.</p>
+            <textarea id="tr-mail" rows="5" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="tr-mail-hint" placeholder="Arrival update · BK-20432
+Could you confirm the ETA for BOX-C?"></textarea>
+            <div class="tr-line">
+              <label for="tr-ledger">Shipment ledger <small>Optional</small></label>
+              <a href="#tr-format">Format help ↓</a>
+            </div>
+            <p id="tr-ledger-hint">Paste three columns from Excel — booking, B/L, container. One row per container.</p>
+            <textarea id="tr-ledger" rows="4" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="tr-ledger-hint" placeholder="Booking,B/L,Container
+BK-20431,BL-031,BOX-A
+BK-20431,BL-031,BOX-B
+BK-20432,BL-032,BOX-C"></textarea>
+            <p id="tr-error" role="alert" hidden></p>
+            <button type="button" id="tr-run">Classify &amp; match <span aria-hidden="true">→</span></button>
+            <p class="tr-small">Local rules only. Your emails, IDs and records stay on this page.</p>
+          </div>
+          <section class="tr-review" id="tr-output" tabindex="-1" aria-labelledby="tr-heading">
+            <div class="tr-line">
+              <p class="tr-kicker" id="tr-heading">Match review</p>
+              <span id="tr-count"></span>
+            </div>
+            <div id="tr-empty">
+              <svg viewBox="0 0 262 81" width="262" height="81" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 25V15h57v9m-49-9V7h57v29h-7" opacity=".55"/>
+                <rect x="1" y="25" width="62" height="43" rx="5"/><path d="m4 28 28 21 28-21M4 65l19-23m37 23L41 42"/>
+                <path d="M77 45h68" stroke-dasharray="4 6"/><path d="m141 40 6 5-6 5"/>
+                <path d="M162 23 232 8l26 11v43l-26 11-70-7zM162 23l70 10 26-14M232 33v40m13-48v42m-7-30v26m14-33v28"/>
+                <path d="M170 30v30m8-29v29m8-28v29m8-28v29m8-28v28m8-27v28m8-27v28m8-27v27" stroke-width="3"/>
+              </svg>
+              <h2>Start with one email</h2>
+              <p>An email is enough to see topics, references and next steps. Add a ledger to see matching rows and conflicts.</p>
+              <button id="tr-try" type="button">See a multi-container example →</button>
+            </div>
+            <div id="tr-results" hidden>
+              <div id="tr-picker" role="group" aria-label="Select email"></div>
+              <div role="status" aria-atomic="true">
+                <p id="tr-preview"></p>
+                <h2 id="tr-state"></h2>
+                <p id="tr-reason"></p>
+              </div>
+              <dl id="tr-facts"></dl>
+              <div id="tr-next"></div>
+              <div class="tr-actions">
+                <button type="button" id="tr-copy">Copy summary</button>
+                <button type="button" id="tr-ask">Copy follow-up</button>
+                <button type="button" id="tr-save">Export all CSV ↓</button>
+              </div>
+              <p id="tr-feedback" role="status"></p>
+              <textarea id="tr-fallback" readonly hidden rows="5" aria-label="Manual copy"></textarea>
+            </div>
+            <p class="tr-small">Review suggestions before use. No emails sent or records changed.</p>
+            <a id="tr-back" class="tr-back" href="#tr-mail">Edit entries ↑</a>
+          </section>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to classify emails or use the manual steps below.</p></noscript>
+      <section class="tr-help" id="tr-format">
+        <div><h2>Matching rules &amp; limits</h2>
+          <p>Use a ledger when you need a shipment match. Classification works without one.</p>
+          <a href="/en/freight-email-automation/#practice">Practice with three Outlook emails →</a>
+          <a href="/en/last-free-day-checker/">Check Last Free Day and holds →</a>
+        </div>
+        <div><details open><summary>How do I paste my spreadsheet?</summary><p>Copy three columns from Excel in this order — booking, B/L and container. An optional fourth column holds a job ID. Use one row per container and keep delimiters for blanks. Include headers to reorder or omit columns. Paste up to 500 tab-separated or CSV rows, one record per line. Use 3–48 characters per ID with at least one digit. Keep leading zeros.</p></details><details><summary>How does shipment matching work?</summary><p>Each recognized ID is checked in full, ignoring case. Only one row shared by all the IDs can be a single candidate. A shared bill may need a container number. Check mixed or unknown IDs against the source. Names and similar numbers do not determine a match.</p></details><details><summary>Can I act on a category alone?</summary><p>English and Chinese keywords may identify several topics. A question about a hold still counts as a release topic. Verify the actual status separately. Paste only the latest message without signatures, quoted history or unrelated IDs. This tool cannot read attachments, send replies or edit your records.</p></details></div>
+      </section>
+      <div class="tr-footer">
+        <a href="/en/freight-assistant/">From inbox to import morning brief →</a>
+        <a href="/en/contact/#freight-assessment">Request a free setup assessment →</a>
+      </div>
+    </div></main><footer class="site-foot"><div class="wrap footer-grid">
+    <div><a class="brand" href="/en/"><span class="logo" aria-hidden="true"></span>HarnessLoop</a>
+    <p>Private AI assistants built around your work.</p></div>
+    <div class="footer-links"><a href="/en/research/">Field notes</a><a href="/en/data-factory/">Data factory</a><a href="/en/faq/">FAQ</a><a href="/en/privacy/">Privacy</a></div>
+    <a class="footer-mail" href="mailto:contact@harnessloop.ai">contact@harnessloop.ai</a></div>
+    <div class="wrap footer-base"><span>© 2026 HarnessLoop</span><span>One-time setup · Annual maintenance · No per-seat subscription</span></div></footer></body></html>

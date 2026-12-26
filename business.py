@@ -210,7 +210,8 @@ def home_body(lang):
                 mail=f'<a href="{prefix}freight-email-automation/">{mail}</a>',
                 check=f'<a href="{prefix}shipment-exception-management/">{check}</a>')
             tool = '免费核对免堆截止日与放行状态' if lang == 'zh' else 'Free LFD and release checker'
-            summary += f' <a href="{prefix}last-free-day-checker/">{tool} →</a>'
+            triage = '邮件分类与归票' if lang == 'zh' else 'Email triage and matching'
+            summary += f' <a href="{prefix}freight-email-triage/">{triage} →</a> · <a href="{prefix}last-free-day-checker/">{tool} →</a>'
         choices.append(f'<button type="button" id="hl-switch-{asset}" data-case-open aria-controls="{case_id}" aria-pressed="false"><span aria-hidden="true">{len(choices)+1:02}</span>{short_label}</button>')
         steps = []
         for i, (label, value) in enumerate(zip(c['node_labels'], nodes)):

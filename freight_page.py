@@ -168,6 +168,7 @@ def add_freight(pages, lang):
       <section class="wrap hl-showcases" aria-labelledby="freight-features-title">
         <h2 id="freight-features-title">{escape(c['features_title'])}</h2>
         <ol class="hl-run-steps hl-freight-page-cards">{_cards(c['features'])}</ol>
+        <p><a class="hl-biz-text" href="{base}freight-email-triage/">{'Classify and match your freight emails for free' if en else '免费分类邮件并核对货票'} →</a></p>
         <p><a class="hl-biz-text" href="{base}freight-email-automation/#practice">{'Try matching three Outlook emails to shipments' if en else '动手试试三封 Outlook 邮件如何归票、归柜'} <span aria-hidden="true">→</span></a></p>
         {walkthrough(lang)}
       </section>
