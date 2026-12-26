@@ -78,6 +78,7 @@ BK-20432,BL-032,BOX-C"></textarea>
                 <button type="button" id="tr-ask">复制追问</button>
                 <button type="button" id="tr-save">导出全部 CSV ↓</button>
               </div>
+              <button type="button" id="tr-brief" hidden>带入异常晨报</button>
               <p id="tr-feedback" role="status"></p>
               <textarea id="tr-fallback" readonly hidden rows="5" aria-label="手动复制"></textarea>
             </div>
@@ -90,10 +91,11 @@ BK-20432,BL-032,BOX-C"></textarea>
       <section class="tr-help" id="tr-format">
         <div><h2>归票方法与限制</h2>
           <p>不用台账也能分类。加上台账才能核对具体货票。</p>
+          <a href="/freight-morning-brief/">用邮件和台账生成异常晨报 →</a>
           <a href="/freight-email-automation/#practice">练习三封 Outlook 邮件归票 →</a>
           <a href="/last-free-day-checker/">免费核对免堆截止日与放行 →</a>
         </div>
-        <div><details open><summary>如何粘贴台账？</summary><p>从 Excel 复制三列，依次为订舱号、提单号、柜号。可加第四列业务编号，每柜一行，空列保留分隔符。带表头时，可调整列顺序或只提供其中几列。支持制表符和单行 CSV，最多 500 行。编号用 3 至 48 个英文字母、数字或分隔符，至少含一位数字。请保留前导零。</p></details><details><summary>怎样判断邮件属于哪一票？</summary><p>用完整编号逐项核对，忽略大小写。所有识别出的编号只共同指向一行时，才列为唯一候选。同一提单关联多柜时可补充柜号。编号分属多票或有编号查不到时，请先核对来源。不会用客户名、相似号码或日期猜测货票。</p></details><details><summary>分类结果能直接用来回复吗？</summary><p>分类使用中英文关键词，可同时标出多类事务。比如“是否已放行”会进入放行类，实际放行状态仍需核实。只粘贴最新来信，删除旧线程、签名和无关编号。不会读取附件、发送回信或修改台账。</p></details></div>
+        <div><details open><summary>如何粘贴台账？</summary><p>从 Excel 复制三列，依次为订舱号、提单号、柜号。可加第四列业务编号，每柜一行，空列保留分隔符。带表头可调列序或分别提供主单号（MBL）、分单号（HBL）。无编号行将单列提示。支持制表符和单行 CSV，最多 500 行。编号用 3 至 48 个英文字母、数字或分隔符，至少含一位数字。请保留前导零。</p></details><details><summary>怎样判断邮件属于哪一票？</summary><p>用完整编号逐项核对，忽略大小写。所有识别出的编号只共同指向一行时，才列为唯一候选。明确列出的同票多柜会一起显示，范围不明时请补充柜号。编号分属多票或有编号查不到时，请先核对来源。不会用客户名、相似号码或日期猜测货票。</p></details><details><summary>分类结果能直接用来回复吗？</summary><p>分类使用中英文关键词，可同时标出多类事务。比如“是否已放行”会进入放行类，实际放行状态仍需核实。只粘贴最新来信，删除旧线程、签名和无关编号。不会读取附件、发送回信或修改台账。</p></details></div>
       </section>
       <div class="tr-footer">
         <a href="/freight-assistant/">了解如何从邮件生成进口晨报 →</a>

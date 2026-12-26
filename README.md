@@ -12,7 +12,7 @@ npm test                  # routes, demo, motion, release policy, SEO and source
 npm run build:production  # explicit local production build
 ```
 
-`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). Each language has 14 canonical pages including the freight assistant, two operations guides and two free freight tools. The freight offer lives in `freight_page.py` and the guide copy, heading anchors and references in `freight_guides.py`. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
+`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). Each language has 15 canonical pages including the freight assistant, two operations guides and three free freight tools. The freight offer lives in `freight_page.py` and the guide copy, heading anchors and references in `freight_guides.py`. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
 
 ### Indexing boundaries
 
@@ -63,15 +63,25 @@ Use one of these public links or a combination of the codes below. Do not includ
 | --- | --- |
 | utm_source (required) | linkedin, reddit, wechat, partner, newsletter |
 | utm_medium | social, community, referral, email |
-| utm_campaign | freight_email, freight_exceptions, freight_brief, freight_demo, lfd_checker, freight_triage |
+| utm_campaign | freight_email, freight_exceptions, freight_brief, freight_demo, lfd_checker, freight_triage, morning_brief |
 
 The current tab may cache approved codes and an expiry time in session storage. Internal navigation carries these codes to action events for up to 30 minutes. A new tagged visit replaces the codes. An untagged external entry clears them. If storage is disabled, only events on the tagged page have those codes.
 
 In Web Analytics, review [custom events](https://vercel.com/docs/analytics/custom-events) by language and campaign. `demo_complete` counts the first completed review per page load. `sample_click`, `assessment_click` and `email_click` count clicks on the sample brief, assessment link or contact email respectively. Count actual enquiries separately from messages received in the inbox.
 
+### Freight exception morning brief
+
+The end-to-end workspace lives at `/freight-morning-brief/` and `/en/freight-morning-brief/`. Build the shell and header-only templates with `morning_brief.py`. To update the two share cards run `node tools/render-media.cjs freight-morning-brief` in the media environment below.
+
+- `dist/assets/brief-mail.mjs` takes pasted messages via the worksheet or reads UTF-8 TXT and plain-text MIME parts in EML files. Use up to 20 messages, 60,000 extracted characters, 2 MiB per file and 6 MiB total. No attachments or HTML rendering.
+- `dist/assets/brief-files.mjs` reads CSV, tab-separated text and the first worksheet of a standard XLSX file. The file limit is 5 MiB, with a 100,000-character ledger limit and at most 500 data rows. Flatten formulas to values before import. Password-protected workbooks, old XLS files and macros are unsupported. Native spreadsheet import needs DOMParser and DecompressionStream for compressed worksheets. Paste values if unavailable. Exports use XLSX text cells, frozen headers and a filter.
+- `dist/assets/brief-rules.mjs` uses the shared triage and LFD rule modules. A clearly labeled ISO date in a single-row match may supply an unverified notice. No release or booking follows from email text. Conflicts, missing IDs and ambiguous messages stay visible until manually checked. A skipped ledger line has its own follow-up. Changing a deadline clears the source, and changing pickup clears its appointment. Copied reports and exports include IDs, owners and notes. Raw message text stays out of both.
+- The two standalone tools can open a new on-site brief tab. Hand-off is opt-in via a single same-origin postMessage exchange between the opening and opened tabs, with no customer payload in URLs or web storage. Refreshing or leaving the page discards the worksheet. Never test with customer data.
+- `brief_generate`, `brief_combined` (mail and shipment records), `brief_link` (manual linking), `brief_copy` and `brief_excel` (download click) are counted once per production page load outside examples. Events carry only language and preapproved attribution codes. They do not measure the correctness of a match, delivery of a file or a sale.
+
 ### Freight email triage
 
-The free worksheets at `/freight-email-triage/` and `/en/freight-email-triage/` accept up to 20 redacted messages separated by a line containing `---`. A CSV or tab-separated ledger of up to 500 rows is optional. Use booking, B/L, container and optionally job ID in that order, or label the columns. Preserve leading zeros. See `freight_triage.py` for examples and `dist/assets/triage-rules.mjs` for keyword detection and exact ID matching. Run `node triage-tests.mjs` after building and `node tools/render-media.cjs freight-email-triage` to regenerate share cards.
+The free worksheets at `/freight-email-triage/` and `/en/freight-email-triage/` accept up to 20 redacted messages separated by a line containing `---`. A CSV or tab-separated ledger of up to 500 rows is optional. MBL and HBL can occupy separate named columns. Empty-ID rows are flagged. Multiple named containers can be grouped if they unambiguously belong to the same shipment. Use booking, B/L, container and optionally job ID in that order, or label the columns. Preserve leading zeros. See `freight_triage.py` for examples and `dist/assets/triage-rules.mjs` for keyword detection and exact ID matching. Run `node triage-tests.mjs` after building and `node tools/render-media.cjs freight-email-triage` to regenerate share cards.
 
 The page uses local rules. It does not read mailboxes, persist messages or write matches back. Verify candidates against the original message and source records. CSV output contains identifiers and matched keywords, excluding the original subject and body. The first successful run and first copy or CSV download outside sample mode emit `triage_run` and `triage_export` once each per page load. No input or result values are sent. A run does not establish a correct match.
 

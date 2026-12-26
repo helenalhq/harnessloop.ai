@@ -20,6 +20,66 @@ for(const [topic,zh,en] of [
 }
 assert.deepEqual(kinds('ETA changed. 询问是否已放行，LFD 有变化吗？'),['release','free','schedule']);
 assert.deepEqual(kinds('Please confirm receipt.'),[]);
+assert.deepEqual(kinds('Please hold the rate for BKG6602 until Friday.'),['quote']);
+assert.deepEqual(kinds('Can you hold our ocean freight rates?'),['quote']);
+assert.deepEqual(kinds('请保价至周五。'),['quote']);
+assert.deepEqual(kinds('Please hold the rate. A customs hold remains.'),['release','quote']);
+assert.deepEqual(kinds('Carrier hold on BOX-B'),['release']);
+
+// A master reference cannot silently disappear from the conflict check.
+const jobs = [
+  'Booking,B/L,Container,Job ID',
+  'BKG6601,20000001,MSCU1234567,J-100',
+  'BKG6601,20000001,MSCU7654321,J-100',
+  'BKG6602,20000002,MSCU3333333,J-200',
+].join('\n');
+for (const label of ['主单号','主提单号','分单号','分提单号','提单号','MBL No.','H/B/L #','Master B/L','House Bill of Lading',
+  '主单号（MBL）：','分提单号为','主单号是','House B/L number is']) {
+  assert.equal(one('订舱号 BKG6602，'+label+' 20000001，请核实到港时间',jobs).status,'conflict',label);
+}
+const masters = 'Booking,MBL,HBL,Container\nBK-001,123456,654321,BOX-A\nBK-002,654321,123456,BOX-B';
+for (const format of [masters, masters.replace('MBL,HBL','主单号,分提单号'), masters.replace('MBL,HBL','Master B/L,House Bill of Lading'),
+  masters.replace('MBL,HBL','主单号（MBL）,HBL (分单号)')]){
+  const r = one('M/B/L 123456，分单号 654321',format);
+  assert.deepEqual(r.refs,[{kind:'mbl',value:'123456'},{kind:'hbl',value:'654321'}]);
+  assert.equal(r.status,'candidate');
+  assert.equal(r.rows[0].container,'BOX-A');
+  assert.equal(one('B/L: 123456',format).status,'multiple');
+  assert.equal(one('主单号 123456，HBL 123456',format).status,'conflict');
+}
+assert.equal(one('MBL 123456','HBL\n123456').status,'unknown');
+assert.equal(one('HBL 123456','MBL,B/L\n444555,123456').status,'unknown');
+assert.equal(one('主单号 123456','B/L\n123456').status,'candidate');
+assert.equal(one('BKG6601，分单号 555555',jobs).status,'conflict');
+const twoBoxes = '提单号 20000001 下两只柜 MSCU1234567、MSCU7654321 的免堆截止日均延至周五';
+assert.equal(one(twoBoxes,jobs).status,'group');
+assert.deepEqual(one(twoBoxes,jobs).rows.map(r=>r.line),[2,3]);
+assert.equal(one('提单号 20000001',jobs).status,'multiple');
+assert.equal(one('BL-031 BOX-A BOX-B').status,'group');
+assert.equal(one('BOX-A BOX-B').status,'group');
+assert.equal(one('BOX-A BOX-B BOX-C').status,'conflict');
+assert.equal(one('BOX-A BOX-B BOX-D').status,'conflict');
+assert.equal(one('BOX-A BOX-B BL-032').status,'conflict');
+assert.equal(one('BOX-A BOX-B','Container\nBOX-A\nBOX-B').status,'conflict');
+assert.equal(one('BOX-A BOX-B','Container,Booking,Job ID\nBOX-A,BK-001,J-001\nBOX-B,BK-002,J-001').status,'conflict');
+assert.equal(one('BOX-A BOX-B','Container,MBL,HBL\nBOX-A,123456,000222\nBOX-B,123456,000333').status,'conflict');
+assert.equal(one('BOX-A BOX-B',sheet+'\nBK-20431,BL-031,BOX-A,JOB-001').status,'conflict');
+
+// Keep non-ID fields available to the morning brief without leaking them in ordinary exports.
+for (const lang of ['zh','en']){
+  const data = ledger(readFileSync('dist/assets/import-morning-brief-'+lang+'.csv','utf8'));
+  assert.equal(data.rows.length,3);
+  assert.deepEqual(data.skipped,[5]);
+  assert.equal(one('BOX-C',data).status,'candidate');
+  assert.ok(data.rows[0].cells[lang==='zh'?'原码头免堆截止':'Original storage LFD']);
+}
+const data = ledger('柜号,备注,__proto__\nBOX-A,甲，乙,private\n,不归票,\nBOX-B,,');
+assert.equal(data.rows[0].cells['备注'],'甲，乙');
+assert.equal(Object.getPrototypeOf(data.rows[0].cells),null);
+assert.doesNotMatch(JSON.stringify(one('BOX-A',data)),/private|备注/);
+assert.deepEqual(data.skipped,[3]);
+assert.equal(data.rows[1].line,4);
+assert.deepEqual(ledger('ABC-012,,\n,,').skipped,[2]);
 assert.deepEqual(one('订舱号：ＢＫ－２０４３１，柜号 BOX-b').rows.map(r=>r.line),[3]);
 assert.equal(one('BL-031 / BK-20431').status,'multiple');
 assert.equal(one('BL-031 BOX-B').status,'candidate');
@@ -59,6 +119,8 @@ for(const suffix of [
   const r = one('BOX-C\n'+suffix);
   assert.equal(r.status,'candidate',suffix);
   assert.equal(r.quoted,true);
+  assert.equal(r.current,'BOX-C');
+  assert.equal(Object.keys(r).includes('current'),false);
   assert.equal(r.evidence.length,0);
 }
 assert.equal(one('From: sender\nSent: Monday\nSubject: BL-031').status,'multiple');
@@ -72,8 +134,10 @@ for(const [mail,rows,message,line=0] of [
   [Array(21).fill('x').join('\n---\n'),'','mailSize'], ['x',many+'\nTTL-111,,','ledgerSize'],
   ['x','x'.repeat(100001),'ledgerSize'], ['x','Booking,B/L,Container','noRows'],
   ['x','Booking,Booking\nBK-123,BK-321','columns',1], ['x','"BK-123,,','columns',1],
+  ['x','Container,Carrier status,carrier status\nBOX-A,hold,clear','columns',1],
   ['x','abc,def','columns',1], ['x','Booking,B/L\nBK-123','columns',2],
-  ['x','ABC-012,,\n,,','emptyRow',2], ['x','Booking\n=123','identifier',2],
+  ['x','Booking,B/L\n,','emptyRow',2], ['x','Booking\n=123','identifier',2],
+  ['x',many+'\n,,','ledgerSize'],
   [Array.from({length:41},(_,i)=>'BK-'+i).join(' '),'','tooMany'],
 ]) assert.throws(()=>triage(mail,rows),{message,line});
 

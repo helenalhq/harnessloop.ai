@@ -3,6 +3,7 @@ import json
 from html import escape
 
 from lfd_checker import SLUG as LFD
+from morning_brief import SLUG as BRIEF
 from freight_triage import SLUG as TRIAGE
 from freight_guides import GUIDE_DATE, GUIDES, breadcrumb, guide_sources
 from freight_page import PAGES, STANDARD_PRICE, STANDARD_USD
@@ -138,7 +139,7 @@ def structured(lang, slug, title, desc, image):
             'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': ORIGIN + href, 'name': label}
                                 for i, (label, href) in enumerate(breadcrumb(slug, lang), start=1)],
         }
-    elif slug in (LFD, TRIAGE):
+    elif slug in (LFD, TRIAGE, BRIEF):
         page['mainEntity'] = {
             '@type': 'WebApplication', 'name': title, 'url': url, 'description': desc,
             'inLanguage': page['inLanguage'], 'applicationCategory': 'BusinessApplication',

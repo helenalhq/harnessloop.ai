@@ -19,18 +19,22 @@
             <button id="lfd-clear" type="button">Clear container</button></div>
           <p class="lfd-hint">Use terminal dates. Check the default against local time.</p>
           <div class="lfd-fields" role="group" aria-labelledby="lfd-label">
-            <label><span>Review date</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-review" data-field="review" autocomplete="off"></label>
-            <label><span>Planned pickup</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-pickup" data-field="pickup" autocomplete="off"></label>
-            <label><span>Recorded LFD</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-original" data-field="original" autocomplete="off"></label>
-            <label><span>Notice LFD (optional)</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-notice" data-field="notice" autocomplete="off"></label>
-            <label><span>Verified deadline</span><select id="lfd-source" data-field="source"><option value="unknown">Unverified / estimate only</option><option value="original">Recorded LFD verified</option><option value="notice">Notice LFD verified</option></select></label>
-            <label><span>Carrier release</span><select id="lfd-carrier" data-field="carrier"><option value="unknown">Unverified</option><option value="hold">On hold</option><option value="clear">Released</option></select></label>
-            <label><span>Customs release</span><select id="lfd-customs" data-field="customs"><option value="unknown">Unverified</option><option value="hold">On hold</option><option value="clear">Released</option></select></label>
-            <label><span>Terminal availability</span><select id="lfd-terminal" data-field="terminal"><option value="unknown">Unverified</option><option value="hold">Unavailable</option><option value="clear">Available</option></select></label>
-            <label><span>Pickup appointment</span><select id="lfd-slot" data-field="slot"><option value="unknown">Unverified</option><option value="needed">Not booked</option><option value="booked">Booked</option><option value="exempt">Not required</option></select></label>
+            <label for="lfd-container"><span>Container ID (optional)</span>
+              <input id="lfd-container" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"
+                placeholder="Include the ID in handoffs and briefs">
+            </label>
+            <label for="lfd-review"><span>Review date</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-review" data-field="review" autocomplete="off"></label>
+            <label for="lfd-pickup"><span>Planned pickup</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-pickup" data-field="pickup" autocomplete="off"></label>
+            <label for="lfd-original"><span>Recorded LFD</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-original" data-field="original" autocomplete="off"></label>
+            <label for="lfd-notice"><span>Notice LFD (optional)</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-notice" data-field="notice" autocomplete="off"></label>
+            <label for="lfd-source"><span>Verified deadline</span><select id="lfd-source" data-field="source"><option value="unknown">Unverified / estimate only</option><option value="original">Recorded LFD verified</option><option value="notice">Notice LFD verified</option></select></label>
+            <label for="lfd-carrier"><span>Carrier release</span><select id="lfd-carrier" data-field="carrier"><option value="unknown">Unverified</option><option value="hold">On hold</option><option value="clear">Released</option></select></label>
+            <label for="lfd-customs"><span>Customs release</span><select id="lfd-customs" data-field="customs"><option value="unknown">Unverified</option><option value="hold">On hold</option><option value="clear">Released</option></select></label>
+            <label for="lfd-terminal"><span>Terminal availability</span><select id="lfd-terminal" data-field="terminal"><option value="unknown">Unverified</option><option value="hold">Unavailable</option><option value="clear">Available</option></select></label>
+            <label for="lfd-slot"><span>Pickup appointment</span><select id="lfd-slot" data-field="slot"><option value="unknown">Unverified</option><option value="needed">Not booked</option><option value="booked">Booked</option><option value="exempt">Not required</option></select></label>
           </div>
-          <p id="lfd-error" role="alert" hidden>Complete or clear invalid dates.</p>
-          <p class="lfd-hint lfd-local">No login. Entries stay on this page. No live terminal or carrier lookup.</p>
+          <p id="lfd-error" role="alert" hidden></p>
+          <p class="lfd-hint lfd-local">No login. Entries stay in your browser. No live terminal or carrier lookup.</p>
           <a class="lfd-jump" href="#lfd-result">See review ↓</a>
         </div>
         <section class="lfd-panel" id="lfd-result" tabindex="-1" aria-labelledby="lfd-state">
@@ -53,6 +57,7 @@
             <button type="button" id="lfd-ask">Copy follow-up</button>
             <button type="button" id="lfd-save">Save TXT ↓</button>
           </div>
+          <button type="button" id="lfd-brief" disabled></button>
           <p id="lfd-feedback" role="status"></p>
           <a class="lfd-jump" href="#lfd-label">↑ Edit entries</a>
           <textarea id="lfd-fallback" aria-label="Copy manually" readonly hidden rows="6"></textarea>
@@ -70,6 +75,7 @@
       <div><details open><summary>What is the Last Free Day (LFD)?</summary><p>Here it means the last day of free terminal storage for a loaded import container. Check empty returns separately. Days remaining equal the LFD minus your review date, in local calendar days. This tool does not calculate fees, free time or gate hours.</p></details><details open><summary>Which date applies if my sources disagree?</summary><p>Match the container, terminal and charge first. Keep both dates and select one only after checking with the responsible party. Leave estimates and extension requests unverified.</p></details><details open><summary>Does an extension clear a container for pickup?</summary><p>An extension alone cannot authorize pickup. If a notice covers only A, check B separately. Confirm carrier and customs release, terminal availability, charges and appointment window against current records before dispatch.</p></details></div>
     </section>
     <div class="lfd-links">
+      <a href="/en/freight-morning-brief/">Free freight exception brief →</a>
       <a href="/en/shipment-exception-management/#dispatch-check">Compare two containers →</a>
       <a href="/en/freight-email-triage/">Free email triage tool →</a>
       <a href="/en/freight-email-automation/#practice">Try the email exercise →</a>

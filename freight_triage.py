@@ -30,11 +30,11 @@ def worksheet(lang):
     mail = '\n---\n'.join(sample)
     questions = [
         (t('如何粘贴台账？','How do I paste my spreadsheet?'),
-         t('从 Excel 复制三列，依次为订舱号、提单号、柜号。可加第四列业务编号，每柜一行，空列保留分隔符。带表头时，可调整列顺序或只提供其中几列。支持制表符和单行 CSV，最多 500 行。编号用 3 至 48 个英文字母、数字或分隔符，至少含一位数字。请保留前导零。',
-           'Copy three columns from Excel in this order — booking, B/L and container. An optional fourth column holds a job ID. Use one row per container and keep delimiters for blanks. Include headers to reorder or omit columns. Paste up to 500 tab-separated or CSV rows, one record per line. Use 3–48 characters per ID with at least one digit. Keep leading zeros.')),
+         t('从 Excel 复制三列，依次为订舱号、提单号、柜号。可加第四列业务编号，每柜一行，空列保留分隔符。带表头可调列序或分别提供主单号（MBL）、分单号（HBL）。无编号行将单列提示。支持制表符和单行 CSV，最多 500 行。编号用 3 至 48 个英文字母、数字或分隔符，至少含一位数字。请保留前导零。',
+           'Copy three columns from Excel in this order — booking, B/L and container. An optional fourth column holds a job ID. Use one row per container and keep delimiters for blanks. Headers allow separate MBL and HBL columns. Rows without IDs are flagged. Paste up to 500 tab-separated or CSV rows, one record per line. Use 3–48 characters per ID with at least one digit. Keep leading zeros.')),
         (t('怎样判断邮件属于哪一票？','How does shipment matching work?'),
-         t('用完整编号逐项核对，忽略大小写。所有识别出的编号只共同指向一行时，才列为唯一候选。同一提单关联多柜时可补充柜号。编号分属多票或有编号查不到时，请先核对来源。不会用客户名、相似号码或日期猜测货票。',
-           'Each recognized ID is checked in full, ignoring case. Only one row shared by all the IDs can be a single candidate. A shared bill may need a container number. Check mixed or unknown IDs against the source. Names and similar numbers do not determine a match.')),
+         t('用完整编号逐项核对，忽略大小写。所有识别出的编号只共同指向一行时，才列为唯一候选。明确列出的同票多柜会一起显示，范围不明时请补充柜号。编号分属多票或有编号查不到时，请先核对来源。不会用客户名、相似号码或日期猜测货票。',
+           'Each recognized ID is checked in full, ignoring case. Only one row shared by all the IDs can be a single candidate. Explicit containers on one shipment can be grouped. Check the scope of a shared bill. Check mixed or unknown IDs against the source. Names and similar numbers do not determine a match.')),
         (t('分类结果能直接用来回复吗？','Can I act on a category alone?'),
          t('分类使用中英文关键词，可同时标出多类事务。比如“是否已放行”会进入放行类，实际放行状态仍需核实。只粘贴最新来信，删除旧线程、签名和无关编号。不会读取附件、发送回信或修改台账。',
            'English and Chinese keywords may identify several topics. A question about a hold still counts as a release topic. Verify the actual status separately. Paste only the latest message without signatures, quoted history or unrelated IDs. This tool cannot read attachments, send replies or edit your records.')),
@@ -104,6 +104,7 @@ def worksheet(lang):
                 <button type="button" id="tr-ask">{t('复制追问','Copy follow-up')}</button>
                 <button type="button" id="tr-save">{t('导出全部 CSV','Export all CSV')} ↓</button>
               </div>
+              <button type="button" id="tr-brief" hidden>{t('带入异常晨报','Create a morning brief')} ↗</button>
               <p id="tr-feedback" role="status"></p>
               <textarea id="tr-fallback" readonly hidden rows="5" aria-label="{t('手动复制','Manual copy')}"></textarea>
             </div>
@@ -116,6 +117,7 @@ def worksheet(lang):
       <section class="tr-help" id="tr-format">
         <div><h2>{t('归票方法与限制','Matching rules &amp; limits')}</h2>
           <p>{t('不用台账也能分类。加上台账才能核对具体货票。','Use a ledger when you need a shipment match. Classification works without one.')}</p>
+          <a href="{base}freight-morning-brief/">{t('用邮件和台账生成异常晨报','Build a morning brief from emails and a ledger')} →</a>
           <a href="{base}freight-email-automation/#practice">{t('练习三封 Outlook 邮件归票','Practice with three Outlook emails')} →</a>
           <a href="{base}last-free-day-checker/">{t('免费核对免堆截止日与放行','Check Last Free Day and holds')} →</a>
         </div>

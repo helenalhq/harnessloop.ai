@@ -22,7 +22,7 @@ def checker(lang):
             control = f'<select id="lfd-{key}" data-field="{key}">{options}</select>'
         else:
             control = f'<input type="date" min="1000-01-01" max="9999-12-31" id="lfd-{key}" data-field="{key}" autocomplete="off">'
-        return f'<label><span>{t(zh, english)}</span>{control}</label>'
+        return f'<label for="lfd-{key}"><span>{t(zh, english)}</span>{control}</label>'
 
     pending = ('unknown', '待核实', 'Unverified')
     release = [pending, ('hold', '未放行', 'On hold'), ('clear', '已放行', 'Released')]
@@ -67,6 +67,10 @@ def checker(lang):
             <button id="lfd-clear" type="button">{t('清空本柜','Clear container')}</button></div>
           <p class="lfd-hint">{t('按码头当地日期填写，请核对设备默认日期。','Use terminal dates. Check the default against local time.')}</p>
           <div class="lfd-fields" role="group" aria-labelledby="lfd-label">
+            <label for="lfd-container"><span>{t('柜号（选填）','Container ID (optional)')}</span>
+              <input id="lfd-container" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"
+                placeholder="{t('填入后会带入清单和晨报','Include the ID in handoffs and briefs')}">
+            </label>
             {field('review', '核对日', 'Review date')}
             {field('pickup', '计划提柜日', 'Planned pickup')}
             {field('original', '原免堆截止日', 'Recorded LFD')}
@@ -77,8 +81,8 @@ def checker(lang):
             {field('terminal', '码头可提状态', 'Terminal availability', access)}
             {field('slot', '提柜预约', 'Pickup appointment', slots)}
           </div>
-          <p id="lfd-error" role="alert" hidden>{t('请补全或清除无效的日期。','Complete or clear invalid dates.')}</p>
-          <p class="lfd-hint lfd-local">{t('无需登录，输入仅在本页处理。不会查询码头或船司系统。','No login. Entries stay on this page. No live terminal or carrier lookup.')}</p>
+          <p id="lfd-error" role="alert" hidden></p>
+          <p class="lfd-hint lfd-local">{t('无需登录，输入仅在浏览器内处理。不会查询码头或船司系统。','No login. Entries stay in your browser. No live terminal or carrier lookup.')}</p>
           <a class="lfd-jump" href="#lfd-result">{t('查看核对结果','See review')} ↓</a>
         </div>
         <section class="lfd-panel" id="lfd-result" tabindex="-1" aria-labelledby="lfd-state">
@@ -101,6 +105,7 @@ def checker(lang):
             <button type="button" id="lfd-ask">{t('复制追问','Copy follow-up')}</button>
             <button type="button" id="lfd-save">{t('下载 TXT','Save TXT')} ↓</button>
           </div>
+          <button type="button" id="lfd-brief" disabled></button>
           <p id="lfd-feedback" role="status"></p>
           <a class="lfd-jump" href="#lfd-label">↑ {t('返回修改','Edit entries')}</a>
           <textarea id="lfd-fallback" aria-label="{t('手动复制','Copy manually')}" readonly hidden rows="6"></textarea>
@@ -118,6 +123,7 @@ def checker(lang):
       <div>{explanations}</div>
     </section>
     <div class="lfd-links">
+      <a href="{base}freight-morning-brief/">{t('免费生成货代异常晨报','Free freight exception brief')} →</a>
       <a href="{base}shipment-exception-management/#dispatch-check">{t('查看双柜对照案例','Compare two containers')} →</a>
       <a href="{base}freight-email-triage/">{t('免费邮件分类与归票','Free email triage tool')} →</a>
       <a href="{base}freight-email-automation/#practice">{t('练习邮件归票','Try the email exercise')} →</a>

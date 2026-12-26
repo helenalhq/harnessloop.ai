@@ -78,6 +78,7 @@ BK-20432,BL-032,BOX-C"></textarea>
                 <button type="button" id="tr-ask">Copy follow-up</button>
                 <button type="button" id="tr-save">Export all CSV ↓</button>
               </div>
+              <button type="button" id="tr-brief" hidden>Create a morning brief</button>
               <p id="tr-feedback" role="status"></p>
               <textarea id="tr-fallback" readonly hidden rows="5" aria-label="Manual copy"></textarea>
             </div>
@@ -90,10 +91,11 @@ BK-20432,BL-032,BOX-C"></textarea>
       <section class="tr-help" id="tr-format">
         <div><h2>Matching rules &amp; limits</h2>
           <p>Use a ledger when you need a shipment match. Classification works without one.</p>
+          <a href="/en/freight-morning-brief/">Build a morning brief from emails and a ledger →</a>
           <a href="/en/freight-email-automation/#practice">Practice with three Outlook emails →</a>
           <a href="/en/last-free-day-checker/">Check Last Free Day and holds →</a>
         </div>
-        <div><details open><summary>How do I paste my spreadsheet?</summary><p>Copy three columns from Excel in this order — booking, B/L and container. An optional fourth column holds a job ID. Use one row per container and keep delimiters for blanks. Include headers to reorder or omit columns. Paste up to 500 tab-separated or CSV rows, one record per line. Use 3–48 characters per ID with at least one digit. Keep leading zeros.</p></details><details><summary>How does shipment matching work?</summary><p>Each recognized ID is checked in full, ignoring case. Only one row shared by all the IDs can be a single candidate. A shared bill may need a container number. Check mixed or unknown IDs against the source. Names and similar numbers do not determine a match.</p></details><details><summary>Can I act on a category alone?</summary><p>English and Chinese keywords may identify several topics. A question about a hold still counts as a release topic. Verify the actual status separately. Paste only the latest message without signatures, quoted history or unrelated IDs. This tool cannot read attachments, send replies or edit your records.</p></details></div>
+        <div><details open><summary>How do I paste my spreadsheet?</summary><p>Copy three columns from Excel in this order — booking, B/L and container. An optional fourth column holds a job ID. Use one row per container and keep delimiters for blanks. Headers allow separate MBL and HBL columns. Rows without IDs are flagged. Paste up to 500 tab-separated or CSV rows, one record per line. Use 3–48 characters per ID with at least one digit. Keep leading zeros.</p></details><details><summary>How does shipment matching work?</summary><p>Each recognized ID is checked in full, ignoring case. Only one row shared by all the IDs can be a single candidate. Explicit containers on one shipment can be grouped. Check the scope of a shared bill. Check mixed or unknown IDs against the source. Names and similar numbers do not determine a match.</p></details><details><summary>Can I act on a category alone?</summary><p>English and Chinese keywords may identify several topics. A question about a hold still counts as a release topic. Verify the actual status separately. Paste only the latest message without signatures, quoted history or unrelated IDs. This tool cannot read attachments, send replies or edit your records.</p></details></div>
       </section>
       <div class="tr-footer">
         <a href="/en/freight-assistant/">From inbox to import morning brief →</a>

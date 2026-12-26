@@ -30,7 +30,7 @@
 .lfd .lfd-local {margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}
 .lfd-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 19px;margin-top:21px}
 .lfd-fields label {display:grid;gap:6px;min-width:0;align-content:end;font-size:.92rem;line-height:1.3;font-weight:600}
-.lfd-fields label:nth-child(5) {grid-column:1/-1}
+.lfd-fields label:is([for=lfd-container],[for=lfd-source]) {grid-column:1/-1}
 .lfd-fields :is(input,select) {appearance:auto;display:block;box-sizing:border-box;min-height:45px;border:1px solid #b9c0b4;border-radius:8px;width:100%;max-width:100%;background:#fff;color:var(--ink);padding:8px 10px;font-size:1rem;font-weight:500}
 .lfd-fields input::-webkit-date-and-time-value {text-align:left}
 .lfd-fields input:invalid {border-color:var(--accent)}
@@ -50,6 +50,9 @@
 .lfd-actions {justify-content:flex-start;gap:8px 15px;margin-top:18px}
 .lfd-actions button {color:var(--on-forest);font-size:.93rem}
 .lfd-actions button:first-child {padding:10px 16px;background:var(--on-forest);color:var(--forest);border-radius:8px}
+.lfd #lfd-brief {width:100%;margin-top:12px;border:1px solid var(--forest-line);border-radius:8px;color:var(--on-forest-accent);padding:10px 14px;line-height:1.45}
+.lfd #lfd-brief:not(:disabled):hover {background:var(--forest-raised)}
+.lfd :is(#lfd-id,#lfd-other,.lfd-preview) {overflow-wrap:anywhere;min-width:0}
 .lfd .lfd-panel :focus-visible,.lfd-panel:focus-visible {outline:2px solid var(--on-forest-accent);outline-offset:3px}
 .lfd #lfd-feedback {font-size:.92rem;color:var(--on-forest-accent)}
 .lfd #lfd-feedback:not(:empty) {margin-top:10px}

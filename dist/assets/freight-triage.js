@@ -1,10 +1,11 @@
-import {triage} from './triage-rules.mjs';
+import {ledger, triage} from './triage-rules.mjs';
 
 const en = document.documentElement.lang === 'en';
 const t = (zh, english) => en ? english : zh;
 const el = id => document.getElementById('tr-' + id);
 const labels = {
-  booking:t('订舱号','Booking'), bill:t('提单号','B/L'), container:t('柜号','Container'),
+  booking:t('订舱号','Booking'), bill:t('提单号','B/L'), mbl:t('主单号','MBL'),
+  hbl:t('分单号','HBL'), container:t('柜号','Container'),
   job:t('业务编号','Job ID'), reference:t('编号','ID'),
 };
 const categories = {
@@ -12,7 +13,7 @@ const categories = {
   free:[t('免堆与滞期','Free time & charges'),t('逐柜确认适用的免堆截止日。','Confirm the applicable Last Free Day per container.')],
   schedule:[t('船期与到港','Schedule & arrival'),t('向船司核实最新船期及当地时间。','Verify the latest schedule and local time with the carrier.')],
   pickup:[t('提送货与预约','Pickup & delivery'),t('核实放行、地址和预约时段。','Check release, address and appointment window.')],
-  quote:[t('询价与报价','Rates & quotes'),t('核对起运港、目的港、箱型及货好时间。','Check origin, destination, equipment and cargo-ready date.')],
+  quote:[t('询价与报价','Rates & quotes'),t('核对报价有效期、起运港、目的港、箱型及货好时间。','Check rate validity, origin, destination, equipment and cargo-ready date.')],
   payment:[t('费用与付款','Billing & payment'),t('与原账单及付款记录核对，勿仅凭邮件付款。','Reconcile with billing records before any payment.')],
   documents:[t('文件与单证','Documents'),t('核对文件版本及提交期限。','Check the document version and submission deadline.')],
   booking:[t('订舱','Booking'),t('核实订舱确认及相关截点。','Verify the booking confirmation and cutoffs.')],
@@ -20,6 +21,7 @@ const categories = {
 };
 const outcomes = {
   candidate: [t('找到一行候选','One candidate'), t('识别出的编号共同指向这一行。请与原信复核。','All recognized IDs point to this row. Verify against the original email.')],
+  group: [t('同票多柜，逐柜复核','Multiple containers on one shipment'),t('邮件中的柜号分别匹配同一票下的不同记录。请逐柜确认适用范围。','Each named container matches a separate row on the same shipment. Verify the update for each container.')],
   multiple: [t('多行候选','Multiple rows'),t('编号同时匹配多行。请按柜号或业务编号进一步区分。','Several rows share the IDs. Check the container or job ID.')],
   conflict: [t('编号冲突，暂不归票','Conflicting references'),t('没有一行能匹配全部编号。先确认是否混入其他货票或旧邮件。','No row matches all IDs. Check for other shipments or quoted messages.')],
   unknown: [t('台账未命中','No matching row'),t('请检查编号拼写、列顺序和台账范围。','Check spelling, column order and ledger coverage.')],
@@ -27,7 +29,7 @@ const outcomes = {
   noLedger: [t('已提取编号','References found'),t('未提供台账。粘贴台账后重新运行，即可查看候选货票。','Add your ledger and run again to identify candidate rows.')],
 };
 const errors = {
-  columns:t('请核对分隔符、引号和列数。无表头时粘贴三列或四列。','Check delimiters, quotes and column count. Use three or four columns without headers.'),
+  columns:t('请核对分隔符、引号、重复列名和列数。无表头时粘贴三列或四列。','Check delimiters, quotes, duplicate headers and column count. Use three or four columns without headers.'),
   identifier:t('编号须为 3–48 位，包含数字。仅用英文字母、数字和 . / - _ 分隔符。','Use 3–48 characters per ID including a digit. Use letters, digits and . / - _ separators.'),
   emptyRow:t('这一行缺少可用的货运编号，请删除空记录。','This row has no usable shipment ID. Remove empty records.'),
   noRows:t('台账只有表头。请补充数据行或留空。','Add ledger rows below the header or leave the ledger blank.'),
@@ -44,7 +46,7 @@ const quoteNote = t('已略过部分历史引用。仍请核对原信。','Some 
 const demoText = el('demo').textContent;
 const backText = el('back').textContent;
 const sampleLabel = t('示例','Sample');
-const work = {mail:'', ledger:'', batch:[], index:0};
+const work = {mail:'', ledger:'', batch:[], skipped:[], index:0};
 let current = work;
 const sample = () => current !== work;
 
@@ -53,6 +55,9 @@ function followup(result) {
   const parts = result.refs.map(r=>r.value).join(sep);
   if (result.status === 'conflict') return t('来信中的编号未能对应同一行记录。烦请按货票确认下列编号的对应关系。','Could you confirm which IDs belong together for each shipment? ') + parts;
   if (result.status === 'multiple') return t('烦请确认这封邮件具体适用于哪些柜号或业务编号？相关编号为 ','Which containers or job IDs does this update cover for ') + parts + t('。','?');
+  if (type === 'quote' && /\b(?:holds?|holding|held)\b|保价|锁价/i.test(result.current)) {
+    return t('请确认可保留的运价、有效期和适用条件。','Could you confirm the rate you can hold, its validity period and applicable conditions?');
+  }
   if (type === 'quote') return t('请确认起运港、目的港、箱型、箱量和货好日期，以便核价。','Could you confirm origin, destination, equipment type, quantity and cargo-ready date for the quote?');
   if (['missing','unknown'].includes(result.status)) return t('烦请提供或核实这票货的订舱号、提单号或柜号，以便我们核对。','Could you confirm the booking, bill of lading or container number so we can check the shipment?');
   const question = {
@@ -78,9 +83,12 @@ function report(result,i) {
   ];
   if (unknown.length) facts.push([t('未匹配','Unmatched'),unknown.join(sep)]);
   if (records.length) facts.push([status === 'conflict' ? t('仅部分匹配','Partial matches') : t('台账候选','Ledger candidates'), records.join('\n')]);
+  const skipped = current.skipped.length;
+  if (skipped) facts.push([t('无编号，已跳过的台账行','Skipped ledger rows without IDs'),current.skipped.join(sep)]);
   const next = topics.map(({type})=>categories[type][1]).join(' ');
   const heading = (sample()?sampleLabel+' · ':'') + line(i) + ' · ' + outcomes[status][0];
-  const reason = outcomes[status][1] + (quoted ? ' '+quoteNote : '');
+  const reason = outcomes[status][1] + (quoted ? ' '+quoteNote : '') +
+    (skipped ? t(' 已跳过 '+skipped+' 行无编号记录。',' Skipped '+skipped+' ledger '+(skipped===1?'row':'rows')+' without IDs.') : '');
   const ask = followup(result);
   const summary = [heading,reason,...facts.map(([key,val])=>key+' — '+val),next,ask].join('\n');
   return {facts,next,reason,ask,summary,records};
@@ -128,6 +136,8 @@ function render() {
   el('count').textContent = n ? (sample() ? sampleLabel+' · ' : '')+n+t(' 封邮件',n===1?' email':' emails') : '';
   el('picker').replaceChildren();
   clearFeedback();
+  cancelBrief?.();
+  el('brief').hidden = !n || sample();
   if (!n) {
     for (const key of ['preview','state','reason','facts','next']) el(key).replaceChildren();
     return;
@@ -145,7 +155,9 @@ function run(index=0) {
   current.index = index;
   for (const k of ['mail','ledger']) current[k] = el(k).value;
   try {
-    current.batch = triage(current.mail,current.ledger);
+    const data = ledger(current.ledger);
+    current.batch = triage(current.mail,data);
+    current.skipped = data.skipped;
   } catch (error) {
     current.batch = [];
     render();
@@ -184,7 +196,7 @@ el('run').onclick = ()=>run();
 el('clear').onclick = ()=>{
   if (sample()) switchMode(0);
   else if ((!work.mail && !work.ledger) || window.confirm(t('清除本页的来信、台账和结果？','Clear emails, ledger and results from this page?'))) {
-    Object.assign(work,{mail:'',ledger:'',batch:[],index:0});
+    Object.assign(work,{mail:'',ledger:'',batch:[],skipped:[],index:0});
     el('mail').value = el('ledger').value = '';
     render();
   }
@@ -232,6 +244,34 @@ el('save').onclick = ()=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   usedExport();
   el('feedback').textContent = t('导出内容包含货运编号，不含原邮件。','Export includes shipment IDs and excludes raw emails.');
+};
+let cancelBrief;
+el('brief').onclick=()=>{
+  if (sample() || !current.batch.length) return;
+  const brief=window.open(t('/freight-morning-brief/','/en/freight-morning-brief/')+'#from-triage','_blank');
+  const note=el('feedback');
+  if(!brief) {
+    note.textContent=t('请允许本站打开新标签页再试。','Allow a new tab for this site and try again.');
+    return;
+  }
+  el('brief').disabled=true;
+  const ready=event=>{
+    if(event.origin!==location.origin || event.source!==brief || event.data?.type!=='hl-brief-ready') return;
+    brief.postMessage({type:'hl-triage-rows',mail:current.mail,text:current.ledger},location.origin);
+    cancelBrief();
+    note.textContent=t('已带入新标签页。后续修改需重新带入。','Sent to the brief tab. Reopen to include later edits.');
+  };
+  const timer=setTimeout(()=>{
+    cancelBrief();
+    note.textContent=t('晨报页面未连接，请重试。','Could not connect to the brief. Try again.');
+  },20000);
+  cancelBrief=()=>{
+    clearTimeout(timer);
+    window.removeEventListener('message',ready);
+    el('brief').disabled=false;
+    cancelBrief=null;
+  };
+  window.addEventListener('message',ready);
 };
 render();
 el('app').hidden = false;

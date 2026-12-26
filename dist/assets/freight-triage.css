@@ -59,6 +59,7 @@
 .tr-actions button:first-child {border-radius:8px;background:var(--on-forest);color:var(--forest);padding:9px 14px}
 .tr-review #tr-feedback:not(:empty) {font-size:.94rem;margin-bottom:15px;color:var(--on-forest-accent)}
 .tr-back {display:none}
+.tr-review #tr-brief {width:100%;text-align:left;border-top:1px solid var(--forest-line);color:var(--on-forest-accent);padding:16px 0}
 .triage .tr-help {display:grid;grid-template-columns:.85fr 1.45fr;gap:24px 52px;padding:clamp(38px,5vw,62px) 0 32px;scroll-margin-top:12px}
 .tr-help a {display:block;margin-top:10px}
 .tr-help p {color:var(--muted);margin:10px 0 14px}

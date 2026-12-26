@@ -72,7 +72,7 @@ for lang in ('zh', 'en'):
             assert page['mainEntity']['@type'] == 'Service' and 'offers' not in page['mainEntity']
         assert '只有 30 天' not in body and 'A 30-day window to dispute' not in body
 
-assert len(pages) == len(images) == len(titles) == len(descriptions) == 28
+assert len(pages) == len(images) == len(titles) == len(descriptions) == 30
 fragments = 0
 for url, (alternates, ids, links) in pages.items():
     for locale in ('zh-CN', 'en'):

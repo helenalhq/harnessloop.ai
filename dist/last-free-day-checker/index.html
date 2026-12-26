@@ -19,18 +19,22 @@
             <button id="lfd-clear" type="button">清空本柜</button></div>
           <p class="lfd-hint">按码头当地日期填写，请核对设备默认日期。</p>
           <div class="lfd-fields" role="group" aria-labelledby="lfd-label">
-            <label><span>核对日</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-review" data-field="review" autocomplete="off"></label>
-            <label><span>计划提柜日</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-pickup" data-field="pickup" autocomplete="off"></label>
-            <label><span>原免堆截止日</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-original" data-field="original" autocomplete="off"></label>
-            <label><span>通知截止日（选填）</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-notice" data-field="notice" autocomplete="off"></label>
-            <label><span>已核实的适用日期</span><select id="lfd-source" data-field="source"><option value="unknown">待确认 / 仅有预估日期</option><option value="original">已核实原截止日适用</option><option value="notice">已核实通知日期适用</option></select></label>
-            <label><span>船司放行</span><select id="lfd-carrier" data-field="carrier"><option value="unknown">待核实</option><option value="hold">未放行</option><option value="clear">已放行</option></select></label>
-            <label><span>海关放行</span><select id="lfd-customs" data-field="customs"><option value="unknown">待核实</option><option value="hold">未放行</option><option value="clear">已放行</option></select></label>
-            <label><span>码头可提状态</span><select id="lfd-terminal" data-field="terminal"><option value="unknown">待核实</option><option value="hold">暂不可提</option><option value="clear">可提柜</option></select></label>
-            <label><span>提柜预约</span><select id="lfd-slot" data-field="slot"><option value="unknown">待核实</option><option value="needed">待预约</option><option value="booked">已预约</option><option value="exempt">确认无需预约</option></select></label>
+            <label for="lfd-container"><span>柜号（选填）</span>
+              <input id="lfd-container" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"
+                placeholder="填入后会带入清单和晨报">
+            </label>
+            <label for="lfd-review"><span>核对日</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-review" data-field="review" autocomplete="off"></label>
+            <label for="lfd-pickup"><span>计划提柜日</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-pickup" data-field="pickup" autocomplete="off"></label>
+            <label for="lfd-original"><span>原免堆截止日</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-original" data-field="original" autocomplete="off"></label>
+            <label for="lfd-notice"><span>通知截止日（选填）</span><input type="date" min="1000-01-01" max="9999-12-31" id="lfd-notice" data-field="notice" autocomplete="off"></label>
+            <label for="lfd-source"><span>已核实的适用日期</span><select id="lfd-source" data-field="source"><option value="unknown">待确认 / 仅有预估日期</option><option value="original">已核实原截止日适用</option><option value="notice">已核实通知日期适用</option></select></label>
+            <label for="lfd-carrier"><span>船司放行</span><select id="lfd-carrier" data-field="carrier"><option value="unknown">待核实</option><option value="hold">未放行</option><option value="clear">已放行</option></select></label>
+            <label for="lfd-customs"><span>海关放行</span><select id="lfd-customs" data-field="customs"><option value="unknown">待核实</option><option value="hold">未放行</option><option value="clear">已放行</option></select></label>
+            <label for="lfd-terminal"><span>码头可提状态</span><select id="lfd-terminal" data-field="terminal"><option value="unknown">待核实</option><option value="hold">暂不可提</option><option value="clear">可提柜</option></select></label>
+            <label for="lfd-slot"><span>提柜预约</span><select id="lfd-slot" data-field="slot"><option value="unknown">待核实</option><option value="needed">待预约</option><option value="booked">已预约</option><option value="exempt">确认无需预约</option></select></label>
           </div>
-          <p id="lfd-error" role="alert" hidden>请补全或清除无效的日期。</p>
-          <p class="lfd-hint lfd-local">无需登录，输入仅在本页处理。不会查询码头或船司系统。</p>
+          <p id="lfd-error" role="alert" hidden></p>
+          <p class="lfd-hint lfd-local">无需登录，输入仅在浏览器内处理。不会查询码头或船司系统。</p>
           <a class="lfd-jump" href="#lfd-result">查看核对结果 ↓</a>
         </div>
         <section class="lfd-panel" id="lfd-result" tabindex="-1" aria-labelledby="lfd-state">
@@ -53,6 +57,7 @@
             <button type="button" id="lfd-ask">复制追问</button>
             <button type="button" id="lfd-save">下载 TXT ↓</button>
           </div>
+          <button type="button" id="lfd-brief" disabled></button>
           <p id="lfd-feedback" role="status"></p>
           <a class="lfd-jump" href="#lfd-label">↑ 返回修改</a>
           <textarea id="lfd-fallback" aria-label="手动复制" readonly hidden rows="6"></textarea>
@@ -70,6 +75,7 @@
       <div><details open><summary>免堆截止日（LFD）指哪一天？</summary><p>这里指进口重柜在码头免堆期的最后一天。还空柜期限请另行核对。按码头当地日历填写，剩余天数是截止日减核对日，不推算费率、免费天数或闸口时间。</p></details><details open><summary>两份日期不同，选哪一天？</summary><p>先核对柜号、码头和费用项目。保留两份记录，向相关方确认适用日期后再选择。预估日期和延期申请都应留在待确认状态。</p></details><details open><summary>免堆期延长就可以派车吗？</summary><p>不能据此派车。例如，同一提单下 A 柜延期，B 柜仍需单独核对。逐柜查看船司和海关放行、码头可提状态、费用及预约窗口。最终以相关方的最新记录为准。</p></details></div>
     </section>
     <div class="lfd-links">
+      <a href="/freight-morning-brief/">免费生成货代异常晨报 →</a>
       <a href="/shipment-exception-management/#dispatch-check">查看双柜对照案例 →</a>
       <a href="/freight-email-triage/">免费邮件分类与归票 →</a>
       <a href="/freight-email-automation/#practice">练习邮件归票 →</a>

@@ -211,7 +211,8 @@ def home_body(lang):
                 check=f'<a href="{prefix}shipment-exception-management/">{check}</a>')
             tool = '免费核对免堆截止日与放行状态' if lang == 'zh' else 'Free LFD and release checker'
             triage = '邮件分类与归票' if lang == 'zh' else 'Email triage and matching'
-            summary += f' <a href="{prefix}freight-email-triage/">{triage} →</a> · <a href="{prefix}last-free-day-checker/">{tool} →</a>'
+            brief_label = '免费生成异常晨报' if lang == 'zh' else 'Create a free exception report'
+            summary += f' <a href="{prefix}freight-morning-brief/">{brief_label} →</a> · <a href="{prefix}freight-email-triage/">{triage} →</a> · <a href="{prefix}last-free-day-checker/">{tool} →</a>'
         choices.append(f'<button type="button" id="hl-switch-{asset}" data-case-open aria-controls="{case_id}" aria-pressed="false"><span aria-hidden="true">{len(choices)+1:02}</span>{short_label}</button>')
         steps = []
         for i, (label, value) in enumerate(zip(c['node_labels'], nodes)):

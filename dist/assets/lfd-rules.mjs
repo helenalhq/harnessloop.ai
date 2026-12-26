@@ -8,6 +8,15 @@ export function calendarDate(value) {
   return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === value ? ms : null;
 }
 
+// Both the standalone checker and the morning brief edit one container at a time.
+export function updateField(record, key, value) {
+  if (record[key] === value) return record;
+  if (key === 'pickup') record.slot = 'unknown';
+  if (key === 'original' || key === 'notice') record.source = 'unknown';
+  record[key] = value;
+  return record;
+}
+
 export function review(record) {
   const day = calendarDate(record.review);
   const pickup = calendarDate(record.pickup);
@@ -17,6 +26,8 @@ export function review(record) {
   // A later date must never silently replace a prior deadline.
   const confirmed = record.source === 'original' ? original :
     record.source === 'notice' ? notice : null;
+  const unconfirmedPast = confirmed === null && day !== null &&
+    [original, notice].some(date => date !== null && date < day);
   const blocked = releases.filter(k => record[k] === 'hold');
   const missing = releases.filter(k => record[k] !== 'clear' && record[k] !== 'hold');
   const days = confirmed !== null && day !== null ? (confirmed - day) / DAY : null;
@@ -29,5 +40,5 @@ export function review(record) {
     pastPickup || missing.length > 0 || pendingSlot;
   const state = blocked.length ? 'hold' : expired ? 'expired' : late ? 'late' :
     unresolved ? 'incomplete' : days === 0 || gap === 0 ? 'cutoff' : 'review';
-  return {state, blocked, missing, conflict, confirmed, days, gap, pastPickup, pendingSlot};
+  return {state, blocked, missing, conflict, confirmed, days, gap, pastPickup, pendingSlot, unconfirmedPast};
 }

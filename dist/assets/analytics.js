@@ -12,7 +12,7 @@
   const allowed = {
     utm_source: ['linkedin', 'wechat', 'reddit', 'partner', 'newsletter'],
     utm_medium: ['social', 'community', 'referral', 'email'],
-    utm_campaign: ['freight_email', 'freight_exceptions', 'freight_brief', 'freight_demo', 'lfd_checker', 'freight_triage']
+    utm_campaign: ['freight_email', 'freight_exceptions', 'freight_brief', 'freight_demo', 'lfd_checker', 'freight_triage', 'morning_brief']
   };
   function campaignCodes(params) {
     const codes = {};
@@ -54,7 +54,7 @@
   }
   const campaign = attribution();
   const actions = new Set(['demo_complete', 'exercise_complete', 'template_click', 'lfd_copy', 'triage_run', 'triage_export',
-    'sample_click', 'assessment_click', 'email_click']);
+    'sample_click', 'assessment_click', 'email_click', 'brief_generate', 'brief_combined', 'brief_link', 'brief_copy', 'brief_excel']);
 
   window.va = window.va || function () {
     (window.vaq = window.vaq || []).push(arguments);
@@ -104,6 +104,11 @@
     document.addEventListener('hl-triage-export', () => track('triage_export'), {once: true});
   }
 
+  if (['/freight-morning-brief/', '/en/freight-morning-brief/'].includes(url.pathname)) {
+    for (const action of ['generate','combined','link','copy','excel']) {
+      document.addEventListener('hl-brief-'+action, () => track('brief_'+action), {once: true});
+    }
+  }
   const script = document.createElement('script');
   script.src = '/_vercel/insights/script.js';
   document.head.appendChild(script);

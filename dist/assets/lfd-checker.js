@@ -1,13 +1,19 @@
-import {calendarDate, releases, review} from './lfd-rules.mjs';
+import {calendarDate, releases, review, updateField} from './lfd-rules.mjs';
 
 const en = document.documentElement.lang === 'en';
 const t = (zh, english) => en ? english : zh;
 const el = id => document.getElementById('lfd-' + id);
 const fields = Object.fromEntries([...document.querySelectorAll('#lfd-app [data-field]')]
   .map(input => [input.dataset.field, input]));
+fields.container = el('container');
 const labels = Object.fromEntries(Object.entries(fields).map(([name, input]) =>
   [name, input.labels[0].querySelector('span').textContent]));
 const title = i => t('AB'[i] + ' 柜', 'Container ' + 'AB'[i]);
+const reference = i => [title(i), records[i].container].filter(Boolean).join(' · ');
+const normalizeId = raw => raw.normalize('NFKC').trim().toUpperCase().replace(/[‐‑–]/g,'-')
+  .replace(/^([A-Z]{3}[UJZ])[- ]?(\d{6})[- ]?(\d)$/, '$1$2$3');
+const validId = id => !id || /^BOX-[A-Z]$/.test(id) ||
+  (id.length >= 3 && id.length <= 48 && /\d/.test(id) && /^[A-Z0-9]+(?:[._/-][A-Z0-9]+)*$/.test(id));
 const states = {
   hold: t('存在提柜限制', 'Pickup blocked'),
   expired: t('已过免堆截止日', 'Free time has ended'),
@@ -23,7 +29,7 @@ const today = () => {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(v => String(v).padStart(2,'0')).join('-');
 };
 function blank(date = today()) {
-  return {review: date, pickup: '', original: '', notice: '', source: 'unknown',
+  return {container: '', review: date, pickup: '', original: '', notice: '', source: 'unknown',
     carrier: 'unknown', customs: 'unknown', terminal: 'unknown', slot: 'unknown'};
 }
 const sample = { ...blank('2027-05-05'), original: '2027-05-06', pickup: '2027-05-07',
@@ -38,7 +44,7 @@ let index = 0;
 let previous = 0;
 const demo = () => records !== mine;
 const active = () => records[index];
-const usable = record => Boolean(record.original || record.notice || record.pickup ||
+const usable = record => Boolean(record.container || record.original || record.notice || record.pickup ||
   [...releases, 'slot'].some(k => record[k] !== 'unknown'));
 const choice = (key, value) => [...fields[key].options].find(o => o.value === value).textContent;
 const display = value => value || t('未填', 'Not entered');
@@ -55,6 +61,10 @@ function describe(data) {
   const add = (kind, text) => checks.push({kind, text});
   let time = t('适用截止日待确认', 'LFD not yet verified');
   if (r.confirmed === null) {
+    if (r.unconfirmedPast) {
+      add('warn', t('至少一个待核实日期已过。请立即确认有效期限、延期和可能的费用。',
+        'At least one unverified date has passed. Check the applicable deadline, extensions and possible charges now.'));
+    }
     if (r.conflict) {
       add('warn', t('两个截止日不同。请核对通知适用的柜号和费用项目。',
         'Dates differ. Verify which container and charge the notice covers.'));
@@ -131,10 +141,10 @@ function formatted(questionOnly) {
   const lines = records.map((data,i) => {
     if (!usable(data)) return '';
     const result = describe(data);
-    const prefix = (demo() ? demoLabel + ' · ' : '') + title(i);
+    const prefix = (demo() ? demoLabel + ' · ' : '') + reference(i);
     if (questionOnly) return prefix + ' — ' + result.question;
     return [prefix + ' · ' + result.state, result.time,
-      ...Object.entries(data).map(([key,value]) => labels[key] + ' — ' +
+      ...Object.entries(data).filter(([key]) => key !== 'container').map(([key,value]) => labels[key] + ' — ' +
         (fields[key].options ? choice(key,value) : display(value))),
       ...result.checks.map(c => '• ' + c.text), result.question].join('\n');
   }).filter(Boolean);
@@ -142,14 +152,16 @@ function formatted(questionOnly) {
   return lines.join('\n\n');
 }
 
+let cancelTransfer;
 function render() {
+  cancelTransfer?.();
   const data = active();
   const result = describe(data);
   for (const key of ['original','notice']) {
     const option = fields.source.querySelector('[value="' + key + '"]');
     option.disabled = calendarDate(data[key]) === null;
   }
-  el('id').textContent = [demo() && demoLabel, title(index), t('核对结果','Review')].filter(Boolean).join(' · ');
+  el('id').textContent = [demo() && demoLabel, reference(index), t('核对结果','Review')].filter(Boolean).join(' · ');
   el('state').textContent = result.state;
   el('time').textContent = result.time;
   el('list').replaceChildren(...result.checks.map(({kind,text}) => {
@@ -164,19 +176,33 @@ function render() {
     const summary = describe(other);
     const pickup = other.pickup ? t('计划提柜 ', 'Pickup ') + other.pickup : '';
     const headline = document.createElement('strong');
-    headline.textContent = title(1-index) + ' · ' + (usable(other) ? summary.state : t('尚未填写','Empty'));
+    headline.textContent = reference(1-index) + ' · ' + (usable(other) ? summary.state : t('尚未填写','Empty'));
     el('other').replaceChildren(headline);
     if (usable(other)) el('other').append([pickup, summary.time].filter(Boolean).join(' · '));
   }
   const count = records.filter(usable).length;
-  const invalid = Object.values(fields).some(field => !field.validity.valid);
+  const badId = records.findIndex(row => !validId(row.container));
+  const duplicate = Boolean(data.container && data.container === other?.container);
+  const invalid = duplicate || badId >= 0 || Object.values(fields).some(field => !field.validity.valid);
   el('error').hidden = !invalid;
-  if (invalid) el('state').textContent = t('请检查日期格式','Check date format');
+  if (invalid) {
+    el('state').textContent = badId >= 0 || duplicate ? t('请检查柜号','Check the container ID') : t('请检查日期格式','Check date format');
+    el('error').textContent = badId >= 0 ? title(badId) + ' · ' + t(
+      '请留空或填写含数字的 3–48 位柜号，可用英文字母和 . / - _ 分隔符。',
+      'Leave blank or use 3–48 characters including a digit. Use letters, digits and . / - _ separators.') :
+      duplicate ? t('两柜编号相同，请检查或移除重复记录。','Both IDs are identical. Correct or remove the duplicate.') :
+        t('请补全或清除无效的日期。','Complete or clear invalid dates.');
+  }
   const preview = el('result').querySelector('.lfd-preview');
   preview.hidden = !count || invalid;
   preview.querySelector('p').textContent = formatted(true);
   el('copy').textContent = count > 1 ? t('复制双柜清单','Copy both records') : t('复制交接清单','Copy handoff');
   for (const id of ['copy','ask','save']) el(id).disabled = !count || invalid;
+  el('brief').hidden = demo();
+  el('brief').disabled = !count || invalid || demo();
+  const included = count === 1 ? title(records.findIndex(usable)) : t('两柜','both containers');
+  el('brief').textContent = (count ? t('将 ' + included + '记录带入晨报','Open a brief with ' + included) :
+    t('带入异常晨报','Open morning brief')) + ' ↗';
   el('clear').textContent = index ? t('移除 B 柜','Remove B') : t('清空 A 柜','Clear A');
   el('feedback').textContent = '';
   el('fallback').hidden = true;
@@ -199,10 +225,10 @@ function show(i) {
 
 for (const [key,field] of Object.entries(fields)) {
   field.addEventListener('input', () => {
-    active()[key] = field.validity.valid ? field.value : '';
-    if (key === 'original' || key === 'notice') {
-      active().source = fields.source.value = 'unknown';
-    }
+    const raw = field.validity.valid ? field.value : '';
+    updateField(active(),key,key === 'container' ? normalizeId(raw) : raw);
+    fields.source.value = active().source;
+    fields.slot.value = active().slot;
     render();
   });
 }
@@ -233,7 +259,9 @@ async function copy(questionOnly) {
   try {
     await navigator.clipboard.writeText(text);
     if (!sampleMode) document.dispatchEvent(new Event('hl-lfd-copy'));
-    feedback.textContent = t('已复制，请在发送前补上对应柜号。','Copied. Add the container references before sending.');
+    feedback.textContent = records.some(row => usable(row) && !row.container) ?
+      t('已复制，请在发送前补上对应柜号。','Copied. Add the container references before sending.') :
+      t('已复制。发送前请复核。','Copied. Review before sending.');
   } catch {
     const fallback = el('fallback');
     fallback.hidden = false;
@@ -244,6 +272,38 @@ async function copy(questionOnly) {
 }
 el('copy').onclick = () => copy(false);
 el('ask').onclick = () => copy(true);
+el('brief').onclick = () => {
+  if (demo() || el('brief').disabled) return;
+  const rows = records.flatMap((row,i) => usable(row) ? [{...row,checker:i+1}] : []);
+  const feedback = el('feedback');
+  const url = t('/freight-morning-brief/', '/en/freight-morning-brief/') + '#from-checker';
+  const brief = window.open(url, '_blank');
+  if (!brief) {
+    feedback.textContent = t('请允许此站点打开新标签页后重试。','Allow pop-ups on this site and try again.');
+    return;
+  }
+  el('brief').disabled = true;
+  feedback.textContent = t('正在打开晨报…','Opening your brief…');
+  // One transfer, only to the requested tab. Cancel on edits, mode changes or timeout.
+  function ready(event) {
+    if (event.origin !== location.origin || event.source !== brief || event.data?.type !== 'hl-brief-ready') return;
+    cancelTransfer();
+    brief.postMessage({type:'hl-lfd-rows',rows}, location.origin);
+    feedback.textContent = t('已将记录传到晨报标签页。后续修改请重新导入。',
+      'Records sent to the brief tab. Reopen it to include later changes.');
+  }
+  const timer = setTimeout(() => {
+    cancelTransfer();
+    feedback.textContent = t('晨报页面未连接，请重试。','Could not connect to the brief. Try again.');
+  }, 20000);
+  cancelTransfer = () => {
+    window.removeEventListener('message',ready);
+    clearTimeout(timer);
+    el('brief').disabled = false;
+    cancelTransfer = undefined;
+  };
+  window.addEventListener('message',ready);
+};
 el('save').onclick = () => {
   const file = new Blob([formatted(false)],{type:'text/plain;charset=utf-8'});
   const link = document.createElement('a');

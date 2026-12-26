@@ -44,7 +44,10 @@ function visit(path, referrer = '', sessionStorage = tab) {
     listeners.dispatchEvent(new Event('hl-triage-run'));
     listeners.dispatchEvent(new Event('hl-triage-export'));
   };
-  return {copy, triage, view: report('pageview'), report, follow, complete, exercise, events: () =>
+  const brief = () => {
+    for (const key of ['generate','combined','link','copy','excel']) listeners.dispatchEvent(new Event('hl-brief-'+key));
+  };
+  return {copy, triage, brief, view: report('pageview'), report, follow, complete, exercise, events: () =>
     Array.from(window.vaq).slice(1).map(([kind, payload]) => report(kind, payload.name))};
 }
 
@@ -112,6 +115,14 @@ for (const [prefix,language] of [['/', 'zh'],['/en/','en']]) {
   assert.deepEqual(page.events().map(e => e.payload.name), ['triage_run','triage_export']);
   for (const e of page.events()) assert.deepEqual({...e.payload.data}, {language, utm_source:'linkedin',utm_medium:'social',utm_campaign:'freight_triage'});
   assert.ok(!JSON.stringify([page.view,...page.events()]).includes('private'));
+}
+for(const [prefix,language] of [['/', 'zh'],['/en/','en']]){
+  const page=visit(prefix+'freight-morning-brief/?utm_source=partner&utm_campaign=morning_brief&mail=private#from-checker');
+  page.brief();
+  page.brief();
+  assert.deepEqual(page.events().map(e=>e.payload.name),['brief_generate','brief_combined','brief_link','brief_copy','brief_excel']);
+  for (const e of page.events()) assert.deepEqual({...e.payload.data},{language,utm_source:'partner',utm_campaign:'morning_brief'});
+  assert.doesNotMatch(JSON.stringify([page.view,...page.events()]),/private|from-checker/);
 }
 const blocked = {setItem() {throw Error('disabled')}};
 const one = visit('/zh/?utm_source=wechat&utm_campaign=private', '', blocked);
