@@ -39,7 +39,8 @@ function visit(path, referrer = '', sessionStorage = tab) {
   }
   const complete = () => listeners.dispatchEvent(new Event('hl-review-complete'));
   const exercise = () => listeners.dispatchEvent(new Event('hl-exercise-complete'));
-  return {view: report('pageview'), report, follow, complete, exercise, events: () =>
+  const copy = () => listeners.dispatchEvent(new Event('hl-lfd-copy'));
+  return {copy, view: report('pageview'), report, follow, complete, exercise, events: () =>
     Array.from(window.vaq).slice(1).map(([kind, payload]) => report(kind, payload.name))};
 }
 
@@ -91,6 +92,14 @@ assert.deepEqual(practice.events().map(e => e.payload.name), ['exercise_complete
 assert.deepEqual({...practice.events()[0].payload.data}, {language:'zh'});
 for (const bad of ['utm_source=private', 'utm_source=wechat&utm_source=partner','utm_medium=email',tags.replace('linkedin','private')]) {
   assert.equal(visit('/zh/?' + bad).view.url, origin + '/zh/');
+}
+for (const [prefix,language] of [['/', 'zh'],['/en/','en']]) {
+  const page = visit(prefix+'last-free-day-checker/?utm_source=partner&utm_medium=referral&utm_campaign=lfd_checker&date=private');
+  page.copy();
+  page.copy();
+  assert.deepEqual(page.events().map(e => e.payload.name), ['lfd_copy']);
+  assert.deepEqual({...page.events()[0].payload.data}, {language, utm_source:'partner',utm_medium:'referral',utm_campaign:'lfd_checker'});
+  assert.ok(!JSON.stringify([page.view,...page.events()]).includes('private'));
 }
 const blocked = {setItem() {throw Error('disabled')}};
 const one = visit('/zh/?utm_source=wechat&utm_campaign=private', '', blocked);

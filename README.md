@@ -12,7 +12,7 @@ npm test                  # routes, demo, motion, release policy, SEO and source
 npm run build:production  # explicit local production build
 ```
 
-`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). Each language has 12 canonical pages including the freight assistant and two operations guides. The freight offer lives in `freight_page.py` and the guide copy, heading anchors and references in `freight_guides.py`. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
+`build.py` renders the shared template; `en_content.py` holds English copy. Pages are assembled in this order: `refine.py` (structure), `seo.py` (FAQ, metadata, structured data), `solutions.py` and `demo.py` (the examples and the interactive brief demo), `business.py` (home and contact bodies) with `landing.py` (interactive homepage preview), `release.py` (privacy text, contact brief, indexing policy). Each language has 13 canonical pages including the freight assistant, two operations guides and a free LFD checker. The freight offer lives in `freight_page.py` and the guide copy, heading anchors and references in `freight_guides.py`. CSS and browser JavaScript sources live in `dist/assets`; do not delete that directory before building. Serve `dist` with any static HTTP server, not `file://`.
 
 ### Indexing boundaries
 
@@ -63,11 +63,17 @@ Use one of these public links or a combination of the codes below. Do not includ
 | --- | --- |
 | utm_source (required) | linkedin, reddit, wechat, partner, newsletter |
 | utm_medium | social, community, referral, email |
-| utm_campaign | freight_email, freight_exceptions, freight_brief, freight_demo |
+| utm_campaign | freight_email, freight_exceptions, freight_brief, freight_demo, lfd_checker |
 
 The current tab may cache approved codes and an expiry time in session storage. Internal navigation carries these codes to action events for up to 30 minutes. A new tagged visit replaces the codes. An untagged external entry clears them. If storage is disabled, only events on the tagged page have those codes.
 
 In Web Analytics, review [custom events](https://vercel.com/docs/analytics/custom-events) by language and campaign. `demo_complete` counts the first completed review per page load. `sample_click`, `assessment_click` and `email_click` count clicks on the sample brief, assessment link or contact email respectively. Count actual enquiries separately from messages received in the inbox.
+
+### Last Free Day checker
+
+The free English and Chinese tools live at `/en/last-free-day-checker/` and `/last-free-day-checker/`. Edit `lfd_checker.py` for page content, `dist/assets/lfd-rules.mjs` for date and status logic, and `dist/assets/lfd-checker.js` for the local worksheet. Run `node lfd-tests.mjs` after building. To refresh only its share cards run `node tools/render-media.cjs last-free-day-checker` in the media environment described below.
+
+The review uses terminal-local calendar dates, with the device date as an editable starting value. Verify the source explicitly. Changing either LFD clears that selection. There is no portal connection, fee calculation or automated dispatch. Example and personal records stay separate in page memory. The first successful clipboard copy from a non-example check fires `lfd_copy` once per page load, without input values or text. Manual copies, downloads and example copies are excluded. No copy event establishes a pickup, inquiry or confirmed delivery.
 
 ### Media and examples
 

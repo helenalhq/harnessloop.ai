@@ -160,6 +160,7 @@ def add_freight(pages, lang):
             <p class="hl-freight-next">{escape(c['action'])}</p>
             <div class="hl-actions"><a class="hl-action hl-action--primary" href="{contact}">{escape(c['offer_cta'])}</a></div>
             <a class="hl-biz-text" href="#hl-freight-workflow">{escape(c['walk'])} <span aria-hidden="true">↓</span></a>
+            <p><a class="hl-biz-text" href="{base}last-free-day-checker/">{'Try the free LFD &amp; release checker' if en else '免费核对免堆截止日与放行状态'} →</a></p>
             <p><a class="hl-biz-text" href="{base}shipment-exception-management/">{'How to check holds and last free days' if en else '免堆截止和船司放行怎么核对'} <span aria-hidden="true">→</span></a></p>
           </section>
         </div>

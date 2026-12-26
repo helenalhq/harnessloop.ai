@@ -40,10 +40,11 @@ async function shareCards(page, lang) {
   await page.setViewportSize({width:1200,height:630});
   fs.mkdirSync(path.join(assets,'share'),{recursive:true});
   for(const [slug,labels] of Object.entries(titles)){
+    if(process.argv[2] && process.argv[2] !== slug) continue;
     const labelText = labels[Number(en)];
     const first = !en && zhBreaks[slug||'home'];
     const title = first && labelText.startsWith(first) ? first+'\n'+labelText.slice(first.length) : labelText;
-    const freight = ['demo','freight-assistant','freight-email-automation','shipment-exception-management'].includes(slug);
+    const freight = ['demo','freight-assistant','freight-email-automation','shipment-exception-management','last-free-day-checker'].includes(slug);
     const img = data(freight?'freight-at-sea.webp':'hl-loop-sculpture.webp','image/webp');
     const label = freight ? (en?'Freight operations':'国际货代') : (en?'Workflow automation':'企业流程自动化');
     const name = `${slug||'home'}-${lang}.jpg`;
@@ -156,7 +157,7 @@ async function samplePdf(page,lang){
   try{
     const page=await browser.newPage();
     for(const lang of ['zh','en']){
-      await samplePdf(page,lang);
+      if(!process.argv[2]) await samplePdf(page,lang);
       await shareCards(page,lang);
     }
   }finally{await browser.close()}

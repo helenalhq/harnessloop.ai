@@ -12,7 +12,7 @@
   const allowed = {
     utm_source: ['linkedin', 'wechat', 'reddit', 'partner', 'newsletter'],
     utm_medium: ['social', 'community', 'referral', 'email'],
-    utm_campaign: ['freight_email', 'freight_exceptions', 'freight_brief', 'freight_demo']
+    utm_campaign: ['freight_email', 'freight_exceptions', 'freight_brief', 'freight_demo', 'lfd_checker']
   };
   function campaignCodes(params) {
     const codes = {};
@@ -53,7 +53,7 @@
     return current;
   }
   const campaign = attribution();
-  const actions = new Set(['demo_complete', 'exercise_complete', 'template_click',
+  const actions = new Set(['demo_complete', 'exercise_complete', 'template_click', 'lfd_copy',
     'sample_click', 'assessment_click', 'email_click']);
 
   window.va = window.va || function () {
@@ -93,6 +93,10 @@
   }
   if (['/freight-email-automation/', '/en/freight-email-automation/'].includes(url.pathname)) {
     document.addEventListener('hl-exercise-complete', () => track('exercise_complete'), {once: true});
+  }
+
+  if (['/last-free-day-checker/', '/en/last-free-day-checker/'].includes(url.pathname)) {
+    document.addEventListener('hl-lfd-copy', () => track('lfd_copy'), {once: true});
   }
 
   const script = document.createElement('script');

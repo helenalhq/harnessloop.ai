@@ -32,13 +32,13 @@ with tempfile.TemporaryDirectory() as tmp:
   assert ('name="robots" content="index,follow"' in home)==expected, f'Wrong indexing policy: {env}'
   assert ('Disallow: /' in (p/'dist/robots.txt').read_text()) != expected
   for prefix in ('','en/'):
-   for slug in ('','how-it-works/','data-factory/','contact/','research/','privacy/','faq/','solutions/','demo/','freight-assistant/','freight-email-automation/','shipment-exception-management/'):
+   for slug in ('','how-it-works/','data-factory/','contact/','research/','privacy/','faq/','solutions/','demo/','freight-assistant/','freight-email-automation/','shipment-exception-management/','last-free-day-checker/'):
     html=(p/f'dist/{prefix}{slug}index.html').read_text()
     assert 'rel="canonical"' in html and 'hreflang="zh-CN"' in html and 'hreflang="en"' in html
     assert 'property="og:title"' in html and 'name="twitter:card"' in html
     assert '开发预览' not in html and 'Development preview' not in html
   locations = [element.text for element in ET.parse(p/'dist/sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-  assert len(locations) == (24 if expected else 22) and len(set(locations)) == len(locations)
+  assert len(locations) == (26 if expected else 24) and len(set(locations)) == len(locations)
   assert 'https://harnessloop.ai/' not in locations
   for loc in locations:
    path = urlsplit(loc).path.strip('/')
@@ -59,4 +59,4 @@ with tempfile.TemporaryDirectory() as tmp:
   contact=(p/f'dist/{prefix}contact/index.html').read_text()
   for marker in ('data-enabled="1"', 'src="/assets/intake.js"', 'id="brief-form"', 'id="contact-email"'):
    assert marker in contact, f'{prefix}contact is missing {marker} with inquiry intake enabled'
-print('PASS release: safe no-JS contact, five environment modes, production-only analytics, 24 SEO routes, sitemap and 404')
+print('PASS release: safe no-JS contact, five environment modes, production-only analytics, 26 SEO routes, sitemap and 404')

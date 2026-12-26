@@ -2,6 +2,7 @@
 import json
 from html import escape
 
+from lfd_checker import SLUG as LFD
 from freight_guides import GUIDE_DATE, GUIDES, breadcrumb, guide_sources
 from freight_page import PAGES, STANDARD_PRICE, STANDARD_USD
 
@@ -135,6 +136,13 @@ def structured(lang, slug, title, desc, image):
             '@type': 'BreadcrumbList',
             'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': ORIGIN + href, 'name': label}
                                 for i, (label, href) in enumerate(breadcrumb(slug, lang), start=1)],
+        }
+    elif slug == LFD:
+        page['mainEntity'] = {
+            '@type': 'WebApplication', 'name': title, 'url': url, 'description': desc,
+            'inLanguage': page['inLanguage'], 'applicationCategory': 'BusinessApplication',
+            'operatingSystem': 'Any', 'isAccessibleForFree': True, 'publisher': provider,
+            'offers': {'@type': 'Offer', 'price': 0, 'priceCurrency': 'USD'},
         }
     elif slug == 'faq':
         page['mainEntity'] = [
