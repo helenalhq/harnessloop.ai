@@ -10,7 +10,7 @@
 
   // Accept only public campaign codes, including when reading back tab storage.
   const allowed = {
-    utm_source: ['linkedin', 'wechat', 'reddit', 'partner', 'newsletter'],
+    utm_source: ['linkedin', 'wechat', 'reddit', 'partner', 'newsletter', 'chatgpt'],
     utm_medium: ['social', 'community', 'referral', 'email'],
     utm_campaign: ['freight_email', 'freight_exceptions', 'freight_brief', 'freight_demo', 'lfd_checker', 'freight_triage', 'morning_brief']
   };
@@ -18,12 +18,23 @@
     const codes = {};
     for (const [key, choices] of Object.entries(allowed)) {
       const values = params.getAll(key);
-      if (values.length === 1 && choices.includes(values[0])) codes[key] = values[0];
+      if (values.length !== 1) continue;
+      const value = key === 'utm_source' && values[0] === 'chatgpt.com' ? 'chatgpt' : values[0];
+      if (choices.includes(value)) codes[key] = value;
     }
     return codes.utm_source ? codes : {};
   }
   const params = new URL(location.href).searchParams;
   const landing = campaignCodes(params);
+  // Exact HTTPS referring sites only; never retain or send the referral path,
+  // conversation identifier or other parameters. Valid explicit campaigns win.
+  if (!landing.utm_source) {
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.protocol === 'https:' && !referrer.username && !referrer.password &&
+          ['chatgpt.com', 'www.chatgpt.com', 'chat.openai.com'].includes(referrer.hostname)) landing.utm_source = 'chatgpt';
+    } catch { /* Empty or malformed referrers cannot identify a source. */ }
+  }
   const canonical = url.origin + url.pathname;
   const reported = new URL(canonical);
   for (const [key, value] of Object.entries(landing)) reported.searchParams.set(key, value);
@@ -54,7 +65,7 @@
   }
   const campaign = attribution();
   const actions = new Set(['demo_complete', 'exercise_complete', 'template_click', 'lfd_copy', 'triage_run', 'triage_export',
-    'sample_click', 'assessment_click', 'diagnosis_click', 'email_click', 'brief_generate', 'brief_combined', 'brief_link', 'brief_copy', 'brief_excel']);
+    'sample_click', 'assessment_click', 'diagnosis_click', 'email_click', 'inquiry_received', 'brief_generate', 'brief_combined', 'brief_link', 'brief_copy', 'brief_excel']);
 
   window.va = window.va || function () {
     (window.vaq = window.vaq || []).push(arguments);
@@ -90,6 +101,9 @@
       }
     }
   });
+  if (['/contact/', '/en/contact/'].includes(url.pathname)) {
+    document.addEventListener('hl-inquiry-received', () => track('inquiry_received'), {once: true});
+  }
   if (['/demo/', '/en/demo/'].includes(url.pathname)) {
     document.addEventListener('hl-review-complete', () => track('demo_complete'), {once: true});
   }

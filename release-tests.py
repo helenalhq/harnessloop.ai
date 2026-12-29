@@ -1,6 +1,7 @@
 import os, subprocess, tempfile, shutil
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 source=Path(__file__).parent
 with tempfile.TemporaryDirectory() as tmp:
@@ -30,15 +31,22 @@ with tempfile.TemporaryDirectory() as tmp:
    assert count == int(expected and page.name == 'index.html'), (env, page, count)
    assert '/_vercel/insights/' not in html, 'Only the analytics loader should load the provider script'
   assert ('name="robots" content="index,follow"' in home)==expected, f'Wrong indexing policy: {env}'
-  assert ('Disallow: /' in (p/'dist/robots.txt').read_text()) != expected
+  robots=(p/'dist/robots.txt').read_text().splitlines()
+  assert ('Disallow: /' in robots) != expected
+  if expected:
+   assert 'Allow: /' in robots and 'Disallow: /api/' in robots and 'Sitemap: https://harnessloop.ai/sitemap.xml' in robots
+   parser=RobotFileParser();parser.parse(robots)
+   for crawler in ('OAI-SearchBot','Googlebot','*'):
+    assert parser.can_fetch(crawler,'https://harnessloop.ai/en/ai-workflow-diagnosis/')
+    assert not parser.can_fetch(crawler,'https://harnessloop.ai/api/leads/')
   for prefix in ('','en/'):
-   for slug in ('','how-it-works/','data-factory/','contact/','research/','privacy/','faq/','solutions/','demo/','freight-assistant/','freight-email-automation/','shipment-exception-management/','last-free-day-checker/','freight-email-triage/','freight-morning-brief/','ai-agent-workflow-automation/','agent-harness-evaluation-reliability/'):
+   for slug in ('','how-it-works/','data-factory/','contact/','research/','privacy/','faq/','solutions/','demo/','freight-assistant/','freight-email-automation/','shipment-exception-management/','last-free-day-checker/','freight-email-triage/','freight-morning-brief/','ai-agent-workflow-automation/','agent-harness-evaluation-reliability/','ai-workflow-diagnosis/'):
     html=(p/f'dist/{prefix}{slug}index.html').read_text()
     assert 'rel="canonical"' in html and 'hreflang="zh-CN"' in html and 'hreflang="en"' in html
     assert 'property="og:title"' in html and 'name="twitter:card"' in html
     assert '开发预览' not in html and 'Development preview' not in html
   locations = [element.text for element in ET.parse(p/'dist/sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-  assert len(locations) == (34 if expected else 32) and len(set(locations)) == len(locations)
+  assert len(locations) == (36 if expected else 34) and len(set(locations)) == len(locations)
   assert 'https://harnessloop.ai/' not in locations
   for loc in locations:
    path = urlsplit(loc).path.strip('/')
@@ -59,4 +67,4 @@ with tempfile.TemporaryDirectory() as tmp:
   contact=(p/f'dist/{prefix}contact/index.html').read_text()
   for marker in ('data-enabled="1"', 'src="/assets/intake.js"', 'id="brief-form"', 'id="contact-email"'):
    assert marker in contact, f'{prefix}contact is missing {marker} with inquiry intake enabled'
-print('PASS release: safe no-JS contact, five environment modes, production-only analytics, 34 SEO routes, sitemap and 404')
+print('PASS release: safe no-JS contact, five environment modes, production-only analytics, 36 SEO routes, sitemap and 404')

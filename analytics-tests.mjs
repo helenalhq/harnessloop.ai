@@ -44,10 +44,11 @@ function visit(path, referrer = '', sessionStorage = tab) {
     listeners.dispatchEvent(new Event('hl-triage-run'));
     listeners.dispatchEvent(new Event('hl-triage-export'));
   };
+  const received = () => listeners.dispatchEvent(new Event('hl-inquiry-received'));
   const brief = () => {
     for (const key of ['generate','combined','link','copy','excel']) listeners.dispatchEvent(new Event('hl-brief-'+key));
   };
-  return {copy, triage, brief, view: report('pageview'), report, follow, complete, exercise, events: () =>
+  return {copy, triage, brief, received, view: report('pageview'), report, follow, complete, exercise, events: () =>
     Array.from(window.vaq).slice(1).map(([kind, payload]) => report(kind, payload.name))};
 }
 
@@ -139,3 +140,26 @@ visit('/en/?' + tags);
 assert.equal(visit('/en/contact/', 'https://example.com/').report('event','email_click').payload.data.utm_source, undefined);
 assert.equal(storage.size, 0);
 console.log('PASS: campaign allowlist, expiry, cross-page attribution, action privacy and production-only loading.');
+
+// ChatGPT source identification is explicit, narrow, and does not carry private referrer paths.
+const ai = visit('/en/ai-workflow-diagnosis/?utm_source=chatgpt.com&query=private#private', 'https://chatgpt.com/c/private');
+assert.equal(ai.view.url, origin + '/en/ai-workflow-diagnosis/?utm_source=chatgpt');
+ai.follow('/en/contact/#workflow-diagnosis');
+assert.deepEqual({...ai.events()[0].payload.data}, {language:'en',utm_source:'chatgpt'});
+const inquiry = visit('/en/contact/', origin + '/en/ai-workflow-diagnosis/');
+inquiry.received();
+inquiry.received();
+assert.deepEqual(inquiry.events().map(e => e.payload.name), ['inquiry_received']);
+assert.deepEqual({...inquiry.events()[0].payload.data}, {language:'en',utm_source:'chatgpt'});
+assert.doesNotMatch(JSON.stringify([ai.view,...ai.events(),...inquiry.events(),...storage]), /private/);
+const viaRef = visit('/ai-workflow-diagnosis/', 'https://chat.openai.com/c/private');
+assert.equal(viaRef.view.url, origin + '/ai-workflow-diagnosis/?utm_source=chatgpt');
+assert.equal(viaRef.report('event','email_click').payload.data.utm_source,'chatgpt');
+assert.equal(visit('/en/?utm_source=linkedin', 'https://chatgpt.com/c/private').view.url, origin+'/en/?utm_source=linkedin');
+for (const ref of ['https://chatgpt.com.evil.test/c/private', 'https://chatgpt.com@evil.test/', 'invalid', 'http://chatgpt.com/', 'https://openai.com/']) {
+  const unrelated = visit('/en/ai-workflow-diagnosis/', ref);
+  assert.equal(unrelated.view.url, origin+'/en/ai-workflow-diagnosis/');
+  assert.equal(unrelated.report('event','email_click').payload.data.utm_source, undefined);
+}
+assert.equal(visit('/en/?utm_source=chatgpt.com&utm_source=chatgpt').view.url, origin+'/en/');
+console.log('PASS ChatGPT canonical source, exact referrer hosts, private-path exclusion, visit-to-confirmed-inquiry attribution.');
