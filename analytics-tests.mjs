@@ -92,6 +92,14 @@ zh.follow('/contact/#freight-assessment');
 assert.deepEqual(zh.events().map(e => e.payload.name), ['sample_click','assessment_click']);
 assert.deepEqual({...zh.events()[0].payload.data}, {language: 'zh'});
 assert.equal(storage.size, 0);
+for (const [prefix, language] of [['/', 'zh'], ['/en/', 'en']]) {
+  const service = visit(prefix+'agent-harness-evaluation-reliability/?email=private#private');
+  service.follow(prefix+'contact/#workflow-diagnosis');
+  service.follow('https://example.org/contact/#workflow-diagnosis');
+  assert.deepEqual(service.events().map(e=>e.payload.name), ['diagnosis_click']);
+  assert.deepEqual({...service.events()[0].payload.data},{language});
+  assert.doesNotMatch(JSON.stringify(service.events()),/private/);
+}
 const practice = visit('/freight-email-automation/');
 practice.exercise();
 practice.follow('/assets/import-morning-brief-zh.csv');

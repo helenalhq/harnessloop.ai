@@ -5,10 +5,11 @@ from landing import home_hero
 from architecture import architecture
 from intake import intake_form, ENABLED
 from sources import MEDIA_RELEASES, VIDEO_RELEASE, VIDEO_TAG
+from services import home_services, diagnosis_link
 
 COPY = {
     'zh': {
-        'cta': '提交你的需求' if ENABLED else '讨论你的工作流程',
+        'cta': '申请业务流程诊断',
         'brief_cta': '下载晨报样例（PDF）',
         'pains_kicker': '货代实务 · 附原始出处',
         'pains_title': '哪些期限需要人工核对？',
@@ -19,9 +20,9 @@ COPY = {
         ),
         'deliver': '如何交付你的助手',
         'flow': (
-            ('描述一项任务', '告诉我们哪一步最费时间，想得到什么结果。先不用发业务数据。'),
-            ('用样本试跑', '接入你授权的系统，用样本核对结果，确认出错时由谁接手。'),
-            ('安装到你的电脑', '团队在自己的电脑上使用助手。后续改动经过测试和你的批准才上线。'),
+            ('诊断流程', '和一线人员走查任务、依赖、权限与风险，约定可衡量的业务目标。'),
+            ('验证试点', '用代表性样本及并行运行核验结果，确认出错时由谁接手。'),
+            ('交付与进化', '验收后部署；收集错例、运行回归测试，后续改动由你批准。'),
         ),
         'sector': '业务示例',
         'examples': '从货代跟单到文献复核',
@@ -65,13 +66,13 @@ COPY = {
         'engagement': '来信之后怎么推进',
         'brief_toggle': '起草需求邮件',
         'contact_steps': (
-            ('描述任务', '说清目前怎么做、问题在哪，以及希望得到什么输出。'),
-            ('一起确认范围', '约定能用的资料、设备和权限，哪些步骤必须人工复核，以及如何验收。'),
-            ('验证以后再扩大', '用约定样本核对输出和复核记录，再决定是否扩大范围。'),
+            ('免费初次沟通', '描述任务、当前瓶颈，或者一个反复出现的错误；暂无需发送业务资料。'),
+            ('付费诊断与小范围试点', '先明确交付物、范围、风险与报价，获得同意后才进行；用授权样本验证是否值得继续。'),
+            ('正式交付与持续迭代', '只有验收通过才扩大范围，约定人工接管、运行监测、回归与回退。不达标可调整或停止。'),
         ),
     },
     'en': {
-        'cta': 'Tell us what you need' if ENABLED else 'Discuss your workflow',
+        'cta': 'Request a workflow diagnosis',
         'brief_cta': 'Get a sample morning brief',
         'pains_kicker': 'FREIGHT OPERATIONS · SOURCE DOCUMENTS',
         'pains_title': 'Which deadlines need a second look?',
@@ -82,9 +83,9 @@ COPY = {
         ),
         'deliver': 'How we set up your assistant',
         'flow': (
-            ('Describe one task', 'Tell us what takes time and what a good result looks like. Keep your data private at this stage.'),
-            ('Test a sample', 'We connect the tools you approve, check the output together and agree on who handles exceptions.'),
-            ('Run it on your computer', 'We install the assistant on your workstation. You approve future changes after we test them.'),
+            ('Diagnose the workflow', 'Walk through the real task with operators and agree on dependencies, permissions, risks and measurable outcomes.'),
+            ('Validate a pilot', 'Use representative samples and parallel runs to check results and agree on the exception owner.'),
+            ('Deploy and improve', 'Deploy after acceptance; capture failures, run regression checks and let you approve future changes.'),
         ),
         'sector': 'WORKFLOW EXAMPLES',
         'examples': 'From shipment follow-up to literature review',
@@ -128,9 +129,9 @@ COPY = {
         'engagement': 'What happens after you write',
         'brief_toggle': 'Draft an inquiry',
         'contact_steps': (
-            ('Describe the task', 'Tell us how it works today, where it breaks down and what output you need.'),
-            ('Agree on scope', 'Define allowed sources, devices, permissions, review steps and acceptance criteria.'),
-            ('Check it before expanding', 'Review outputs and run records against agreed samples before deciding whether to go further.'),
+            ('Free initial discussion', 'Describe the task, bottleneck or recurring failure. No business records are required at this stage.'),
+            ('Paid diagnostic and scoped pilot', 'Agree the deliverables, boundaries, risks and quote first. Validate with authorized representative samples before committing to deployment.'),
+            ('Production delivery and continuous improvement', 'Expand only after acceptance. Agree on handoff, monitoring, regression and rollback; adjust or stop if the pilot misses its criteria.'),
         ),
     },
 }
@@ -244,7 +245,7 @@ def home_body(lang):
 '''
     return f'''<div class="hl-business hl-home">
       {home_hero(lang)}
-      {architecture(lang)}
+      {home_services(lang)}
       <section class="wrap hl-home-flow" aria-labelledby="hl-home-flow-title"><p class="hl-biz-kicker" id="hl-home-flow-title">{escape(c['deliver'])}</p><ol>{flow}</ol></section>
       <section class="wrap hl-home-solutions" id="hl-home-solutions" aria-labelledby="hl-home-examples-title">
         <p class="hl-biz-kicker">{escape(c['sector'])}</p><h2 id="hl-home-examples-title">{escape(c['examples'])}</h2>
@@ -257,6 +258,7 @@ def home_body(lang):
         <div class="hl-home-improve"><span class="hl-home-improve-icon">{_example_icon('loop')}</span><div><p>{escape(c['improve_label'])}</p><ol>{improvements}</ol></div></div>
         <p class="hl-home-tail">{escape(c['tail'])} <a href="{contact}">{escape(c['tail_link'])} <span aria-hidden="true">→</span></a></p>
       </section>
+      {architecture(lang)}
       <section class="hl-studio-video" id="walkthrough"><div class="wrap hl-video-layout">
         <div><p class="hl-biz-kicker">{'产品演示 · 54 秒' if lang == 'zh' else 'PRODUCT DEMO · 54 SEC'}</p>
           <h2>{'从货代晨报到客户回信' if lang == 'zh' else 'From morning brief to reply'}</h2>
@@ -273,7 +275,7 @@ def home_body(lang):
           <details class="hl-home-proof"><summary>{escape(c['show_demo'])}</summary>{demonstration}</details>
         </div>
       </section>
-      <section class="hl-biz-final"><div class="wrap hl-biz-final-grid"><div><h2>{escape(c['next'])}</h2><p>{escape(c['final_copy'])}</p></div><a class="hl-biz-button" href="{contact}">{escape(c['cta'])} <span aria-hidden="true">→</span></a></div></section>
+      <section class="hl-biz-final"><div class="wrap hl-biz-final-grid"><div><h2>{escape(c['next'])}</h2><p>{escape(c['final_copy'])}</p></div>{diagnosis_link(lang,"hl-biz-button")}</div></section>
     </div>'''
 
 
@@ -325,7 +327,7 @@ def contact_body(prepared, lang):
         </div>
           <div class="contact-address" id="contact-email">{email}</div>
       </div></section>
-      <section class="wrap hl-contact-grid" aria-label="{escape(c['engagement'])}">
+      <section class="wrap hl-contact-grid" id="workflow-diagnosis" aria-label="{escape(c['engagement'])}">
         <div class="hl-engagement">
           <h2>{escape(c['engagement'])}</h2><ol>{steps}</ol>
         </div>

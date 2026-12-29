@@ -7,6 +7,7 @@ from morning_brief import SLUG as BRIEF
 from freight_triage import SLUG as TRIAGE
 from freight_guides import GUIDE_DATE, GUIDES, breadcrumb, guide_sources
 from freight_page import PAGES, STANDARD_PRICE, STANDARD_USD
+from services import SERVICE_SLUGS
 
 ORIGIN = 'https://harnessloop.ai'
 
@@ -117,11 +118,11 @@ def structured(lang, slug, title, desc, image):
         'description': desc, 'inLanguage': 'en' if en else 'zh-CN',
         'isPartOf': {'@id': web['@id']}, 'about': provider, 'image': image,
     }
-    if slug in ('', 'freight-assistant'):
+    if slug in ('', 'freight-assistant', *SERVICE_SLUGS):
         service = {'@type': 'Service', '@id': url + '#service', 'url': url,
-                   'name': PAGES[lang]['title'] if slug else title,
+                   'name': PAGES[lang]['title'] if slug == 'freight-assistant' else title,
                    'description': desc, 'provider': provider}
-        if slug:
+        if slug == 'freight-assistant':
             service['offers'] = {'@type': 'Offer', 'price': STANDARD_USD, 'priceCurrency': 'USD',
                                  'url': url + '#freight-plan',
                                  'name': 'Import Morning Brief Standard' if en else '进口晨报标准版'}

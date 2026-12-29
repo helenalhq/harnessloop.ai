@@ -54,7 +54,7 @@
   }
   const campaign = attribution();
   const actions = new Set(['demo_complete', 'exercise_complete', 'template_click', 'lfd_copy', 'triage_run', 'triage_export',
-    'sample_click', 'assessment_click', 'email_click', 'brief_generate', 'brief_combined', 'brief_link', 'brief_copy', 'brief_excel']);
+    'sample_click', 'assessment_click', 'diagnosis_click', 'email_click', 'brief_generate', 'brief_combined', 'brief_link', 'brief_copy', 'brief_excel']);
 
   window.va = window.va || function () {
     (window.vaq = window.vaq || []).push(arguments);
@@ -85,6 +85,8 @@
         track('sample_click');
       } else if (['/contact/', '/en/contact/'].includes(link.pathname) && link.hash === '#freight-assessment') {
         track('assessment_click');
+      } else if (['/contact/', '/en/contact/'].includes(link.pathname) && link.hash === '#workflow-diagnosis') {
+        track('diagnosis_click');
       }
     }
   });
