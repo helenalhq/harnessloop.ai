@@ -19,6 +19,7 @@
       const body=await r.json();
       if(r.ok && body.id===id){
         submitted=true;form.reset();status.textContent=form.dataset.success+body.id;
+        document.dispatchEvent(new Event('hl-inquiry-received'));
       }else{
         status.textContent=form.dataset[body.error]||form.dataset.unavailable;
         if(body.error==='conflict')id=crypto.randomUUID();

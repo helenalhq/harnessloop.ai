@@ -26,3 +26,23 @@ for(const [saved,expected] of [['conflict',409],['limited',429],['unavailable',5
 }
 assert.equal((await handler({env,save:async()=>{throw Error('offline');}})(request())).status,503);
 console.log('PASS intake API: confirmed receipt, no receipt on failed save, fields, origin, limits and feature gate.');
+
+// Client emits a conversion signal only after the backend confirms this submission's id.
+const {readFileSync}=await import('node:fs');
+const vm=await import('node:vm');
+const client=readFileSync('dist/assets/intake.js','utf8');
+async function exerciseClient(mode) {
+  let listener, events=[];
+  const input={readOnly:false};
+  const button={textContent:'submit',disabled:true};
+  const status={textContent:''};
+  const form={dataset:{lang:'en',sending:'sending',success:'received ',unavailable:'not received'},querySelector:s=>s.includes('button')?button:status,querySelectorAll:()=>[input],addEventListener:(name,fn)=>{if(name==='submit')listener=fn},reportValidity:()=>true,reset(){}};
+  const document={querySelector:()=>form,dispatchEvent:e=>events.push(e.type)};
+  const context={document,crypto:{randomUUID:()=>row.id},fetch:async()=>({ok:mode!=='failed',json:async()=>({id:mode==='matched'?row.id:'different'})}),Event,FormData:class{*[Symbol.iterator](){}},AbortSignal};
+  vm.runInNewContext(client,context);
+  await listener({preventDefault(){}});
+  return events;
+}
+assert.deepEqual(await exerciseClient('matched'), ['hl-inquiry-received']);
+assert.deepEqual(await exerciseClient('mismatch'), []);
+assert.deepEqual(await exerciseClient('failed'), []);
