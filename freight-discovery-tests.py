@@ -102,7 +102,7 @@ for prefix, home in [('/', 'zh'), ('/en/', 'en')]:
     main_hero = home_page.text.split('class="wrap landing landing-hero"', 1)[1].split('</section>', 1)[0]
     generic = '企业 AI 助手定制' if home == 'zh' else 'Custom AI assistants'
     assert generic in re.search(r'<h1[^>]*>(.*?)</h1>', main_hero).group(1), home
-    assert f'class="primary-action" href="{prefix}contact/#contact-email"' in main_hero, home
+    assert f'class="primary-action" href="{prefix}contact/#workflow-diagnosis"' in main_hero, home
     assert f'href="{prefix}demo/#hl-demo-act-2"' in main_hero, home
     assert 'id="hl-demo-act-2"' in load_page('demo').text
     solutions = Parsed(Path('dist') / (prefix+'solutions/').lstrip('/') / 'index.html')

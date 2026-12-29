@@ -40,7 +40,7 @@ async function shareCards(page, lang) {
   await page.setViewportSize({width:1200,height:630});
   fs.mkdirSync(path.join(assets,'share'),{recursive:true});
   for(const [slug,labels] of Object.entries(titles)){
-    if(process.argv[2] && process.argv[2] !== slug) continue;
+    if(process.argv[2] && process.argv[2] !== (slug||'home')) continue;
     const labelText = labels[Number(en)];
     const first = !en && zhBreaks[slug||'home'];
     const title = first && labelText.startsWith(first) ? first+'\n'+labelText.slice(first.length) : labelText;
@@ -153,7 +153,7 @@ async function samplePdf(page,lang){
   await page.pdf({path:path.join(assets,name),preferCSSPageSize:true,printBackground:true,tagged:true});
 }
 (async()=>{
-  const browser=await chromium.launch({channel:'chrome',headless:true});
+  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {channel:'chrome'}),headless:true});
   try{
     const page=await browser.newPage();
     for(const lang of ['zh','en']){

@@ -637,3 +637,34 @@ main .orbit-path circle {fill:#f3c1a7}
 .hl-mail-field textarea{flex:1;min-width:0;font:inherit;padding:8px;resize:vertical;overflow-wrap:anywhere;border:1px solid #cbc4bb;border-radius:5px;background:transparent;color:inherit}
 .hl-mail-field button{flex:none}
 @media(max-width:440px){.hl-mail-field dd{flex-wrap:wrap}.hl-mail-field textarea{flex-basis:100%;width:100%}}
+
+/* Simple service entry cards match the existing site and avoid new JS. */
+.hl-service-choices{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+.hl-service-choices h2,.hl-service-section h2{margin-top:0;font-size:clamp(1.65rem,3vw,2.7rem);text-wrap:balance}
+.hl-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.7vw,30px);margin-top:24px}
+.hl-service-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hl-service-card{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.5vw,28px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hl-service-card h3{margin:0;font-size:clamp(1.12rem,2vw,1.4rem);font-weight:650;line-height:1.3}
+.hl-service-card p{margin:0;color:var(--muted);line-height:1.65}
+.hl-service-card a{margin-top:auto}
+.hl-service-number{font-weight:650;color:var(--accent);font-size:.88rem}
+.hl-service-hero{padding-bottom:36px;border-bottom:1px solid var(--line)}
+.hl-service-hero .lead{max-width:770px}
+.hl-service-hero .micro{max-width:70ch}
+.hl-service-section{padding-block:clamp(38px,5vw,68px)}
+.hl-service-evidence{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,34px);background:var(--white)}
+.hl-service-evidence dl{margin:0}
+.hl-service-evidence dl>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.hl-service-evidence dl>div:first-child{padding-top:0}
+.hl-service-evidence dl>div:last-child{border:0;padding-bottom:0}
+.hl-service-evidence dt{font-weight:650;color:var(--accent)}
+.hl-service-evidence dd{margin:7px 0 0;line-height:1.65;color:var(--muted)}
+.hl-service-evidence h3{margin-top:0;font-weight:650}
+.hl-service-evidence ul{padding-left:22px}
+.hl-service-evidence li{margin:0 0 12px}
+.hl-service-proof{margin-top:22px;display:flex;gap:12px 24px;flex-wrap:wrap}
+.hl-service-page .hl-biz-final .hl-biz-text{color:var(--white);text-decoration:underline}
+.hl-service-handoff{padding-block:20px 34px;border-top:1px solid var(--line)}
+#workflow-diagnosis,#hl-service-choices,#service-example,#service-deliverables{scroll-margin-top:100px}
+@media(max-width:850px){.hl-service-three,.hl-service-evidence{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.hl-service-grid{grid-template-columns:minmax(0,1fr)}}

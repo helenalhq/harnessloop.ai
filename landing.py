@@ -6,8 +6,8 @@ CONTENT = {
     'zh': {
         'category': '哈洛智能 · 业务流程自动化',
         'title': ('企业 AI 助手定制', '从一个流程开始'),
-        'tagline': 'AI 写初稿，你做决定。', 'discuss': '聊聊你的需求',
-        'intro': '我们把助手接入你现有的系统，帮你核对资料、标出异常、起草回复。关键操作由你批准。',
+        'tagline': 'FDE（前线部署工程）：从真实流程到可验收的 Harness。', 'discuss': '申请业务流程诊断',
+        'intro': '我们进入实际业务，把授权系统、知识、工具、人工接管和评测组合成专属 AI 助手。用证据验证，再持续改进。',
         'open_demo': '试着复核这封回信', 'see_work': '看业务示例',
         'sample': '合成示例', 'preview': '货代跟进', 'subject': '这票货什么时候开船？',
         'tabs': (
@@ -20,8 +20,8 @@ CONTENT = {
     'en': {
         'category': 'HarnessLoop · AI workflow automation',
         'title': ('Custom AI assistants', 'for your workflows'),
-        'tagline': 'AI drafts. You decide.', 'discuss': 'Discuss a workflow',
-        'intro': 'We build assistants that check records, flag exceptions and draft replies in the tools you use. Your team approves key actions.',
+        'tagline': 'Forward-deployed engineering (FDE): from real workflows to dependable AI harnesses.', 'discuss': 'Request a workflow diagnosis',
+        'intro': 'We build and improve custom assistants across industries, combining approved tools, business knowledge, human review and measurable evaluations. Your team controls key decisions.',
         'open_demo': 'Review this reply', 'see_work': 'See examples',
         'sample': 'Synthetic example', 'preview': 'Freight follow-up', 'subject': 'When will this shipment leave?',
         'tabs': (
@@ -61,7 +61,7 @@ def home_hero(lang):
         <div class="hero-message"><p class="section-label">{c['category']}</p>
           <h1 id="home-title">{c['title'][0]} <em>{c['title'][1]}</em></h1>
           <p class="hero-intro"><strong>{c['tagline']}</strong> {c['intro']}</p>
-          <div class="landing-actions"><a class="primary-action" href="{base}contact/#contact-email">{c['discuss']} {arrow}</a>
+          <div class="landing-actions"><a class="primary-action" href="{base}contact/#workflow-diagnosis">{c['discuss']} {arrow}</a>
           <a class="quiet-action" href="#hl-home-solutions">{c['see_work']} <span aria-hidden="true">↓</span></a></div>
         </div>{preview(c, base)}
       </section>'''
